@@ -7,7 +7,8 @@ Landing page pessoal de Lucca Zovedi. HTML, CSS e JavaScript puros, sem build, p
 - **Projetos:** `projects.js`. Cada item tem `show` (true/false), `type`, textos em `pt`/`en`, `tags`, `live`, `code` e `image`. Os projetos aparecem agrupados por `type`, na ordem da lista: `product` vira destaque grande, `site` vira grade de prévias (o primeiro ocupa a linha inteira) e `system` vira lista com a stack (`tags`). O HTML de cada grupo sai de `render.js`, usado tanto pelo navegador quanto pelo prerender.
 - **Contato:** `window.SITE` no topo de `projects.js` (e-mail e LinkedIn).
 - **Textos PT/EN:** dicionário `T` em `main.js`.
-- **Cores e tipografia:** variáveis em `:root` no `styles.css` (tema claro padrão, escuro pelo sistema; fonte Schibsted Grotesk).
+- **Cores e tipografia:** variáveis em `:root` no `styles.css`. Fonte Inter. Paleta: neutros da escala zinc (`--ink`, `--ink-2`, `--muted`, `--faint`, `--line`, `--surface`), um único acento laranja (`--accent`) e a faixa de números sempre escura (`--band`). Tema claro padrão, escuro pelo sistema.
+- **Animações:** entrada do hero só em CSS; seções aparecem ao rolar (`.reveal`, via IntersectionObserver em `main.js`). O estado escondido só existe com a classe `js` no `<html>`, então sem JavaScript tudo aparece. Quem prefere menos movimento não vê animação.
 - **Contato:** o formulário só monta um link `mailto:` com assunto e mensagem; nada é enviado pela página.
 
 ## Skills de design

@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4efe7">
+<title>Moderna Planejados: móveis com identidade em Catanduva</title>
+<meta name="description" content="Moderna Planejados: móveis sob medida com produção própria, há 14 anos em Catanduva (SP) e região. Cozinhas, closets, dormitórios, banheiros e ambientes corporativos.">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero-m.jpg" as="image">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 900;font-display:swap;src:url("assets/fonts/bodoni-moda-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400 900;font-display:swap;src:url("assets/fonts/bodoni-moda-latin-wght-italic.woff2") format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2")}
+:root{
+  --linen:#f4efe7;--sand:#e9e1d4;--greige:#cfc4b4;--stone:#8e8273;
+  --ink:#1f1b17;--ink-2:#4b433b;--muted:#6f655a;
+  --freijo:#a8744a;--walnut:#5e3f2b;--led:#e7c27d;--gold:#b48a4e;--leaf:#56634b;
+  --night:#191512;--night-2:#231e1a;
+  --display:"Bodoni Moda",Didot,"Times New Roman",serif;--body:"Hanken Grotesk",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);
+  --r:6px;
+  --slats:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 14px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--linen);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:var(--led);color:var(--ink)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--freijo);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(36px,7.4vw,68px)}
+em{font-style:italic;font-weight:400}
+p{margin:0;text-wrap:pretty}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--linen);padding:10px 14px;border-radius:4px}
+.skip:focus{top:12px}
+.eyebrow{display:flex;align-items:center;gap:12px;font:600 12.5px/1.2 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.lead{font-size:clamp(17px,2.2vw,19px);color:var(--ink-2);max-width:56ch}
+.num{font-variant-numeric:tabular-nums}
+
+/* LED strip: the light line under every heading, switches on when seen */
+.led{position:relative;display:block;width:min(180px,40%);height:2px;margin-top:22px;border-radius:2px;background:var(--led);box-shadow:0 0 12px 1px rgba(231,194,125,.8),0 0 34px 4px rgba(231,194,125,.35);transform-origin:left;transition:transform 1.1s var(--ease) .2s,opacity .6s .2s}
+.js .pre .led,.js .led.pre{transform:scaleX(0);opacity:0}
+.js .in .led,.js .led.in{transform:none;opacity:1}
+
+/* buttons */
+.btn{touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:.85em 1.5em;border-radius:999px;border:0;font:600 15.5px/1 var(--body);letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background-color .25s var(--ease),box-shadow .25s var(--ease),color .25s}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.solid{background:var(--ink);color:var(--linen)}
+.btn.wa{background:#1f6f4a;color:#fff}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px rgba(31,27,23,.35)}
+.btn.light{background:var(--linen);color:var(--ink)}
+.btn.ghost.on-dark{color:var(--linen);box-shadow:inset 0 0 0 1.5px rgba(244,239,231,.45)}
+@media(hover:hover){
+  .btn.solid:hover{background:var(--walnut)}
+  .btn.wa:hover{background:#185c3d}
+  .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .btn.ghost.on-dark:hover{box-shadow:inset 0 0 0 1.5px var(--linen);background:rgba(244,239,231,.06)}
+  .btn:hover{transform:translateY(-1px)}
+}
+.btn:active{transform:scale(.97);transition-duration:.1s}
+
+/* prototype banner */
+.proto{margin:0;padding:9px 20px;background:var(--ink);color:var(--greige);font-size:13px;line-height:1.45;text-align:center}
+.proto a{color:var(--linen)}
+
+/* nav */
+.top{position:sticky;top:0;z-index:40;background:rgba(244,239,231,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);transition:box-shadow .3s}
+.top.scrolled{box-shadow:0 1px 0 rgba(31,27,23,.1)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.mark svg{width:22px;height:30px;flex:none;color:var(--freijo)}
+.mark b{display:block;font:500 21px/1 var(--display);letter-spacing:.2em}
+.mark small{display:block;margin-top:4px;font:600 8.5px/1 var(--body);letter-spacing:.52em;color:var(--muted)}
+.nav ul{display:none;list-style:none;margin:0;padding:0;gap:28px;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--ink-2);padding-block:6px;background:linear-gradient(var(--freijo),var(--freijo)) left bottom/0 1.5px no-repeat;transition:background-size .35s var(--ease),color .2s}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--ink);background-size:100% 1.5px}
+.nav .btn{min-height:44px;padding:.7em 1.1em;font-size:14.5px}
+.menu-btn{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.menu-btn i{display:block;width:20px;height:1.5px;background:var(--ink);box-shadow:0 -6px 0 var(--ink),0 6px 0 var(--ink)}
+.nav-r{display:flex;align-items:center;gap:6px}
+.nav .btn svg{display:none}
+@media(min-width:960px){.nav ul{display:flex}.menu-btn{display:none}.nav .btn svg{display:block}}
+
+/* mobile sheet menu */
+.sheet{position:fixed;inset:0;z-index:60;background:var(--night);color:var(--linen);display:flex;flex-direction:column;padding:20px;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease-io),visibility 0s .55s}
+.sheet.open{visibility:visible;clip-path:inset(0);transition:clip-path .55s var(--ease-io)}
+.sheet::before{content:"";position:absolute;inset:0;background:var(--slats);opacity:.5;pointer-events:none}
+.sheet header{display:flex;justify-content:space-between;align-items:center;position:relative}
+.sheet .x{width:44px;height:44px;border:0;border-radius:50%;background:rgba(244,239,231,.08);cursor:pointer;font-size:22px;line-height:1}
+.sheet ol{list-style:none;margin:auto 0;padding:0;position:relative;counter-reset:m}
+.sheet li{counter-increment:m;border-top:1px solid rgba(244,239,231,.14)}
+.sheet li a{display:flex;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;font:400 clamp(32px,9vw,44px)/1.1 var(--display)}
+.sheet li a::before{content:"0" counter(m);font:500 12px/1 var(--body);letter-spacing:.14em;color:var(--led)}
+.sheet li{opacity:0;transform:translateY(16px);transition:opacity .4s,transform .5s var(--ease)}
+.sheet.open li{opacity:1;transform:none}
+.sheet.open li:nth-child(2){transition-delay:.05s}.sheet.open li:nth-child(3){transition-delay:.1s}.sheet.open li:nth-child(4){transition-delay:.15s}.sheet.open li:nth-child(5){transition-delay:.2s}.sheet.open li:nth-child(6){transition-delay:.25s}
+.sheet .btn{position:relative}
+
+/* hero */
+.hero{padding:24px 0 0}
+.hero-grid{display:grid;gap:28px}
+.hero-copy{display:grid;gap:22px;align-content:start}
+.hero h1{font-size:clamp(50px,13vw,108px);line-height:.95;letter-spacing:-.025em}
+.hero h1 em{color:var(--freijo)}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .w>span{display:inline-block;animation:rise 1.1s var(--ease) both}
+.hero h1 .w:nth-child(2)>span{animation-delay:.08s}.hero h1 .w:nth-child(3)>span{animation-delay:.16s}
+@keyframes rise{from{transform:translateY(105%)}}
+.fade{animation:fade .9s var(--ease) both;animation-delay:var(--d,.35s)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-pic{position:relative;margin:0 -20px;aspect-ratio:3/4;max-height:78svh;overflow:hidden;background:var(--sand)}
+.hero-pic img{width:100%;height:100%;object-fit:cover;animation:settle 2.4s var(--ease) both}
+@keyframes settle{from{transform:scale(1.12)}}
+/* ripado reveal: slats retract one by one to show the photo */
+.slatmask{position:absolute;inset:0;display:flex;pointer-events:none}
+.slatmask i{flex:1;background:var(--linen);transform-origin:top;animation:slat 1.05s var(--ease-io) both;animation-delay:calc(.25s + var(--i) * 55ms)}
+@keyframes slat{to{transform:scaleY(0)}}
+.hero-pic figcaption{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:end;gap:10px;color:#fff;font-size:13px;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(31,27,23,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-shadow:none;font-weight:500}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--led);box-shadow:0 0 8px var(--led)}
+.facts{display:grid;grid-template-columns:1fr 1fr;margin:34px 0 0;border-top:1px solid rgba(31,27,23,.14)}
+.facts div{padding:18px 0 4px}
+.facts div:nth-child(even){padding-left:18px;border-left:1px solid rgba(31,27,23,.14)}
+.facts div:nth-child(n+3){border-top:1px solid rgba(31,27,23,.14)}
+.facts dt{font:500 clamp(30px,6vw,44px)/1 var(--display)}
+.facts dd{margin:6px 0 14px;font-size:14px;color:var(--muted);line-height:1.4}
+@media(min-width:760px){
+  .hero{padding-top:40px}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:end}
+  .hero-pic{margin:0;border-radius:var(--r);aspect-ratio:4/5;max-height:calc(100svh - 150px);width:100%;justify-self:end}
+  .hero h1{font-size:clamp(56px,7.4vw,108px)}
+  .facts{grid-template-columns:repeat(4,1fr)}
+  .facts div{padding:22px 22px 6px;border-left:1px solid rgba(31,27,23,.14)}
+  .facts div:first-child{padding-left:0;border-left:0}
+  .facts div:nth-child(n+3){border-top:0}
+}
+
+/* sections */
+section{padding:clamp(76px,11vw,140px) 0}
+.head{display:grid;gap:18px;margin-bottom:clamp(34px,5vw,56px)}
+@media(min-width:900px){.head.split{grid-template-columns:1fr minmax(0,420px);align-items:end;gap:60px}}
+.reveal{transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.js .reveal.pre{opacity:0;transform:translateY(26px)}
+.js .reveal.pre.in{opacity:1;transform:none}
+
+/* carousel */
+.car{position:relative}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:4px 20px 8px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.track>*{scroll-snap-align:start}
+@media(min-width:620px){.track{grid-auto-columns:46%}}
+@media(min-width:1000px){.track{grid-auto-columns:calc((100% - 3*18px)/3.4);gap:18px}}
+@media(min-width:1280px){.track{margin:0;padding-inline:0;scroll-padding-inline:0}}
+.car-ui{display:flex;align-items:center;gap:18px;margin-top:22px}
+.bar-p{flex:1;height:2px;background:rgba(31,27,23,.12);border-radius:2px;overflow:hidden}
+.bar-p i{display:block;height:100%;width:var(--w,25%);background:var(--ink);transform:translateX(calc(var(--p,0) * (100% / var(--w-n,.25) - 100%)));transition:transform .15s linear}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:0;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(31,27,23,.25);cursor:pointer;display:grid;place-items:center;transition:background-color .25s,box-shadow .25s,opacity .25s,transform .2s var(--ease)}
+.arrows button svg{width:18px;height:18px}
+.arrows button:disabled{opacity:.3;cursor:default}
+@media(hover:hover){.arrows button:not(:disabled):hover{background:var(--ink);color:var(--linen);box-shadow:none}}
+.arrows button:active:not(:disabled){transform:scale(.94)}
+
+/* ambientes cards */
+.amb{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:var(--sand);aspect-ratio:4/5;color:#fff;text-decoration:none;isolation:isolate}
+.amb img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.amb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(20,16,12,.78));z-index:0}
+.amb div{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:20px}
+.amb small{display:block;font:600 11.5px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--led)}
+.amb h3{font-size:clamp(28px,4vw,36px);margin-top:10px}
+.amb p{margin-top:8px;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.82);max-width:32ch}
+.amb .go{position:absolute;top:16px;right:16px;z-index:1;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(244,239,231,.92);color:var(--ink);transform:scale(.8);opacity:0;transition:transform .4s var(--ease),opacity .3s}
+.amb .go svg{width:16px;height:16px}
+@media(hover:hover){.amb:hover img{transform:scale(1.05)}.amb:hover .go{transform:none;opacity:1}}
+
+/* feature: corporativo */
+.feature{background:var(--sand)}
+.feat-grid{display:grid;gap:34px}
+.feat-pic{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--greige)}
+.feat-pic img{width:100%;height:100%;object-fit:cover}
+.js .feat-pic.pre img{clip-path:inset(0 0 0 100%);transform:scale(1.08)}
+.feat-pic img{transition:clip-path 1.4s var(--ease-io),transform 1.8s var(--ease)}
+.js .feat-pic.pre.in img{clip-path:inset(0);transform:none}
+.feat-copy{display:grid;gap:20px;align-content:center}
+.ticks{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:baseline;color:var(--ink-2)}
+.ticks li::before{content:"";flex:none;width:14px;height:1.5px;background:var(--freijo);transform:translateY(-4px)}
+@media(min-width:900px){.feat-grid{grid-template-columns:1.15fr 1fr;gap:72px}.feat-pic{aspect-ratio:5/4}}
+
+/* processo */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:4px 16px;padding:26px 0;border-top:1px solid rgba(31,27,23,.14)}
+.steps li::before{content:"0" counter(s);grid-row:span 2;font:400 34px/1 var(--display);color:var(--freijo)}
+.steps h3{font-size:26px}
+.steps p{color:var(--muted);font-size:16px}
+.js .steps.pre li{opacity:0;transform:translateY(18px)}
+.steps li{transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.js .steps.pre.in li{opacity:1;transform:none}
+.steps.in li:nth-child(2){transition-delay:.08s}.steps.in li:nth-child(3){transition-delay:.16s}.steps.in li:nth-child(4){transition-delay:.24s}
+@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr);gap:28px}.steps li{grid-template-columns:1fr;gap:14px;padding-top:28px}.steps li::before{grid-row:auto;font-size:44px}}
+
+/* oficina: dark band with ripado texture */
+.oficina{position:relative;background:var(--night);color:var(--linen);overflow:hidden;isolation:isolate}
+.oficina::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px)}
+.oficina .eyebrow{color:var(--greige)}
+.oficina .lead{color:rgba(244,239,231,.75)}
+.of-grid{display:grid;gap:36px}
+.of-pic{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.of-pic img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.of-pic img{transform:scale(1.15) translateY(var(--py,0px));will-change:transform}
+.of-copy{display:grid;gap:22px;align-content:center}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill-row span{padding:9px 14px;border-radius:999px;font-size:14px;box-shadow:inset 0 0 0 1px rgba(244,239,231,.22);color:rgba(244,239,231,.85)}
+@media(min-width:900px){.of-grid{grid-template-columns:1fr 1.1fr;gap:72px}}
+
+/* configurador */
+.conf{display:grid;gap:30px}
+.stage{position:relative;border-radius:var(--r);background:linear-gradient(#ece5da,#e2d9cb);padding:28px 22px 0;overflow:hidden;min-height:340px;display:grid;align-content:end}
+.stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(#d3c7b5,#c8bba7)}
+.stage-label{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);z-index:2}
+.stage-label b{color:var(--ink);font-weight:600}
+/* the cabinet drawing */
+.cab{--door:#b07c4f;--grain:.55;--handle:var(--gold);position:relative;z-index:1;display:grid;grid-template-columns:1fr 34%;gap:12px;align-items:end;max-width:560px;width:100%;margin:28px auto 0}
+.cab .wall{display:grid}
+.gap-wall{height:96px}
+.cab .row{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:rgba(0,0,0,.18);border-radius:3px}
+.cab .row.low{grid-template-columns:repeat(4,1fr);gap:4px}
+.door{position:relative;height:88px;border-radius:2px;background-color:var(--door);background-image:repeating-linear-gradient(90deg,rgba(0,0,0,calc(var(--grain)*.12)) 0 1px,transparent 1px 7px,rgba(255,255,255,calc(var(--grain)*.08)) 7px 8px,transparent 8px 13px);transition:background-color .6s var(--ease)}
+.low .door{height:104px}
+.door::after{content:"";position:absolute;left:50%;top:10px;width:30%;height:3px;border-radius:2px;background:var(--handle);transform:translateX(-50%);transition:background .3s,opacity .3s}
+.row.up .door::after{top:auto;bottom:10px}
+.cab[data-handle="cava"] .door::after{left:0;right:0;width:auto;top:0;height:6px;transform:none;background:rgba(0,0,0,.28);border-radius:0}
+.cab[data-handle="cava"] .row.up .door::after{top:auto;bottom:0}
+.top-slab{height:12px;margin:0 -4px;border-radius:2px;background:linear-gradient(#f5f2ec,#dcd6cc);box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.cab .low-wrap{display:grid;gap:0}
+.ledline{position:relative;height:3px;margin:-2px 6px 0;border-radius:2px;background:var(--led);box-shadow:0 0 14px 3px rgba(231,194,125,.85),0 22px 40px 10px rgba(231,194,125,.35);opacity:0;transition:opacity .5s}
+.cab[data-led="1"] .ledline{opacity:1}
+.cab .panel{height:236px;border-radius:2px;background-color:var(--door);transition:background-color .6s var(--ease),background-image .3s;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,calc(var(--grain)*.12)) 0 1px,transparent 1px 7px)}
+.cab[data-ripado="1"] .panel{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.34) 0 3px,transparent 3px 15px),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 15px)}
+.plant{position:absolute;right:8%;bottom:40px;width:46px;z-index:2}
+.cab-note{position:absolute;left:18px;bottom:10px;z-index:2;font-size:12px;color:var(--ink-2)}
+.form{display:grid;gap:26px}
+fieldset{margin:0;padding:0;border:0;display:grid;gap:12px}
+legend{padding:0;margin-bottom:12px;font:600 12.5px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 16px;border-radius:999px;font-size:15px;background:#fff;box-shadow:inset 0 0 0 1px rgba(31,27,23,.14);transition:background-color .2s,color .2s,box-shadow .2s;cursor:pointer;user-select:none}
+.opt input:checked+span{background:var(--ink);color:var(--linen);box-shadow:none}
+.opt input:focus-visible+span{outline:2px solid var(--freijo);outline-offset:2px}
+.sw{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+@media(hover:hover){.opt input:not(:checked)+span:hover{box-shadow:inset 0 0 0 1px rgba(31,27,23,.45)}}
+.field{display:grid;gap:8px}
+.field label{font-size:14px;color:var(--muted)}
+.field input,.field textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:10px;border:0;background:#fff;box-shadow:inset 0 0 0 1px rgba(31,27,23,.14);font:16px/1.4 var(--body);color:var(--ink);transition:box-shadow .2s}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.two{display:grid;gap:14px}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.send{display:grid;gap:12px}
+.send small{color:var(--muted);font-size:13.5px}
+.preview-msg{font-size:14px;color:var(--ink-2);background:#fff;border-radius:12px 12px 12px 3px;padding:12px 14px;box-shadow:0 1px 0 rgba(0,0,0,.05);white-space:pre-line;max-width:46ch}
+@media(min-width:960px){.conf{grid-template-columns:1.05fr 1fr;gap:56px;align-items:start}.stage{position:sticky;top:96px;min-height:520px}.cab{margin-top:0}.door{height:110px}.gap-wall{height:120px}.low .door{height:128px}.cab .panel{height:290px}}
+
+/* galeria */
+.gal .track{grid-auto-columns:72%}
+@media(min-width:620px){.gal .track{grid-auto-columns:38%}}
+@media(min-width:1000px){.gal .track{grid-auto-columns:calc((100% - 3*18px)/4)}}
+.shot{display:block;width:100%;padding:0;border:0;background:var(--sand);border-radius:var(--r);overflow:hidden;cursor:zoom-in;aspect-ratio:4/5;position:relative}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .4s}
+.shot figcaption{position:absolute;left:12px;bottom:12px;padding:7px 11px;border-radius:999px;background:rgba(244,239,231,.92);color:var(--ink);font-size:13px;font-weight:500}
+@media(hover:hover){.shot:hover img{transform:scale(1.04)}}
+.track .shot{transition:transform .5s var(--ease)}
+.ig{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;margin-top:34px;padding-top:26px;border-top:1px solid rgba(31,27,23,.14)}
+.ig p{color:var(--muted)}
+.ig b{color:var(--ink);font-weight:600}
+
+/* lightbox */
+.lb{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(18,15,12,.96);color:var(--linen)}
+.lb::backdrop{background:transparent}
+.lb[open]{display:grid;grid-template-rows:auto 1fr auto;animation:lbin .35s var(--ease)}
+@keyframes lbin{from{opacity:0}}
+.lb header,.lb footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
+.lb .x,.lb nav button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(244,239,231,.1);cursor:pointer;display:grid;place-items:center;color:var(--linen)}
+.lb .x{font-size:24px;line-height:1}
+.lb nav{display:flex;gap:8px}
+.lb nav svg{width:18px;height:18px}
+.lb figure{margin:0;display:grid;place-items:center;padding:0 14px;overflow:hidden;touch-action:pan-y}
+.lb img{max-height:calc(100svh - 170px);width:auto;max-width:100%;border-radius:4px;transition:opacity .25s,transform .35s var(--ease)}
+.lb img.swap{opacity:0;transform:scale(.98)}
+.lb .count{font-size:14px;color:var(--greige)}
+
+/* visite */
+.visit{background:var(--sand)}
+.v-grid{display:grid;gap:34px}
+.v-card{display:grid;gap:0;border-radius:var(--r);background:var(--linen);overflow:hidden}
+.v-card>div{padding:22px;border-top:1px solid rgba(31,27,23,.1)}
+.v-card>div:first-child{border-top:0}
+.v-card dt{font:600 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.v-card dd{margin:10px 0 0;font:400 clamp(22px,3vw,28px)/1.25 var(--display)}
+.v-card dd a{text-decoration-color:rgba(31,27,23,.3)}
+.v-card dd a:hover{text-decoration-color:currentColor}
+.v-card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.v-card .acts .btn{min-height:44px;font-size:14.5px;padding:.7em 1.1em}
+@media(min-width:900px){.v-grid{grid-template-columns:1fr 1fr;gap:72px;align-items:center}}
+
+/* footer */
+footer.site{background:var(--night);color:rgba(244,239,231,.7);padding:56px 0 calc(110px + env(safe-area-inset-bottom));font-size:14.5px}
+footer.site .mark{color:var(--linen)}
+footer.site .mark small{color:var(--stone)}
+.f-grid{display:grid;gap:26px}
+.f-grid nav{display:flex;flex-wrap:wrap;gap:10px 22px}
+.f-grid a{text-decoration:none}
+.f-grid a:hover{color:var(--linen)}
+footer.site .legal{display:block;margin-top:26px;padding-top:22px;border-top:1px solid rgba(244,239,231,.12);color:var(--stone);font-size:13px;line-height:1.55}
+footer.site .legal a{color:var(--greige)}
+@media(min-width:900px){.f-grid{grid-template-columns:1fr auto;align-items:center}footer.site{padding-bottom:56px}}
+
+/* sticky mobile action bar */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(31,27,23,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .5s var(--ease)}
+.dock.on{transform:none}
+.dock .btn{flex:1;min-height:46px;font-size:14.5px;padding:.6em 1em}
+.dock .btn.ghost{color:var(--linen);box-shadow:inset 0 0 0 1px rgba(244,239,231,.3)}
+@media(min-width:900px){.dock{display:none}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
+  .slatmask{display:none}
+  .of-pic img{transform:none}
+  .js .reveal.pre,.js .steps.pre li,.js .feat-pic.pre img{opacity:1;transform:none;clip-path:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#ambientes">Pular para o conteúdo</a>
+<p class="proto">Proposta de site não oficial, criada por <a href="https://luccazovedi.tech">Lucca Zovedi</a> para apresentação à Moderna Planejados.</p>
+
+<div class="top" id="top">
+  <nav class="wrap nav" aria-label="Principal">
+    <a class="mark" href="#inicio" aria-label="Moderna Planejados, início">
+      <svg viewBox="0 0 22 30" fill="none" aria-hidden="true"><path d="M11 29V6" stroke="currentColor" stroke-width="1.4"/><ellipse cx="11" cy="5" rx="4.2" ry="4" fill="currentColor"/><ellipse cx="5" cy="11.5" rx="4" ry="3.4" fill="currentColor" opacity=".8"/><ellipse cx="17" cy="13" rx="4" ry="3.4" fill="currentColor" opacity=".65"/><path d="M11 15 6 12M11 17l6-4" stroke="currentColor" stroke-width="1.2"/></svg>
+      <span><b>MODERNA</b><small>PLANEJADOS</small></span>
+    </a>
+    <ul>
+      <li><a href="#ambientes">Ambientes</a></li>
+      <li><a href="#empresas">Empresas</a></li>
+      <li><a href="#processo">Como trabalhamos</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#visite">Visite</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="btn solid" href="#orcamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h16M6 16V8l6-4 6 4v8M10 16v-4h4v4"/></svg><span>Orçamento</span></a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sheet"><i></i></button>
+    </div>
+  </nav>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <header>
+    <a class="mark" href="#inicio" style="color:var(--linen)"><svg viewBox="0 0 22 30" fill="none" aria-hidden="true"><path d="M11 29V6" stroke="currentColor" stroke-width="1.4"/><ellipse cx="11" cy="5" rx="4.2" ry="4" fill="currentColor"/><ellipse cx="5" cy="11.5" rx="4" ry="3.4" fill="currentColor" opacity=".8"/><ellipse cx="17" cy="13" rx="4" ry="3.4" fill="currentColor" opacity=".65"/></svg><span><b>MODERNA</b><small style="color:var(--stone)">PLANEJADOS</small></span></a>
+    <button class="x" type="button" aria-label="Fechar menu">×</button>
+  </header>
+  <ol>
+    <li><a href="#ambientes">Ambientes</a></li>
+    <li><a href="#empresas">Empresas</a></li>
+    <li><a href="#processo">Como trabalhamos</a></li>
+    <li><a href="#orcamento">Orçamento</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#visite">Visite</a></li>
+  </ol>
+  <a class="btn wa" href="https://wa.me/551730458015"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3Z"/></svg>Conversar no WhatsApp</a>
+</div>
+
+<main>
+<header class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow fade" style="--d:.1s">Móveis planejados · Catanduva, SP</p>
+      <h1><span class="w"><span>Móveis</span></span> <span class="w"><span>com</span></span> <span class="w"><span><em>identidade.</em></span></span></h1>
+      <p class="lead fade">Há 14 anos a Moderna desenha, fabrica e monta móveis sob medida para casas e empresas de Catanduva e região. Produção própria, do primeiro traço ao último parafuso.</p>
+      <div class="cta fade" style="--d:.45s">
+        <a class="btn solid" href="#orcamento">Montar meu orçamento</a>
+        <a class="btn ghost" href="#projetos">Ver projetos</a>
+      </div>
+    </div>
+    <figure class="hero-pic">
+      <img src="assets/img/hero-m.jpg" alt="Cozinha planejada em madeira clara com fita de LED sob os armários" width="720" height="960" fetchpriority="high" style="object-position:50% 60%">
+      <div class="slatmask" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div>
+      <figcaption><span class="chip">Cozinha · madeira e LED</span></figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <dl class="facts fade" style="--d:.6s">
+      <div><dt class="num">14</dt><dd>anos dando vida aos ambientes</dd></div>
+      <div><dt>100%</dt><dd>sob medida, com produção própria</dd></div>
+      <div><dt class="num">9 mil</dt><dd>seguidores acompanhando os projetos</dd></div>
+      <div><dt>Região</dt><dd>atendimento em Catanduva e cidades vizinhas</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section id="ambientes" aria-labelledby="amb-t">
+  <div class="wrap">
+    <div class="head split reveal">
+      <div>
+        <p class="eyebrow">Ambientes</p>
+        <h2 id="amb-t" style="margin-top:16px">Cada cômodo, <em>do seu jeito.</em></h2>
+        <span class="led"></span>
+      </div>
+      <p class="lead">Nada de módulo de catálogo: cada peça nasce das medidas da sua parede e da sua rotina. Arraste para ver o que a gente faz.</p>
+    </div>
+    <div class="car" data-car>
+      <div class="track" tabindex="0" aria-label="Ambientes, carrossel">
+        <a class="amb" href="#orcamento" data-amb="Cozinha"><img src="assets/img/amb-cozinha.jpg" alt="Cozinha com ilha em madeira e armários em tom areia" width="640" height="800" loading="lazy"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div><small>01</small><h3>Cozinhas</h3><p>Ilhas, torres quentes, nichos e a bancada na altura certa para quem cozinha.</p></div></a>
+        <a class="amb" href="#orcamento" data-amb="Closet"><img src="assets/img/amb-closet.jpg" alt="Closet aberto em madeira com prateleiras, cabideiros e gaveteiros" width="640" height="800" loading="lazy"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div><small>02</small><h3>Closets</h3><p>Cabideiros, sapateiras e gavetas com divisórias pensadas para o que você guarda.</p></div></a>
+        <a class="amb" href="#orcamento" data-amb="Dormitório"><img src="assets/img/amb-dormitorio.jpg" alt="Dormitório com painel de madeira atrás da cama e cabeceira estofada" width="640" height="800" loading="lazy"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div><small>03</small><h3>Dormitórios</h3><p>Painéis, cabeceiras, criados e guarda-roupas que aproveitam até o último centímetro.</p></div></a>
+        <a class="amb" href="#orcamento" data-amb="Banheiro"><img src="assets/img/amb-banheiro.jpg" alt="Banheiro com gabinete de madeira, cuba de apoio e espelho iluminado" width="640" height="800" loading="lazy"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div><small>04</small><h3>Banheiros</h3><p>Gabinetes resistentes à umidade, espelheiras e nichos para o dia a dia.</p></div></a>
+        <a class="amb" href="#orcamento" data-amb="Sala"><img src="assets/img/amb-sala.jpg" alt="Sala com painel ripado de madeira escura atrás do sofá" width="640" height="800" loading="lazy"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div><small>05</small><h3>Salas</h3><p>Painéis ripados, racks suspensos e home theaters com a fiação escondida.</p></div></a>
+        <a class="amb" href="#orcamento" data-amb="Home office"><img src="assets/img/amb-escritorio.jpg" alt="Estante de madeira com iluminação embutida em um escritório" width="640" height="800" loading="lazy"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div><small>06</small><h3>Home office</h3><p>Bancadas, estantes e iluminação embutida para trabalhar bem em casa.</p></div></a>
+        <a class="amb" href="#empresas" data-amb="Ambiente comercial"><img src="assets/img/amb-corporativo.jpg" alt="Recepção corporativa com balcão iluminado e painel ripado" width="640" height="800" loading="lazy"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div><small>07</small><h3>Empresas</h3><p>Recepções, consultórios e lojas com a cara da sua marca.</p></div></a>
+      </div>
+      <div class="car-ui">
+        <div class="bar-p" aria-hidden="true"><i></i></div>
+        <div class="arrows">
+          <button type="button" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-dir="1" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature" id="empresas" aria-labelledby="emp-t">
+  <div class="wrap feat-grid">
+    <figure class="feat-pic pre" style="margin:0"><img src="assets/img/destaque.jpg" alt="Recepção corporativa com balcão iluminado, painel ripado e pendentes" width="1568" height="744" loading="lazy"></figure>
+    <div class="feat-copy reveal">
+      <p class="eyebrow">Para empresas e arquitetos</p>
+      <h2 id="emp-t">Do consultório à <em>recepção.</em></h2>
+      <span class="led"></span>
+      <p class="lead">Também fazemos marcenaria para clínicas, escritórios e lojas. Como a nova Endocenter, em Catanduva: meses de acompanhamento de perto até a revelação do resultado final.</p>
+      <ul class="ticks">
+        <li>Executamos o projeto do seu arquiteto, com o detalhamento que ele pediu</li>
+        <li>Produção própria, para manter prazo e acabamento sob controle</li>
+        <li>Montagem acompanhada até a entrega do espaço</li>
+      </ul>
+      <div class="cta"><a class="btn solid" href="https://wa.me/551730458015?text=Ol%C3%A1%2C%20Moderna!%20Tenho%20um%20projeto%20comercial%20e%20gostaria%20de%20um%20or%C3%A7amento.">Falar sobre um projeto comercial</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="processo" aria-labelledby="pro-t">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Como trabalhamos</p>
+      <h2 id="pro-t">Quatro passos, <em>uma só equipe.</em></h2>
+      <span class="led"></span>
+    </div>
+    <ol class="steps pre">
+      <li><h3>Conversa e medição</h3><p>Entendemos sua rotina, o que precisa caber e o estilo da casa. Depois, medimos cada parede.</p></li>
+      <li><h3>Projeto</h3><p>Você vê o ambiente antes de existir, escolhe acabamentos, puxadores e iluminação, e ajusta o que quiser.</p></li>
+      <li><h3>Produção própria</h3><p>As peças são cortadas, fitadas e montadas na nossa marcenaria, sem terceirizar o que importa.</p></li>
+      <li><h3>Montagem</h3><p>Nossa equipe instala, regula portas e gavetas e entrega o ambiente limpo e pronto para usar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="oficina" aria-labelledby="of-t">
+  <div class="wrap of-grid">
+    <div class="of-copy reveal">
+      <p class="eyebrow">Produção própria</p>
+      <h2 id="of-t">Feito aqui, <em>por quem assina.</em></h2>
+      <span class="led"></span>
+      <p class="lead">Quando o móvel sai da nossa própria marcenaria, a conversa não se perde no caminho: quem mediu, projetou e fabricou é a mesma equipe que vai montar na sua casa.</p>
+      <div class="pill-row"><span>MDF de primeira linha</span><span>Ferragens com amortecimento</span><span>Iluminação em LED</span><span>Ripados</span><span>Vidro e espelho</span></div>
+    </div>
+    <figure class="of-pic reveal" style="margin:0"><img src="assets/img/oficina.jpg" alt="Marceneiro ajustando uma peça de madeira na bancada" width="1400" height="664" loading="lazy" data-parallax></figure>
+  </div>
+</section>
+
+<section id="orcamento" aria-labelledby="orc-t">
+  <div class="wrap">
+    <div class="head split reveal">
+      <div>
+        <p class="eyebrow">Orçamento</p>
+        <h2 id="orc-t" style="margin-top:16px">Monte a ideia, <em>a gente orça.</em></h2>
+        <span class="led"></span>
+      </div>
+      <p class="lead">Escolha o ambiente, o acabamento e os detalhes. A prévia muda na hora, e a mensagem já sai pronta para o WhatsApp da loja.</p>
+    </div>
+    <div class="conf">
+      <div class="stage" aria-hidden="true">
+        <div class="stage-label"><span>Prévia ilustrativa</span><span><b id="lbl-amb">Cozinha</b> · <span id="lbl-fin">Freijó</span></span></div>
+        <div class="cab" id="cab" data-led="1" data-ripado="1" data-handle="perfil">
+          <div class="wall">
+            <div class="low-wrap">
+              <div class="row up"><div class="door"></div><div class="door"></div><div class="door"></div></div>
+              <div class="ledline"></div>
+              <div class="gap-wall"></div>
+              <div class="top-slab"></div>
+              <div class="row low"><div class="door"></div><div class="door"></div><div class="door"></div><div class="door"></div></div>
+            </div>
+          </div>
+          <div class="panel"></div>
+        </div>
+        <svg class="plant" viewBox="0 0 46 80" aria-hidden="true"><path d="M23 50C18 36 8 32 4 20c9 2 16 10 19 24M23 50c3-15 10-24 19-30-2 12-10 20-19 30M23 52C22 38 24 24 30 10c3 14-2 28-7 42" fill="#56634b"/><path d="M12 52h22l-3 26H15z" fill="#efe9df"/></svg>
+      </div>
+
+      <form class="form" id="conf-form" novalidate>
+        <fieldset>
+          <legend>1 · Ambiente</legend>
+          <div class="opts" id="opt-amb">
+            <label class="opt"><input type="radio" name="amb" value="Cozinha" checked><span>Cozinha</span></label>
+            <label class="opt"><input type="radio" name="amb" value="Closet"><span>Closet</span></label>
+            <label class="opt"><input type="radio" name="amb" value="Dormitório"><span>Dormitório</span></label>
+            <label class="opt"><input type="radio" name="amb" value="Banheiro"><span>Banheiro</span></label>
+            <label class="opt"><input type="radio" name="amb" value="Sala"><span>Sala</span></label>
+            <label class="opt"><input type="radio" name="amb" value="Home office"><span>Home office</span></label>
+            <label class="opt"><input type="radio" name="amb" value="Ambiente comercial"><span>Comercial</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>2 · Acabamento</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="fin" value="Freijó" data-c="#b07c4f" data-g="1" checked><span><i class="sw" style="background:#b07c4f"></i>Freijó</span></label>
+            <label class="opt"><input type="radio" name="fin" value="Carvalho natural" data-c="#c9a77c" data-g="1"><span><i class="sw" style="background:#c9a77c"></i>Carvalho</span></label>
+            <label class="opt"><input type="radio" name="fin" value="Nogueira" data-c="#6a4631" data-g="1"><span><i class="sw" style="background:#6a4631"></i>Nogueira</span></label>
+            <label class="opt"><input type="radio" name="fin" value="Off-white" data-c="#ece6da" data-g="0"><span><i class="sw" style="background:#ece6da"></i>Off-white</span></label>
+            <label class="opt"><input type="radio" name="fin" value="Greige" data-c="#b9ad9c" data-g="0"><span><i class="sw" style="background:#b9ad9c"></i>Greige</span></label>
+            <label class="opt"><input type="radio" name="fin" value="Grafite" data-c="#4a4846" data-g="0"><span><i class="sw" style="background:#4a4846"></i>Grafite</span></label>
+            <label class="opt"><input type="radio" name="fin" value="Verde sálvia" data-c="#8b977c" data-g="0"><span><i class="sw" style="background:#8b977c"></i>Sálvia</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>3 · Detalhes</legend>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="det" value="iluminação em LED" data-k="led" checked><span>Fita de LED</span></label>
+            <label class="opt"><input type="checkbox" name="det" value="painel ripado" data-k="ripado" checked><span>Painel ripado</span></label>
+            <label class="opt"><input type="checkbox" name="det" value="puxador cava (sem puxador aparente)" data-k="cava"><span>Puxador cava</span></label>
+            <label class="opt"><input type="checkbox" name="det" value="portas de vidro" data-k="vidro"><span>Portas de vidro</span></label>
+          </div>
+        </fieldset>
+        <div class="two">
+          <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="given-name" placeholder="Como podemos te chamar?"></div>
+          <div class="field"><label for="f-cid">Cidade</label><input id="f-cid" name="cidade" autocomplete="address-level2" value="Catanduva"></div>
+        </div>
+        <div class="field"><label for="f-obs">Algo a mais? <span style="opacity:.7">(opcional)</span></label><textarea id="f-obs" name="obs" placeholder="Medidas aproximadas, prazo, se o imóvel está em obra..."></textarea></div>
+        <div class="send">
+          <p class="preview-msg" id="msg" aria-live="polite"></p>
+          <a class="btn wa" id="send" href="https://wa.me/551730458015" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3Z"/></svg>Enviar pelo WhatsApp</a>
+          <small>Nada é enviado por esta página: o botão só abre o WhatsApp com a mensagem pronta, e você decide se manda.</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="projetos" aria-labelledby="prj-t" style="padding-top:0">
+  <div class="wrap">
+    <div class="head split reveal">
+      <div>
+        <p class="eyebrow">Projetos</p>
+        <h2 id="prj-t" style="margin-top:16px">Ambientes que <em>ganharam vida.</em></h2>
+        <span class="led"></span>
+      </div>
+      <p class="lead">Uma amostra do tipo de trabalho que sai da marcenaria. Toque em uma foto para ampliar.</p>
+    </div>
+    <div class="car gal" data-car>
+      <div class="track" tabindex="0" aria-label="Projetos, carrossel">
+        <figure style="margin:0"><button class="shot" type="button"><img src="assets/img/g-cozinha-escura.jpg" alt="Cozinha com ilha em madeira, banquetas e armários escuros" width="640" height="800" loading="lazy"><figcaption>Cozinha</figcaption></button></figure>
+        <figure style="margin:0"><button class="shot" type="button"><img src="assets/img/g-closet-penteadeira.jpg" alt="Closet com penteadeira e espelho iluminado" width="640" height="800" loading="lazy"><figcaption>Closet</figcaption></button></figure>
+        <figure style="margin:0"><button class="shot" type="button"><img src="assets/img/g-cabeceira.jpg" alt="Cabeceira estofada com arandela e painel de madeira" width="640" height="800" loading="lazy"><figcaption>Dormitório</figcaption></button></figure>
+        <figure style="margin:0"><button class="shot" type="button"><img src="assets/img/g-banheiro-dourado.jpg" alt="Banheiro com espelho oval de moldura dourada e gabinete de madeira" width="640" height="800" loading="lazy"><figcaption>Banheiro</figcaption></button></figure>
+        <figure style="margin:0"><button class="shot" type="button"><img src="assets/img/g-ilha.jpg" alt="Ilha de cozinha com tampo branco e frentes em madeira" width="640" height="800" loading="lazy"><figcaption>Cozinha</figcaption></button></figure>
+        <figure style="margin:0"><button class="shot" type="button"><img src="assets/img/g-sala-ripado.jpg" alt="Sala com painel ripado escuro e luminárias" width="640" height="800" loading="lazy"><figcaption>Sala</figcaption></button></figure>
+        <figure style="margin:0"><button class="shot" type="button"><img src="assets/img/g-closet-escuro.jpg" alt="Closet escuro com nichos iluminados" width="640" height="800" loading="lazy"><figcaption>Closet</figcaption></button></figure>
+      </div>
+      <div class="car-ui">
+        <div class="bar-p" aria-hidden="true"><i></i></div>
+        <div class="arrows">
+          <button type="button" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-dir="1" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="ig reveal">
+      <p>Projeto novo quase todo dia no <b>@moderna.planejados</b>.</p>
+      <a class="btn ghost" href="https://www.instagram.com/moderna.planejados/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Seguir no Instagram</a>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visite" aria-labelledby="vis-t">
+  <div class="wrap v-grid">
+    <div class="reveal" style="display:grid;gap:20px">
+      <p class="eyebrow">Visite</p>
+      <h2 id="vis-t">Vem tomar um café <em>e conversar.</em></h2>
+      <span class="led"></span>
+      <p class="lead">Traga a planta, as fotos do imóvel ou só a ideia. A gente ajuda a transformar em projeto.</p>
+    </div>
+    <dl class="v-card reveal">
+      <div><dt>Endereço</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Atibaia+236+Catanduva+SP" target="_blank" rel="noopener">Rua Atibaia, 236<br>Catanduva, SP · 15810-360</a></dd>
+        <div class="acts"><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Atibaia+236+Catanduva+SP" target="_blank" rel="noopener">Como chegar</a></div></div>
+      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/551730458015" target="_blank" rel="noopener">(17) 3045-8015</a></dd>
+        <div class="acts"><a class="btn wa" href="https://wa.me/551730458015" target="_blank" rel="noopener">Chamar no WhatsApp</a><a class="btn ghost" href="tel:+551730458015">Ligar</a></div></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/moderna.planejados/" target="_blank" rel="noopener">@moderna.planejados</a></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <a class="mark" href="#inicio"><svg viewBox="0 0 22 30" fill="none" aria-hidden="true"><path d="M11 29V6" stroke="currentColor" stroke-width="1.4"/><ellipse cx="11" cy="5" rx="4.2" ry="4" fill="currentColor"/><ellipse cx="5" cy="11.5" rx="4" ry="3.4" fill="currentColor" opacity=".8"/><ellipse cx="17" cy="13" rx="4" ry="3.4" fill="currentColor" opacity=".65"/></svg><span><b>MODERNA</b><small>PLANEJADOS</small></span></a>
+      <nav aria-label="Rodapé"><a href="#ambientes">Ambientes</a><a href="#empresas">Empresas</a><a href="#orcamento">Orçamento</a><a href="#projetos">Projetos</a><a href="https://www.instagram.com/moderna.planejados/">Instagram</a></nav>
+    </div>
+    <small class="legal">Móveis com identidade · Catanduva e região.<br>Proposta não oficial de <a href="https://luccazovedi.tech">Lucca Zovedi</a>. Fotografias ilustrativas de banco de imagens (Unsplash), a substituir pelas fotos dos projetos da Moderna.</small>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn ghost" href="#orcamento">Orçamento</a>
+  <a class="btn wa" href="https://wa.me/551730458015" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<dialog class="lb" id="lb" aria-label="Foto ampliada">
+  <header><span class="count num" id="lb-count"></span><button class="x" type="button" aria-label="Fechar">×</button></header>
+  <figure><img id="lb-img" alt=""></figure>
+  <footer><span id="lb-cap"></span><nav><button type="button" data-lb="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-lb="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></nav></footer>
+</dialog>
+
+<script>
+(()=>{
+  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const WA='551730458015';
+
+  /* reveal on scroll */
+  const targets=$$('.reveal,.steps,.feat-pic,.head');
+  if('IntersectionObserver' in window){
+    targets.forEach(t=>t.classList.add('pre'));
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.12});
+    targets.forEach(t=>io.observe(t));
+  }
+
+  /* header shadow, dock, scroll spy */
+  const top=$('#top'),dock=$('#dock'),heroCta=$('.hero .cta');
+  addEventListener('scroll',()=>top.classList.toggle('scrolled',scrollY>8),{passive:true});
+  if('IntersectionObserver' in window){
+    const foot=$('footer.site');let pastHero=false,atFoot=false;
+    const sync=()=>dock.classList.toggle('on',pastHero&&!atFoot);
+    new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting&&e.boundingClientRect.top<0;sync()}).observe(heroCta);
+    new IntersectionObserver(([e])=>{atFoot=e.isIntersecting;sync()}).observe(foot);
+    const links=$$('.nav ul a');
+    const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+    $$('main section[id]').forEach(s=>spy.observe(s));
+  }
+
+  /* mobile menu */
+  const sheet=$('#sheet'),mb=$('.menu-btn');
+  const setMenu=o=>{sheet.classList.toggle('open',o);sheet.inert=!o;mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)$('.x',sheet).focus();else mb.focus({preventScroll:true})};
+  mb.addEventListener('click',()=>setMenu(true));
+  $('.x',sheet).addEventListener('click',()=>setMenu(false));
+  $$('a',sheet).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))setMenu(false)});
+
+  /* carousels: native scroll-snap + arrows + progress */
+  $$('[data-car]').forEach(car=>{
+    const tr=$('.track',car),bar=$('.bar-p i',car),[prev,next]=$$('.arrows button',car);
+    const step=()=>{const c=tr.children[0],gap=parseFloat(getComputedStyle(tr).columnGap)||0;return c.getBoundingClientRect().width+gap};
+    const upd=()=>{const max=tr.scrollWidth-tr.clientWidth,p=max>0?tr.scrollLeft/max:0,w=Math.min(1,tr.clientWidth/tr.scrollWidth);
+      bar.style.setProperty('--w',(w*100)+'%');bar.style.setProperty('--w-n',w);bar.style.setProperty('--p',p);
+      prev.disabled=tr.scrollLeft<4;next.disabled=tr.scrollLeft>max-4};
+    $$('.arrows button',car).forEach(b=>b.addEventListener('click',()=>tr.scrollBy({left:step()*+b.dataset.dir,behavior:reduce?'auto':'smooth'})));
+    tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+    tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();tr.scrollBy({left:step()*(e.key==='ArrowRight'?1:-1),behavior:reduce?'auto':'smooth'})}});
+    /* drag with mouse on desktop */
+    let down=false,sx=0,sl=0,moved=false;
+    tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=tr.scrollLeft;tr.style.scrollSnapType='none';tr.style.cursor='grabbing'});
+    addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;tr.scrollLeft=sl-dx});
+    addEventListener('pointerup',()=>{if(!down)return;down=false;tr.style.cursor='';const s=step(),t=Math.round(tr.scrollLeft/s)*s;tr.scrollTo({left:t,behavior:'smooth'});setTimeout(()=>tr.style.scrollSnapType='',400)});
+    tr.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+    tr.addEventListener('dragstart',e=>e.preventDefault());
+    addEventListener('resize',upd);upd();
+  });
+
+  /* ambiente cards preselect the configurator */
+  $$('.amb[data-amb]').forEach(a=>a.addEventListener('click',()=>{const r=$(`#opt-amb input[value="${a.dataset.amb}"]`);if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}));
+
+  /* configurator */
+  const form=$('#conf-form'),cab=$('#cab'),msg=$('#msg'),send=$('#send');
+  const render=()=>{
+    const fd=new FormData(form),amb=fd.get('amb'),fin=$('input[name=fin]:checked',form);
+    const dets=$$('input[name=det]:checked',form);const k=Object.fromEntries(dets.map(d=>[d.dataset.k,1]));
+    cab.style.setProperty('--door',fin.dataset.c);cab.style.setProperty('--grain',fin.dataset.g==='1'?.55:.08);
+    const dark=['Grafite','Nogueira'].includes(fin.value);
+    cab.style.setProperty('--handle',dark?'#d9b77a':'#a8834c');
+    cab.dataset.led=k.led?1:0;cab.dataset.ripado=k.ripado?1:0;cab.dataset.handle=k.cava?'cava':'perfil';
+    $$('.row.up .door',cab).forEach(d=>d.style.backgroundImage=k.vidro?'linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.05) 40%,rgba(255,255,255,.2)),linear-gradient(rgba(40,34,28,.55),rgba(40,34,28,.55))':'');
+    $('#lbl-amb').textContent=amb;$('#lbl-fin').textContent=fin.value;
+    const nome=fd.get('nome').trim(),cid=fd.get('cidade').trim(),obs=fd.get('obs').trim();
+    let t=`Olá, Moderna! ${nome?`Aqui é ${nome}. `:''}Quero um orçamento de móveis planejados.\n\nAmbiente: ${amb}\nAcabamento: ${fin.value}`;
+    if(dets.length)t+=`\nDetalhes: ${dets.map(d=>d.value).join(', ')}`;
+    if(cid)t+=`\nCidade: ${cid}`;
+    if(obs)t+=`\nObservações: ${obs}`;
+    msg.textContent=t;send.href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  };
+  form.addEventListener('input',render);form.addEventListener('change',render);form.addEventListener('submit',e=>e.preventDefault());
+  render();
+
+  /* lightbox */
+  const lb=$('#lb'),lbImg=$('#lb-img'),shots=$$('.shot');let cur=0;
+  const show=i=>{cur=(i+shots.length)%shots.length;const im=$('img',shots[cur]);lbImg.classList.add('swap');
+    setTimeout(()=>{lbImg.src=im.src;lbImg.alt=im.alt;$('#lb-cap').textContent=$('figcaption',shots[cur]).textContent;$('#lb-count').textContent=`${cur+1} / ${shots.length}`;lbImg.onload=()=>lbImg.classList.remove('swap');if(lbImg.complete)lbImg.classList.remove('swap')},reduce?0:140)};
+  shots.forEach((s,i)=>s.addEventListener('click',()=>{show(i);lb.showModal();document.body.style.overflow='hidden'}));
+  lb.addEventListener('close',()=>{document.body.style.overflow='';shots[cur].focus({preventScroll:true})});
+  $('.x',lb).addEventListener('click',()=>lb.close());
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')lb.close()});
+  $$('[data-lb]',lb).forEach(b=>b.addEventListener('click',()=>show(cur+ +b.dataset.lb)));
+  lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+  let tx=null;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+  lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
+
+  /* gentle parallax on the workshop photo */
+  const par=$('[data-parallax]');
+  if(par&&!reduce){let raf=0;const tick=()=>{raf=0;const r=par.parentElement.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;const p=(r.top+r.height/2-vh/2)/vh;par.style.setProperty('--py',(p*-40).toFixed(1)+'px')};addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});tick()}
+})();
+</script>
+</body>
+</html>

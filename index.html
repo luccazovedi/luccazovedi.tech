@@ -68,7 +68,7 @@
         "sameAs": [
           "https://github.com/luccazovedi",
           "https://www.linkedin.com/in/luccazovedi",
-          "https://www.instagram.com/luccazovedi",
+          "https://www.instagram.com/zovedi.dev",
           "https://x.com/luccazovedi"
         ]
       }
@@ -118,7 +118,7 @@
 
       <nav class="strip" aria-label="Frentes">
         <a href="#g-product"><strong class="num" data-count="1">1</strong><span class="strip-t" data-i18n="f.product">Produto SaaS</span><span class="strip-d" data-i18n="f.product.d">Do MVP à cobrança recorrente: autenticação, painel, integrações e pagamentos.</span></a>
-        <a href="#g-site"><strong class="num" data-count="5">5</strong><span class="strip-t" data-i18n="f.site">Sites para negócios</span><span class="strip-d" data-i18n="f.site.d">Rápidos, bem posicionados no Google e feitos para converter visita em contato.</span></a>
+        <a href="#g-site"><strong class="num" data-count="6">6</strong><span class="strip-t" data-i18n="f.site">Sites para negócios</span><span class="strip-d" data-i18n="f.site.d">Rápidos, bem posicionados no Google e feitos para converter visita em contato.</span></a>
         <a href="#g-system"><strong class="num" data-count="3">3</strong><span class="strip-t" data-i18n="f.system">Sistemas</span><span class="strip-d" data-i18n="f.system.d">ERPs, APIs e microsserviços com dados bem modelados e deploy automatizado.</span></a>
       </nav>
 
@@ -127,58 +127,65 @@
         <!-- A lista abaixo é gerada por "node scripts/prerender.mjs" a partir de projects.js; não edite à mão. -->
         <div id="projects"><!--prerender:start--><div class="group" id="g-product">
           <h3 class="group-title">Produtos<span class="count">1</span></h3>
-          <article class="feature">
+          <article class="feature" id="meuchatfinanceiro">
             <a class="shot" href="https://meuchatfinanceiro.com.br" target="_blank" rel="noopener" tabindex="-1"><img src="assets/meuchatfinanceiro.jpg" alt="Tela inicial do site MeuChatFinanceiro" loading="lazy" decoding="async" width="718" height="449" sizes="(min-width: 900px) 60vw, 100vw"></a>
             <div class="feature-body">
               <h4 class="name"><a href="https://meuchatfinanceiro.com.br" target="_blank" rel="noopener">MeuChatFinanceiro<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4>
               <p>Assistente financeiro com IA pelo WhatsApp. O usuário registra gastos por texto, áudio ou foto e acompanha tudo em um dashboard com metas, orçamentos, fluxo de caixa e relatórios.</p>
               <p class="tags">Next.js · TypeScript · Supabase · Stripe · n8n</p>
-              <p class="year">2026</p>
+              <p class="meta"><span class="year">2026</span></p>
             </div>
           </article>
         </div><div class="group" id="g-site">
-          <h3 class="group-title">Sites<span class="count">5</span></h3>
-          <ul class="sites"><li class="site">
+          <h3 class="group-title">Sites<span class="count">6</span></h3>
+          <ul class="sites"><li class="site wide" id="dcproducoes">
             <a class="shot" href="https://luccazovedi.github.io/dcproducoes/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/dcproducoes.jpg" alt="Tela inicial do site DC Produções &amp; Eventos" loading="lazy" decoding="async" width="718" height="449" sizes="(min-width: 900px) 50vw, 100vw"></a>
-            <div class="site-head"><h4 class="name"><a href="https://luccazovedi.github.io/dcproducoes/" target="_blank" rel="noopener">DC Produções &amp; Eventos<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4><span class="year">2026</span></div>
+            <div class="site-head"><h4 class="name"><a href="https://luccazovedi.github.io/dcproducoes/" target="_blank" rel="noopener">DC Produções &amp; Eventos<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4><span class="meta"><span class="year">2026</span></span></div>
             <p>Site institucional de uma produtora de eventos corporativos, shows e audiovisual. HTML, CSS modular e JavaScript puro, com imagens em WebP e animações de scroll.</p>
-          </li><li class="site">
+          </li><li class="site" id="gracianos">
+            <a class="shot" href="https://luccazovedi.tech/gracianos/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/gracianos.jpg" alt="Tela inicial do site Graciano's" loading="lazy" decoding="async" width="718" height="449" sizes="(min-width: 900px) 50vw, 100vw"></a>
+            <div class="site-head"><h4 class="name"><a href="https://luccazovedi.tech/gracianos/" target="_blank" rel="noopener">Graciano's<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4><span class="meta"><span class="badge">Proposta</span><span class="year">2026</span></span></div>
+            <p>Landing page para uma casa de alfaiataria em couro com 50 anos de história. Visual de couro conhaque com pesponto, tipografia clássica e uma etiqueta gravada interativa com o nome do cliente.</p>
+          </li><li class="site" id="julia-personal">
             <a class="shot" href="https://juliapersonal.com.br" target="_blank" rel="noopener" tabindex="-1"><img src="assets/julia-personal.jpg" alt="Tela inicial do site Julia Personal" loading="lazy" decoding="async" width="718" height="449" sizes="(min-width: 900px) 50vw, 100vw"></a>
-            <div class="site-head"><h4 class="name"><a href="https://juliapersonal.com.br" target="_blank" rel="noopener">Julia Personal<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4><span class="year">2026</span></div>
+            <div class="site-head"><h4 class="name"><a href="https://juliapersonal.com.br" target="_blank" rel="noopener">Julia Personal<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4><span class="meta"><span class="year">2026</span></span></div>
             <p>Landing page de consultoria de treino e nutrição, focada em performance, SEO e conversão. Componentes Astro, dados estruturados e animações sem bibliotecas externas.</p>
-          </li><li class="site">
+          </li><li class="site" id="dra-tais-bonilha">
             <a class="shot" href="https://luccazovedi.github.io/dra-tais-bonilha-redesign/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/dra-tais-bonilha.jpg" alt="Tela inicial do site Dra. Taís Bonilha" loading="lazy" decoding="async" width="718" height="449" sizes="(min-width: 900px) 50vw, 100vw"></a>
-            <div class="site-head"><h4 class="name"><a href="https://luccazovedi.github.io/dra-tais-bonilha-redesign/" target="_blank" rel="noopener">Dra. Taís Bonilha<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4><span class="year">2026</span></div>
+            <div class="site-head"><h4 class="name"><a href="https://luccazovedi.github.io/dra-tais-bonilha-redesign/" target="_blank" rel="noopener">Dra. Taís Bonilha<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4><span class="meta"><span class="year">2026</span></span></div>
             <p>Redesign conceitual, mobile-first, de um site de dermatologia clínica, com calendário de agendamento interativo inspirado no Cal.com.</p>
-          </li><li class="site">
+          </li><li class="site" id="vitor-eletricista">
             <a class="shot" href="https://luccazovedi.github.io/Vitor-Eletricista/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/vitor-eletricista.jpg" alt="Tela inicial do site Vitor Eletricista" loading="lazy" decoding="async" width="718" height="449" sizes="(min-width: 900px) 50vw, 100vw"></a>
-            <div class="site-head"><h4 class="name"><a href="https://luccazovedi.github.io/Vitor-Eletricista/" target="_blank" rel="noopener">Vitor Eletricista<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4><span class="year">2026</span></div>
+            <div class="site-head"><h4 class="name"><a href="https://luccazovedi.github.io/Vitor-Eletricista/" target="_blank" rel="noopener">Vitor Eletricista<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4><span class="meta"><span class="year">2026</span></span></div>
             <p>Site de serviços elétricos em São Paulo com páginas regionais, SEO local completo (schema LocalBusiness, sitemap) e instalação como PWA.</p>
-          </li><li class="site">
+          </li><li class="site wide" id="hayashi-sushi">
             <a class="shot" href="https://luccazovedi.github.io/Hayashi-Sushi/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/hayashi-sushi.jpg" alt="Tela inicial do site Hayashi Sushi" loading="lazy" decoding="async" width="718" height="449" sizes="(min-width: 900px) 50vw, 100vw"></a>
-            <div class="site-head"><h4 class="name"><a href="https://luccazovedi.github.io/Hayashi-Sushi/" target="_blank" rel="noopener">Hayashi Sushi<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4><span class="year">2026</span></div>
+            <div class="site-head"><h4 class="name"><a href="https://luccazovedi.github.io/Hayashi-Sushi/" target="_blank" rel="noopener">Hayashi Sushi<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4><span class="meta"><span class="year">2026</span></span></div>
             <p>Site de página única para um restaurante de culinária japonesa, com visual escuro e tipografia serifada. Apresenta a filosofia da casa, os destaques do menu, horários e reservas pelo Instagram.</p>
           </li></ul>
         </div><div class="group" id="g-system">
           <h3 class="group-title">Sistemas<span class="count">3</span></h3>
-          <ul class="rows"><li class="row">
+          <ul class="rows"><li class="row" id="academia">
             <h4 class="name"><a href="https://github.com/luccazovedi/distributed-app-ci-cd" target="_blank" rel="noopener">Sistema de Controle de Academia<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4>
             <p>Gestão de academia com 4 microsserviços Spring Boot, comunicação REST e Kafka, um PostgreSQL por serviço, app Flutter, CI/CD no GitHub Actions e monitoramento com Prometheus e Grafana.</p>
             <p class="tags">Spring Boot · Kafka · Flutter · Docker · CI/CD</p>
-            <span class="year">2026</span>
-          </li><li class="row">
+            <span class="meta"><span class="year">2026</span></span>
+          </li><li class="row" id="diagnostico-hardware">
             <h4 class="name"><a href="https://github.com/luccazovedi/hardware-diagnosis-cloud-app" target="_blank" rel="noopener">Diagnóstico de Hardware na Nuvem<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4>
             <p>Sistema especialista para diagnóstico de hardware, com interface Streamlit e backend Flask, hospedado na AWS com EC2 e S3.</p>
             <p class="tags">Python · Flask · Streamlit · AWS</p>
-            <span class="year">2025</span>
-          </li><li class="row">
+            <span class="meta"><span class="year">2025</span></span>
+          </li><li class="row" id="microsservicos-fastapi">
             <h4 class="name"><a href="https://github.com/luccazovedi/Microsservice-FastAPI" target="_blank" rel="noopener">Microsserviços com FastAPI<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></h4>
             <p>Dois microsserviços de pagamento com comunicação síncrona, usados para simular falhas e timeouts entre serviços em Docker.</p>
             <p class="tags">Python · FastAPI · Docker</p>
-            <span class="year">2026</span>
+            <span class="meta"><span class="year">2026</span></span>
           </li></ul>
         </div><!--prerender:end--></div>
-        <p class="more"><a class="link" href="https://github.com/luccazovedi?tab=repositories" target="_blank" rel="noopener"><span data-i18n="projects.more">Ver todos os repositórios no GitHub</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p>
+        <p class="more">
+          <a class="link" id="insta" href="https://www.instagram.com/zovedi.dev" target="_blank" rel="noopener me"><span><span data-i18n="projects.insta">Projetos novos no Instagram</span> <span class="handle">@zovedi.dev</span></span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          <a class="link" href="https://github.com/luccazovedi?tab=repositories" target="_blank" rel="noopener"><span data-i18n="projects.more">Ver todos os repositórios no GitHub</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+        </p>
       </section>
 
       <section id="processo" class="section" aria-labelledby="processo-h">

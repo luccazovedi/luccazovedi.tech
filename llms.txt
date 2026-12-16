@@ -6,21 +6,22 @@ Formado em Análise e Desenvolvimento de Sistemas pelo IFSP. Stack principal: La
 
 ## Projetos
 
-- [MeuChatFinanceiro](https://meuchatfinanceiro.com.br): assistente financeiro com IA pelo WhatsApp, com dashboard de metas, orçamentos e relatórios (Next.js, Supabase, Stripe, n8n).
-- [DC Produções & Eventos](https://luccazovedi.github.io/dcproducoes/): site institucional de uma produtora de eventos.
-- [Julia Personal](https://juliapersonal.com.br): landing page de consultoria de treino e nutrição (Astro, Tailwind CSS).
-- [Dra. Taís Bonilha](https://luccazovedi.github.io/dra-tais-bonilha-redesign/): redesign conceitual de um site de dermatologia.
-- [Vitor Eletricista](https://luccazovedi.github.io/Vitor-Eletricista/): site de serviços elétricos com SEO local e PWA.
-- [Hayashi Sushi](https://luccazovedi.github.io/Hayashi-Sushi/): site de página única para um restaurante japonês, com menu, horários e reservas.
-- [Sistema de Controle de Academia](https://github.com/luccazovedi/distributed-app-ci-cd): microsserviços Spring Boot com Kafka, app Flutter e CI/CD.
-- [Diagnóstico de Hardware na Nuvem](https://github.com/luccazovedi/hardware-diagnosis-cloud-app): sistema especialista com Streamlit e Flask na AWS.
-- [Microsserviços com FastAPI](https://github.com/luccazovedi/Microsservice-FastAPI): dois microsserviços de pagamento em Docker.
+- [MeuChatFinanceiro](https://meuchatfinanceiro.com.br): Assistente financeiro com IA pelo WhatsApp. O usuário registra gastos por texto, áudio ou foto e acompanha tudo em um dashboard com metas, orçamentos, fluxo de caixa e relatórios. Stack: Next.js, TypeScript, Supabase, Stripe, n8n.
+- [DC Produções & Eventos](https://luccazovedi.github.io/dcproducoes/): Site institucional de uma produtora de eventos corporativos, shows e audiovisual. HTML, CSS modular e JavaScript puro, com imagens em WebP e animações de scroll. Stack: HTML, CSS, JavaScript, Cloudflare.
+- [Graciano's](https://luccazovedi.tech/gracianos/) (Proposta): Landing page para uma casa de alfaiataria em couro com 50 anos de história. Visual de couro conhaque com pesponto, tipografia clássica e uma etiqueta gravada interativa com o nome do cliente. Stack: HTML, CSS, JavaScript.
+- [Julia Personal](https://juliapersonal.com.br): Landing page de consultoria de treino e nutrição, focada em performance, SEO e conversão. Componentes Astro, dados estruturados e animações sem bibliotecas externas. Stack: Astro, Tailwind CSS, SEO.
+- [Dra. Taís Bonilha](https://luccazovedi.github.io/dra-tais-bonilha-redesign/): Redesign conceitual, mobile-first, de um site de dermatologia clínica, com calendário de agendamento interativo inspirado no Cal.com. Stack: HTML, CSS, JavaScript.
+- [Vitor Eletricista](https://luccazovedi.github.io/Vitor-Eletricista/): Site de serviços elétricos em São Paulo com páginas regionais, SEO local completo (schema LocalBusiness, sitemap) e instalação como PWA. Stack: Tailwind CSS, SEO local, PWA.
+- [Hayashi Sushi](https://luccazovedi.github.io/Hayashi-Sushi/): Site de página única para um restaurante de culinária japonesa, com visual escuro e tipografia serifada. Apresenta a filosofia da casa, os destaques do menu, horários e reservas pelo Instagram. Stack: HTML, CSS, JavaScript.
+- [Sistema de Controle de Academia](https://github.com/luccazovedi/distributed-app-ci-cd): Gestão de academia com 4 microsserviços Spring Boot, comunicação REST e Kafka, um PostgreSQL por serviço, app Flutter, CI/CD no GitHub Actions e monitoramento com Prometheus e Grafana. Stack: Spring Boot, Kafka, Flutter, Docker, CI/CD.
+- [Diagnóstico de Hardware na Nuvem](https://github.com/luccazovedi/hardware-diagnosis-cloud-app): Sistema especialista para diagnóstico de hardware, com interface Streamlit e backend Flask, hospedado na AWS com EC2 e S3. Stack: Python, Flask, Streamlit, AWS.
+- [Microsserviços com FastAPI](https://github.com/luccazovedi/Microsservice-FastAPI): Dois microsserviços de pagamento com comunicação síncrona, usados para simular falhas e timeouts entre serviços em Docker. Stack: Python, FastAPI, Docker.
 
 ## Contato
 
 - E-mail: luccazovedi@gmail.com
 - [GitHub](https://github.com/luccazovedi)
 - [LinkedIn](https://www.linkedin.com/in/luccazovedi)
-- [Instagram](https://www.instagram.com/luccazovedi)
+- [Instagram de dev, @zovedi.dev](https://www.instagram.com/zovedi.dev)
 - [X](https://x.com/luccazovedi)
 - [Site](https://luccazovedi.tech/)

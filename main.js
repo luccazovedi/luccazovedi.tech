@@ -20,7 +20,7 @@
       "f.product": "Produto SaaS", "f.product.d": "Do MVP à cobrança recorrente: autenticação, painel, integrações e pagamentos.",
       "f.site": "Sites para negócios", "f.site.d": "Rápidos, bem posicionados no Google e feitos para converter visita em contato.",
       "f.system": "Sistemas", "f.system.d": "ERPs, APIs e microsserviços com dados bem modelados e deploy automatizado.",
-      "projects.more": "Ver todos os repositórios no GitHub",
+      "projects.more": "Ver todos os repositórios no GitHub", "projects.insta": "Projetos novos no Instagram",
       s1: "Entender o problema", "s1.d": "O que precisa mudar no negócio e como saber se mudou.",
       s2: "Modelar os dados", "s2.d": "Entidades, regras e banco definidos antes da primeira tela.",
       s3: "Entregar a interface", "s3.d": "Telas rápidas, acessíveis e fáceis de usar no celular.",
@@ -51,7 +51,7 @@
       "f.product": "SaaS product", "f.product.d": "From MVP to recurring billing: auth, dashboard, integrations and payments.",
       "f.site": "Business websites", "f.site.d": "Fast, well ranked on Google and built to turn visits into leads.",
       "f.system": "Systems", "f.system.d": "ERPs, APIs and microservices with well-modeled data and automated deploys.",
-      "projects.more": "See every repository on GitHub",
+      "projects.more": "See every repository on GitHub", "projects.insta": "New projects on Instagram",
       s1: "Understand the problem", "s1.d": "What has to change in the business and how to tell it did.",
       s2: "Model the data", "s2.d": "Entities, rules and database settled before the first screen.",
       s3: "Ship the interface", "s3.d": "Fast, accessible screens that work well on a phone.",
@@ -119,6 +119,14 @@
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // Strip numbers follow projects.js, so adding a project never leaves them stale.
+  const counts = window.Render.counts(PROJECTS);
+  $$(".strip a[href^='#g-'] [data-count]").forEach((el) => {
+    const n = counts[el.closest("a").getAttribute("href").slice(3)] || 0;
+    el.dataset.count = n;
+    el.textContent = n;
+  });
+
   // Strip numbers count up once, the first time they are seen.
   if (io) {
     const counter = new IntersectionObserver((entries) => entries.forEach((en) => {
@@ -160,6 +168,14 @@
     clearTimeout(copyTimer);
     copyTimer = setTimeout(() => { $("span", copy).textContent = t("cta.copy"); copy.classList.remove("done"); }, 1800);
   });
+
+  const insta = SITE.instagram, instaLink = $("#insta");
+  if (insta && insta.url) {
+    instaLink.href = insta.url;
+    $(".handle", instaLink).textContent = "@" + insta.handle;
+  } else {
+    instaLink.hidden = true;
+  }
 
   $("#social").innerHTML = Object.entries(SITE.social || {})
     .filter(([, url]) => url)

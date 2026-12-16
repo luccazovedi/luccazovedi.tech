@@ -5,16 +5,22 @@
  *   live:  URL do site no ar (opcional)
  *   code:  URL do repositório (só aparece em "product" e "system";
  *          projetos do tipo "site" mostram apenas o link do site)
- *   image: prévia do site (arquivo em assets/, opcional)
- * A ordem da lista é a ordem na página.
+ *   image: prévia do site (arquivo em assets/, 718x449; gere com
+ *          node scripts/shot.mjs <url> <slug>)
+ *   slug:  identificador curto; vira âncora (luccazovedi.tech/#slug),
+ *          bom para divulgar um projeto específico
+ *   badge: selo opcional ao lado do ano, ex. { pt: "Proposta", en: "Proposal" }
+ * A ordem da lista é a ordem na página. Passo a passo no README.
  */
 window.SITE = {
   email: "luccazovedi@gmail.com",
+  // Perfil de dev no Instagram, divulgado na seção de trabalhos.
+  instagram: { handle: "zovedi.dev", url: "https://www.instagram.com/zovedi.dev" },
   // Redes exibidas no contato e no rodapé. Deixe "" para esconder uma delas.
   social: {
     GitHub: "https://github.com/luccazovedi",
     LinkedIn: "https://www.linkedin.com/in/luccazovedi",
-    Instagram: "https://www.instagram.com/luccazovedi",
+    Instagram: "https://www.instagram.com/zovedi.dev",
     X: "https://x.com/luccazovedi"
   }
 };
@@ -24,6 +30,7 @@ window.PROJECTS = [
     show: true,
     type: "product",
     name: "MeuChatFinanceiro",
+    slug: "meuchatfinanceiro",
     year: "2026",
     pt: "Assistente financeiro com IA pelo WhatsApp. O usuário registra gastos por texto, áudio ou foto e acompanha tudo em um dashboard com metas, orçamentos, fluxo de caixa e relatórios.",
     en: "AI finance assistant on WhatsApp. Users log expenses by text, audio or photo and track everything on a dashboard with goals, budgets, cash flow and reports.",
@@ -35,6 +42,7 @@ window.PROJECTS = [
     show: true,
     type: "site",
     name: "DC Produções & Eventos",
+    slug: "dcproducoes",
     year: "2026",
     pt: "Site institucional de uma produtora de eventos corporativos, shows e audiovisual. HTML, CSS modular e JavaScript puro, com imagens em WebP e animações de scroll.",
     en: "Corporate site for an events and audiovisual production company. Plain HTML, modular CSS and vanilla JavaScript, with WebP images and scroll animations.",
@@ -45,7 +53,21 @@ window.PROJECTS = [
   {
     show: true,
     type: "site",
+    name: "Graciano's",
+    slug: "gracianos",
+    year: "2026",
+    badge: { pt: "Proposta", en: "Proposal" },
+    pt: "Landing page para uma casa de alfaiataria em couro com 50 anos de história. Visual de couro conhaque com pesponto, tipografia clássica e uma etiqueta gravada interativa com o nome do cliente.",
+    en: "Landing page for a 50-year-old leather tailoring house. Cognac leather look with saddle stitching, classic typography and an interactive debossed name tag.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    live: "https://luccazovedi.tech/gracianos/",
+    image: "assets/gracianos.jpg"
+  },
+  {
+    show: true,
+    type: "site",
     name: "Julia Personal",
+    slug: "julia-personal",
     year: "2026",
     pt: "Landing page de consultoria de treino e nutrição, focada em performance, SEO e conversão. Componentes Astro, dados estruturados e animações sem bibliotecas externas.",
     en: "Landing page for a training and nutrition coach, built for performance, SEO and conversion. Astro components, structured data and library-free animations.",
@@ -57,6 +79,7 @@ window.PROJECTS = [
     show: true,
     type: "site",
     name: "Dra. Taís Bonilha",
+    slug: "dra-tais-bonilha",
     year: "2026",
     pt: "Redesign conceitual, mobile-first, de um site de dermatologia clínica, com calendário de agendamento interativo inspirado no Cal.com.",
     en: "Mobile-first concept redesign of a dermatology clinic site, with an interactive booking calendar inspired by Cal.com.",
@@ -68,6 +91,7 @@ window.PROJECTS = [
     show: true,
     type: "site",
     name: "Vitor Eletricista",
+    slug: "vitor-eletricista",
     year: "2026",
     pt: "Site de serviços elétricos em São Paulo com páginas regionais, SEO local completo (schema LocalBusiness, sitemap) e instalação como PWA.",
     en: "Electrical services site in São Paulo with regional pages, full local SEO (LocalBusiness schema, sitemap) and PWA install.",
@@ -79,6 +103,7 @@ window.PROJECTS = [
     show: true,
     type: "site",
     name: "Hayashi Sushi",
+    slug: "hayashi-sushi",
     year: "2026",
     pt: "Site de página única para um restaurante de culinária japonesa, com visual escuro e tipografia serifada. Apresenta a filosofia da casa, os destaques do menu, horários e reservas pelo Instagram.",
     en: "Single-page site for a Japanese restaurant, with a dark look and serif typography. It presents the house philosophy, menu highlights, opening hours and reservations through Instagram.",
@@ -90,6 +115,7 @@ window.PROJECTS = [
     show: true,
     type: "system",
     name: "Sistema de Controle de Academia",
+    slug: "academia",
     year: "2026",
     pt: "Gestão de academia com 4 microsserviços Spring Boot, comunicação REST e Kafka, um PostgreSQL por serviço, app Flutter, CI/CD no GitHub Actions e monitoramento com Prometheus e Grafana.",
     en: "Gym management with 4 Spring Boot microservices, REST and Kafka messaging, one PostgreSQL per service, a Flutter app, GitHub Actions CI/CD and Prometheus + Grafana monitoring.",
@@ -100,6 +126,7 @@ window.PROJECTS = [
     show: true,
     type: "system",
     name: "Diagnóstico de Hardware na Nuvem",
+    slug: "diagnostico-hardware",
     year: "2025",
     pt: "Sistema especialista para diagnóstico de hardware, com interface Streamlit e backend Flask, hospedado na AWS com EC2 e S3.",
     en: "Expert system for hardware diagnosis, with a Streamlit interface and a Flask backend, hosted on AWS with EC2 and S3.",
@@ -110,6 +137,7 @@ window.PROJECTS = [
     show: true,
     type: "system",
     name: "Microsserviços com FastAPI",
+    slug: "microsservicos-fastapi",
     year: "2026",
     pt: "Dois microsserviços de pagamento com comunicação síncrona, usados para simular falhas e timeouts entre serviços em Docker.",
     en: "Two payment microservices with synchronous communication, used to simulate failures and timeouts between services in Docker.",

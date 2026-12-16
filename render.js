@@ -15,9 +15,14 @@
     ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(p.name)}${ARROW}</a>`
     : esc(p.name)}</${tag}>`;
 
+  // Anchor id for a project, so luccazovedi.tech/#slug points straight at it.
+  const idOf = (p) => (p.slug ? ` id="${esc(p.slug)}"` : "");
+
   function projects(list, lang, t) {
     const alt = lang === "pt" ? "Tela inicial do site " : "Home page of ";
     const text = (p) => esc(p[lang] || p.pt || "");
+    const badge = (p) => (p.badge ? `<span class="badge">${esc(p.badge[lang] || p.badge.pt || "")}</span>` : "");
+    const year = (p) => `<span class="meta">${badge(p)}<span class="year">${esc(p.year || "")}</span></span>`;
     const types = [...new Set(list.map((p) => p.type))];
 
     return types.map((type) => {
@@ -26,33 +31,37 @@
       if (type === "product") {
         body = items.map((p) => {
           const url = urlOf(p);
-          return `<article class="feature">
+          return `<article class="feature"${idOf(p)}>
             ${shot(p, url, alt, "(min-width: 900px) 60vw, 100vw")}
             <div class="feature-body">
               ${title(p, url, "h4")}
               <p>${text(p)}</p>
               ${tags(p)}
-              <p class="year">${esc(p.year || "")}</p>
+              <p class="meta">${badge(p)}<span class="year">${esc(p.year || "")}</span></p>
             </div>
           </article>`;
         }).join("");
       } else if (type === "site") {
-        body = `<ul class="sites">${items.map((p) => {
+        // The first site spans the full row; with an even total the last one does too,
+        // so the two-column grid never ends on a lone card.
+        const last = items.length - 1;
+        body = `<ul class="sites">${items.map((p, i) => {
           const url = urlOf(p);
-          return `<li class="site">
+          const wide = i === 0 || (i === last && items.length % 2 === 0);
+          return `<li class="site${wide ? " wide" : ""}"${idOf(p)}>
             ${shot(p, url, alt, "(min-width: 900px) 50vw, 100vw")}
-            <div class="site-head">${title(p, url, "h4")}<span class="year">${esc(p.year || "")}</span></div>
+            <div class="site-head">${title(p, url, "h4")}${year(p)}</div>
             <p>${text(p)}</p>
           </li>`;
         }).join("")}</ul>`;
       } else {
         body = `<ul class="rows">${items.map((p) => {
           const url = urlOf(p);
-          return `<li class="row">
+          return `<li class="row"${idOf(p)}>
             ${title(p, url, "h4")}
             <p>${text(p)}</p>
             ${tags(p)}
-            <span class="year">${esc(p.year || "")}</span>
+            ${year(p)}
           </li>`;
         }).join("")}</ul>`;
       }
@@ -63,5 +72,8 @@
     }).join("");
   }
 
-  root.Render = { projects, esc, ARROW };
+  // Count per group, for the numbers in the strip under the hero.
+  const counts = (list) => list.reduce((acc, p) => ((acc[p.type] = (acc[p.type] || 0) + 1), acc), {});
+
+  root.Render = { projects, counts, esc, ARROW };
 })(typeof window !== "undefined" ? window : globalThis);

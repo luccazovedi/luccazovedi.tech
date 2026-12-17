@@ -70,8 +70,8 @@ window.PROJECTS = [
     slug: "nutri-rogerio-maschiao",
     year: "2026",
     badge: { pt: "Proposta", en: "Proposal" },
-    pt: "Redesenho do site de um nutricionista esportivo em São Paulo, construído em torno da avaliação por ultrassom BodyMetrix: simulador interativo de leitura por ponto do corpo, consulta presencial ou online com View Transitions e agendamento pelo WhatsApp com mensagem pronta.",
-    en: "Redesign of a São Paulo sports nutritionist's site, built around his BodyMetrix ultrasound assessment: an interactive per-site body reading simulator, in-person or online consult flow with View Transitions, and WhatsApp booking with a prefilled message.",
+    pt: "Redesenho do site de um nutricionista esportivo em São Paulo, construído em torno da avaliação por ultrassom BodyMetrix: exemplo de leitura interativo por ponto do corpo, comparação entre consulta presencial e online e agendamento pelo WhatsApp com mensagem pronta.",
+    en: "Redesign of a São Paulo sports nutritionist's site, built around his BodyMetrix ultrasound assessment: an interactive per-site reading example, an in-person vs online consult comparison and WhatsApp booking with a prefilled message.",
     tags: ["HTML", "CSS", "JavaScript"],
     live: "https://luccazovedi.tech/nutri-rogerio-maschiao/",
     image: "assets/nutri-rogerio-maschiao.jpg"

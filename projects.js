@@ -66,6 +66,32 @@ window.PROJECTS = [
   {
     show: true,
     type: "site",
+    name: "Rogério Maschião",
+    slug: "nutri-rogerio-maschiao",
+    year: "2026",
+    badge: { pt: "Proposta", en: "Proposal" },
+    pt: "Redesenho do site de um nutricionista esportivo em São Paulo, construído em torno da avaliação por ultrassom BodyMetrix: exemplo de leitura interativo por ponto do corpo, comparação entre consulta presencial e online e agendamento pelo WhatsApp com mensagem pronta.",
+    en: "Redesign of a São Paulo sports nutritionist's site, built around his BodyMetrix ultrasound assessment: an interactive per-site reading example, an in-person vs online consult comparison and WhatsApp booking with a prefilled message.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    live: "https://luccazovedi.tech/nutri-rogerio-maschiao/",
+    image: "assets/nutri-rogerio-maschiao.jpg"
+  },
+  {
+    show: true,
+    type: "site",
+    name: "Moderna Planejados",
+    slug: "moderna-planejados",
+    year: "2026",
+    badge: { pt: "Proposta", en: "Proposal" },
+    pt: "Landing page para uma marcenaria de móveis planejados com 14 anos em Catanduva (SP). Madeira freijó e luz de LED no visual, revelação em ripado no hero e um montador de orçamento que abre o WhatsApp com o pedido preenchido.",
+    en: "Landing page for a 14-year-old custom furniture maker in Catanduva, Brazil. Freijó wood and LED light in the look, a slatted reveal on the hero and a quote builder that opens WhatsApp with the request filled in.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    live: "https://luccazovedi.tech/moderna-planejados/",
+    image: "assets/moderna-planejados.jpg"
+  },
+  {
+    show: true,
+    type: "site",
     name: "Julia Personal",
     slug: "julia-personal",
     year: "2026",

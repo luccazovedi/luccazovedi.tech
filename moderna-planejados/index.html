@@ -157,6 +157,57 @@ section{padding:clamp(76px,11vw,140px) 0}
 .cab[data-led="1"] .ledline{opacity:1}
 .cab .panel{height:236px;border-radius:2px;background-color:var(--door);transition:background-color .6s var(--ease),background-image .3s;background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--black) calc(var(--grain)*12%),transparent) 0 1px,transparent 1px 7px)}
 .cab[data-ripado="1"] .panel{background-image:repeating-linear-gradient(90deg,var(--black-a34) 0 3px,transparent 3px 15px),repeating-linear-gradient(90deg,var(--white-a08) 0 1px,transparent 1px 15px)}
+/* one drawing per ambiente: the same cabinet parts, reshaped by data-amb */
+.cab{--s:1}
+.cab .row,.cab .gap-wall,.cab .top-slab,.cab .panel{position:relative}
+.cab .x{display:none;position:absolute;pointer-events:none}
+.cab .niche{display:none;position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+.cab[data-amb="closet"] .row.up .door,.cab[data-amb="office"] .row.up .door{background-color:color-mix(in srgb,var(--door) 45%,var(--night));box-shadow:inset 0 16px 24px var(--black-a34)}
+.cab[data-amb="closet"] .row.up .door::after,.cab[data-amb="office"] .row.up .door::after{display:none}
+.cab[data-amb="closet"] .row.up .door{height:calc(150px*var(--s))}
+.cab[data-amb="closet"] .x-clothes,.cab[data-amb="office"] .x-books{display:block}
+.cab[data-amb="closet"] .gap-wall,.cab[data-amb="closet"] .top-slab{display:none}
+.cab[data-amb="closet"] .low .door{height:calc(84px*var(--s))}
+.cab[data-amb="closet"] .x-mirror{display:block;inset:12% 18%;border-radius:2px}
+.cab[data-amb="dorm"] .row.up .door{height:calc(64px*var(--s))}
+.cab[data-amb="dorm"] .gap-wall{height:calc(170px*var(--s))}
+.cab[data-amb="dorm"] .top-slab,.cab[data-amb="dorm"] .row.low{display:none}
+.cab[data-amb="dorm"] .x-bed{display:block;left:4%;right:4%;bottom:0;width:92%;height:100%}
+.cab[data-amb="dorm"] .panel{background-image:linear-gradient(90deg,transparent calc(50% - 1px),var(--black-a28) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
+.cab[data-amb="banho"] .row.up{display:none}
+.cab[data-amb="banho"] .gap-wall{height:calc(170px*var(--s))}
+.cab[data-amb="banho"] .gap-wall .x-mirror{display:block;left:22%;right:22%;top:8px;bottom:24px;border-radius:999px 999px 6px 6px}
+.cab[data-amb="banho"] .ledline,.cab[data-amb="comercial"] .ledline{display:none}
+.cab[data-amb="banho"][data-led="1"] .gap-wall .x-mirror{box-shadow:0 0 0 3px var(--door),0 0 28px 8px var(--led-a35)}
+.cab[data-amb="comercial"][data-led="1"] .x-sign{background:var(--led);opacity:1;box-shadow:0 0 14px 3px var(--led-a85)}
+.cab[data-amb="banho"] .low-wrap{justify-items:center}
+.cab[data-amb="banho"] .gap-wall{width:100%}
+.cab[data-amb="banho"] .top-slab,.cab[data-amb="banho"] .row.low{width:74%}
+.cab[data-amb="banho"] .x-sink{display:block;left:50%;top:-10px;width:72px;height:14px;transform:translateX(-50%);border-radius:0 0 40px 40px;background:var(--paper);box-shadow:0 2px 0 var(--black-a08)}
+.cab[data-amb="banho"] .row.low{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cab[data-amb="banho"] .row.low .door:nth-child(n+3){display:none}
+.cab[data-amb="banho"] .low .door{height:calc(92px*var(--s))}
+.cab[data-amb="sala"] .row.up .door{height:calc(40px*var(--s))}
+.cab[data-amb="sala"] .gap-wall{height:calc(150px*var(--s))}
+.cab[data-amb="sala"] .x-tv{display:block;left:14%;right:14%;top:22px;bottom:22px;border-radius:4px;background:linear-gradient(135deg,var(--night-2),var(--night));box-shadow:0 0 0 3px var(--ink),0 10px 24px var(--black-a25)}
+.cab[data-amb="sala"] .top-slab{display:none}
+.cab[data-amb="sala"] .low .door{height:calc(56px*var(--s))}
+.cab[data-amb="office"] .row.up .door{height:calc(72px*var(--s))}
+.cab[data-amb="office"] .gap-wall{height:calc(110px*var(--s))}
+.cab[data-amb="office"] .x-screen{display:block;left:34%;width:32%;bottom:0;height:72%}
+.cab[data-amb="office"] .row.low .door:nth-child(2),.cab[data-amb="office"] .row.low .door:nth-child(3){visibility:hidden}
+.cab[data-amb="office"] .row.low{background:none}
+.cab[data-amb="office"] .panel{background-image:repeating-linear-gradient(180deg,transparent 0 calc(25% - 6px),var(--black-a28) calc(25% - 6px) 25%)}
+.cab[data-amb="comercial"] .row.up{display:none}
+.cab[data-amb="comercial"] .gap-wall{height:calc(160px*var(--s))}
+.cab[data-amb="comercial"] .x-sign{display:block;left:50%;top:44%;transform:translateX(-50%);width:42%;height:10px;border-radius:2px;background:var(--gold);opacity:.75}
+.cab[data-amb="comercial"] .row.low{grid-template-columns:minmax(0,1fr)}
+.cab[data-amb="comercial"] .row.low .door:nth-child(n+2){display:none}
+.cab[data-amb="comercial"] .low .door{height:calc(132px*var(--s));background-image:repeating-linear-gradient(90deg,var(--black-a28) 0 3px,transparent 3px 14px)}
+.cab[data-amb="comercial"] .low .door::after{display:none}
+.cab[data-amb="comercial"] .top-slab{background:linear-gradient(var(--paper),var(--greige))}
+.cab .x-mirror{background:linear-gradient(135deg,var(--white-a08),var(--linen-a45) 45%,var(--white-a08)),var(--greige);box-shadow:0 0 0 3px var(--door)}
+@media(min-width:960px){.cab{--s:1.2}}
 .plant{position:absolute;right:8%;bottom:40px;width:46px;z-index:2}
 .cab-note{position:absolute;left:18px;bottom:10px;z-index:2;font-size:12px;color:var(--ink-2)}
 .form{display:grid;gap:24px}
@@ -611,14 +662,20 @@ footer.site{background:var(--night);color:var(--linen-a7);padding:64px 0 calc(11
         <div class="cab" id="cab" data-led="1" data-ripado="1" data-handle="perfil">
           <div class="wall">
             <div class="low-wrap">
-              <div class="row up"><div class="door"></div><div class="door"></div><div class="door"></div></div>
+              <div class="row up"><div class="door"></div><div class="door"></div><div class="door"></div>
+                <svg class="x x-clothes" viewBox="0 0 300 150" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><path d="M10 22H290" stroke="var(--gold)" stroke-width="3"/><g fill="var(--linen)"><rect x="22" y="26" width="16" height="96" rx="3"/><rect x="42" y="26" width="18" height="74" rx="3" fill="var(--greige)"/><rect x="64" y="26" width="14" height="100" rx="3" fill="var(--stone)"/><rect x="112" y="26" width="20" height="82" rx="3" fill="var(--sand)"/><rect x="136" y="26" width="16" height="104" rx="3" fill="var(--walnut)"/><rect x="156" y="26" width="18" height="70" rx="3"/><rect x="214" y="26" width="16" height="90" rx="3" fill="var(--leaf)"/><rect x="234" y="26" width="20" height="76" rx="3" fill="var(--greige)"/><rect x="258" y="26" width="14" height="98" rx="3"/></g></svg>
+                <svg class="x x-books" viewBox="0 0 300 72" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><g><rect x="20" y="22" width="8" height="44" fill="var(--linen)"/><rect x="30" y="28" width="7" height="38" fill="var(--stone)"/><rect x="39" y="18" width="9" height="48" fill="var(--walnut)"/><rect x="122" y="30" width="26" height="36" rx="2" fill="var(--leaf)"/><rect x="218" y="24" width="8" height="42" fill="var(--sand)"/><rect x="228" y="20" width="9" height="46" fill="var(--greige)"/><rect x="239" y="32" width="18" height="34" rx="9" fill="var(--linen)"/></g></svg>
+              </div>
               <div class="ledline"></div>
-              <div class="gap-wall"></div>
-              <div class="top-slab"></div>
+              <div class="gap-wall"><span class="x x-mirror"></span><span class="x x-tv"></span><span class="x x-sign"></span>
+                <svg class="x x-bed" viewBox="0 0 300 170" preserveAspectRatio="none"><rect x="20" y="20" width="260" height="88" rx="4" fill="var(--door)"/><g fill="var(--black-a18)"><rect x="40" y="20" width="3" height="88"/><rect x="70" y="20" width="3" height="88"/><rect x="100" y="20" width="3" height="88"/><rect x="130" y="20" width="3" height="88"/><rect x="160" y="20" width="3" height="88"/><rect x="190" y="20" width="3" height="88"/><rect x="220" y="20" width="3" height="88"/><rect x="250" y="20" width="3" height="88"/></g><rect x="62" y="80" width="70" height="26" rx="10" fill="var(--paper)"/><rect x="168" y="80" width="70" height="26" rx="10" fill="var(--paper)"/><rect x="30" y="102" width="240" height="44" rx="6" fill="var(--linen)"/><rect x="30" y="118" width="240" height="28" rx="4" fill="var(--greige)"/><rect x="40" y="146" width="220" height="16" fill="var(--ink-2)"/></svg>
+                <svg class="x x-screen" viewBox="0 0 100 80" preserveAspectRatio="xMidYMax meet"><rect x="4" y="4" width="92" height="56" rx="3" fill="var(--night)"/><rect x="44" y="60" width="12" height="14" fill="var(--stone)"/><rect x="30" y="74" width="40" height="5" rx="2" fill="var(--stone)"/></svg>
+              </div>
+              <div class="top-slab"><span class="x x-sink"></span></div>
               <div class="row low"><div class="door"></div><div class="door"></div><div class="door"></div><div class="door"></div></div>
             </div>
           </div>
-          <div class="panel"></div>
+          <div class="panel"><span class="x x-mirror"></span></div>
         </div>
         <svg class="plant" viewBox="0 0 46 80" aria-hidden="true"><path d="M23 50C18 36 8 32 4 20c9 2 16 10 19 24M23 50c3-15 10-24 19-30-2 12-10 20-19 30M23 52C22 38 24 24 30 10c3 14-2 28-7 42" fill="var(--leaf)"/><path d="M12 52h22l-3 26H15z" fill="var(--pot)"/></svg>
       </div>
@@ -815,6 +872,7 @@ footer.site{background:var(--night);color:var(--linen-a7);padding:64px 0 calc(11
     cab.style.setProperty('--door',fin.dataset.c);cab.style.setProperty('--grain',fin.dataset.g==='1'?.55:.08);
     const dark=['Grafite','Nogueira'].includes(fin.value);
     cab.style.setProperty('--handle',dark?'#d9b77a':'#a8834c');
+    cab.dataset.amb={'Cozinha':'cozinha','Closet':'closet','Dormitório':'dorm','Banheiro':'banho','Sala':'sala','Home office':'office','Ambiente comercial':'comercial'}[amb]||'cozinha';
     cab.dataset.led=k.led?1:0;cab.dataset.ripado=k.ripado?1:0;cab.dataset.handle=k.cava?'cava':'perfil';
     $$('.row.up .door',cab).forEach(d=>d.style.backgroundImage=k.vidro?'linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.05) 40%,rgba(255,255,255,.2)),linear-gradient(rgba(40,34,28,.55),rgba(40,34,28,.55))':'');
     $('#lbl-amb').textContent=amb;$('#lbl-fin').textContent=fin.value;

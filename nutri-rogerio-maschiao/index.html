@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Rogério Maschião · Nutricionista esportivo em São Paulo</title>
 <meta name="description" content="Acompanhamento nutricional para desempenho, estética e saúde, com avaliação corporal por ultrassom BodyMetrix. Presencial em Pirituba e Freguesia do Ó (SP) e online.">
-<meta name="theme-color" content="#0D3F3A">
+<meta name="theme-color" content="#E4EEE9">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -16,7 +16,7 @@
   --paper:#F6F7F4; --white:#fff; --ink:#13201E; --ink-2:#44524F; --ink-3:#5F6B68;
   --pine:#0D3F3A; --pine-2:#0A322E; --on-pine:#E8EFEC; --on-pine-2:#B4D8CA;
   --fat:#F2C12E; --fat-hover:#FFD24A; --muscle:#8C1F2B; --bone:#DCD6C8;
-  --rule:#D5DAD5; --rule-pine:rgba(232,239,236,.22);
+  --mist:#E4EEE9; --rule:#D5DAD5; --rule-pine:rgba(232,239,236,.22);
   --font:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
   --ease-ui:cubic-bezier(.23,1,.32,1);
@@ -39,6 +39,7 @@ p{margin:0;text-wrap:pretty}
 
 .proto{background:var(--ink);color:#C9D3D0;font-size:13px;text-align:center;padding:7px 16px}
 .proto a{color:#fff}
+@media (max-width:640px){.proto{font-size:12.5px}.proto span{display:none}}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:6px;background:var(--fat);color:var(--ink);font:600 17px/1 var(--font);text-decoration:none;white-space:nowrap;transition:background-color .2s,transform .16s var(--ease-ui)}
 .btn:active{transform:scale(.97)}
@@ -46,25 +47,32 @@ p{margin:0;text-wrap:pretty}
 .link{font-weight:600;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);transition:text-decoration-color .2s}
 
 /* Header */
-.top{background:var(--pine);color:#fff;position:sticky;top:0;z-index:30}
+.top{background:var(--mist);color:var(--ink);position:sticky;top:0;z-index:30;box-shadow:0 1px 0 transparent;transition:background-color .25s,box-shadow .25s}
+.top.moved{background:var(--white);box-shadow:0 1px 0 var(--rule)}
 .top-in{display:flex;align-items:center;gap:32px;height:72px}
 .brand{text-decoration:none;white-space:nowrap;line-height:1.2}
-.brand b{display:block;font-weight:650;font-size:18px;letter-spacing:-.01em}
-.brand span{font-size:13px;color:var(--on-pine-2)}
+.brand b{display:block;font-weight:700;font-size:21px;letter-spacing:-.025em;color:var(--pine)}
+.brand span{font-size:13px;color:var(--ink-2)}
 .top nav{margin-left:auto;display:flex;gap:28px;font-size:15px}
-.top nav a{text-decoration:none;color:var(--on-pine);padding:8px 0;text-underline-offset:.45em}
+.top nav a{text-decoration:none;color:var(--ink);padding:8px 0;text-underline-offset:.45em}
 .top .btn{min-height:44px;padding:0 18px;font-size:15px}
 .top nav .only-menu{display:none}
-.menu{display:none;background:none;border:0;color:#fff;font:600 15px/1 var(--font);min-height:44px;padding:0 10px;margin-right:-10px;cursor:pointer}
+.menu{display:none;position:relative;width:48px;height:48px;margin-right:-11px;padding:0;background:none;border:0;border-radius:6px;color:var(--pine);cursor:pointer}
+.menu i{position:absolute;left:11px;right:11px;top:23px;height:2px;border-radius:1px;background:currentColor;transition:transform .24s var(--ease-ui)}
+.menu i:first-child{transform:translateY(-5px)}
+.menu i:last-child{transform:translateY(5px)}
+.menu[aria-expanded="true"] i:first-child{transform:rotate(45deg)}
+.menu[aria-expanded="true"] i:last-child{transform:rotate(-45deg)}
 @media (max-width:1080px){
   .top-in{gap:16px}
   .menu{display:block;margin-left:auto}
-  .top nav{visibility:hidden;opacity:0;transform:translateY(-8px);transition:transform .16s var(--ease-ui),opacity .16s,visibility .16s;position:absolute;z-index:-1;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--pine);padding:4px var(--pad) 20px;font-size:18px;box-shadow:0 18px 24px -16px rgba(10,30,27,.6)}
+  .top nav{visibility:hidden;opacity:0;transform:translateY(-8px);transition:transform .16s var(--ease-ui),opacity .16s,visibility .16s;position:absolute;z-index:-1;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--white);padding:4px var(--pad) 20px;font-size:19px;font-weight:500;box-shadow:0 18px 24px -16px rgba(10,30,27,.6)}
   .top nav.open{visibility:visible;opacity:1;transform:none;transition-duration:.24s}
-  .top{transition:transform .28s var(--ease-ui)}
+  .top{transition:transform .28s var(--ease-ui),background-color .25s,box-shadow .25s}
   .top.away:not(:focus-within){transform:translateY(-101%)}
   .top nav .only-menu{display:block}
-  .top nav a{padding:13px 0;border-top:1px solid var(--rule-pine)}
+  .top nav a{padding:13px 0;border-top:1px solid var(--rule)}
+  .top:has(nav.open){background:var(--white)}
 }
 @media (max-width:420px){.top .btn{display:none}}
 
@@ -81,17 +89,22 @@ p{margin:0;text-wrap:pretty}
   .split .pic{min-height:0;aspect-ratio:1/1}
 }
 
-.hero{background:var(--pine);color:var(--on-pine)}
-.hero.split{min-height:min(calc(100svh - 106px),860px)}
-.hero h1{font-size:clamp(39px,4.2vw,64px);line-height:1.02;letter-spacing:-.032em;color:#fff}
-.hero .txt{padding-block:clamp(40px,4vw,64px);padding-right:clamp(28px,3vw,56px)}
-.hero .lede{margin-top:26px;font-size:clamp(17px,1.4vw,20px);line-height:1.55;max-width:32em}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:34px}
-.facts{margin:clamp(36px,4.5vw,60px) 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 24px;font-size:16px}
-.facts dt{color:var(--on-pine-2)}
-.facts dd{margin:0;color:#fff;font-weight:500}
-.hero .pic img{object-position:50% 22%}
-@media (max-width:880px){.hero.split{min-height:0}.hero .txt{padding-block:36px 40px}.hero .lede{margin-top:20px}.actions{margin-top:28px}.hero .txt{padding-right:var(--pad)}}
+.hero{background:var(--mist);overflow:hidden}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero .txt{align-self:center;padding-block:clamp(40px,5vw,72px)}
+.hero h1{font-size:clamp(35px,4.7vw,66px);line-height:1.04;letter-spacing:-.032em;color:var(--pine)}
+.hero .lede{margin-top:24px;font-size:clamp(17px,1.45vw,20px);line-height:1.55;color:var(--ink-2);max-width:29em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+.btn.line{background:none;box-shadow:inset 0 0 0 1.5px var(--pine);color:var(--pine)}
+/* Portrait: cut out, standing on the band below, two soft discs behind */
+.portrait{position:relative;isolation:isolate;align-self:end;max-width:600px;width:100%;justify-self:end;padding-top:32px}
+.portrait::before,.portrait::after{content:"";position:absolute;z-index:-1;left:50%;border-radius:50%;aspect-ratio:1;translate:-50% 0}
+.portrait::before{width:104%;top:13%;background:#D3E3DB}
+.portrait::after{width:76%;top:26%;background:#BCD3C8}
+.portrait img{width:100%;translate:5% 0}
+.facts{position:relative;margin:0;background:var(--pine);color:var(--on-pine);display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 40px;padding-block:26px}
+.facts dt{font-size:14px;color:var(--on-pine-2)}
+.facts dd{margin:2px 0 0;font-size:17px;font-weight:500;color:#fff}
 
 /* Replicas */
 .kilo{background:var(--fat)}
@@ -108,11 +121,15 @@ p{margin:0;text-wrap:pretty}
 
 /* Reading example */
 .read{background:var(--white)}
-.reader{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.reader{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto 1fr;gap:28px clamp(28px,5vw,72px)}
 .tabs{display:flex;flex-direction:column;align-self:start}
 .tabs button{text-align:left;background:none;border:0;border-radius:6px;color:var(--ink-2);font:500 20px/1 var(--font);letter-spacing:-.01em;padding:17px 16px;cursor:pointer;transition:color .2s,background-color .2s}
 .tabs button[aria-selected="true"]{color:#fff;background:var(--pine)}
 .tabs button:focus-visible{outline-color:var(--pine)}
+#panel{grid-column:2;grid-row:1/3}
+.device{margin:0;grid-column:1;grid-row:2}
+.device img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:4px}
+.device figcaption{margin-top:8px;font-size:14px;color:var(--ink-3)}
 .plot{position:relative}
 .plot svg{display:block;width:100%;height:clamp(120px,15vw,200px);overflow:visible}
 .plot svg path{fill:none;stroke:var(--pine);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -136,7 +153,9 @@ p{margin:0;text-wrap:pretty}
 .said{margin-top:clamp(28px,3vw,40px);font-size:clamp(22px,2.3vw,32px);line-height:1.25;letter-spacing:-.015em;font-weight:500;max-width:24em;min-height:2.5em}
 .note{margin-top:14px;font-size:14px;color:var(--ink-3)}
 @media (max-width:880px){
-  .reader{grid-template-columns:minmax(0,1fr)}
+  .reader{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  #panel,.device{grid-column:1;grid-row:auto}
+  .device img{aspect-ratio:1/1;object-position:50% 28%}
   .tabs{flex-direction:row;align-self:stretch;margin-inline:-4px}
   .tabs button{flex:1 1 auto;text-align:center;font-size:16px;padding:15px 6px}
   .said{min-height:3.75em}
@@ -297,7 +316,7 @@ footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--r
 @media (hover:hover) and (pointer:fine){
   .btn:hover{background:var(--fat-hover)}
   .link:hover{text-decoration-color:currentColor}
-  .top nav a:hover{text-decoration:underline;color:#fff}
+  .top nav a:hover{text-decoration:underline;color:var(--pine)}
   .tabs button[aria-selected="false"]:hover{color:var(--ink);background:var(--paper)}
   summary:hover{color:var(--pine)}
   .bk-nav button:hover:not(:disabled){background:var(--paper)}
@@ -325,15 +344,16 @@ footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--r
   .tabs button,.bk-days button,.bk-list button,.bk-nav button,.menu{transition:transform .16s var(--ease-ui),background-color .15s,color .15s,border-color .15s}
   .tabs button:active,.bk-days button:active:not(:disabled),.bk-list button:active,.bk-nav button:active:not(:disabled),.menu:active{transform:scale(.96)}
 
-  /* Hero: message and action first, his photo already in view, facts after it */
-  .hero .txt{display:contents}
-  .hero .txt>*{margin-inline:var(--pad)}
-  .hero h1{margin-top:28px}
-  .hero .lede{margin-top:16px}
-  .hero .actions{margin-top:24px;margin-bottom:24px;gap:8px 28px}
-  .hero .pic{aspect-ratio:1/1}
-  .hero .pic img{object-position:50% 26%}
-  .hero .facts{order:1;margin-block:28px 32px}
+  .hero-in{grid-template-columns:1fr;gap:0}
+  .hero .txt{padding-block:22px 0}
+  .hero h1{max-width:14em}
+  .hero .lede{margin-top:14px}
+  .hero .actions{margin-top:22px}
+  .portrait{justify-self:center;max-width:440px;padding-top:26px}
+  .facts{grid-template-columns:1fr;gap:0;padding-block:10px}
+  .facts div{display:grid;grid-template-columns:86px 1fr;align-items:baseline;padding:11px 0}
+  .facts div+div{border-top:1px solid var(--rule-pine)}
+  .facts dt,.facts dd{margin:0;font-size:16px;line-height:1.4}
   .split .txt,.split.flip .txt{padding-block:48px}
   .kilo .pic{aspect-ratio:5/4}
   .about .pic{order:-1;aspect-ratio:1/1}
@@ -360,7 +380,9 @@ footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--r
   details .ans{padding-right:20px}
 }
 @media (max-width:640px){
-  .hero .actions .btn,.final-top .btn{width:100%}
+  .hero .actions{gap:8px}
+  .hero .actions .btn{min-height:52px;padding:0 16px;font-size:16px;flex:1 1 auto}
+  .final-top .btn{width:100%}
   .final-top>div{width:100%}
   .edu li{display:block;padding:11px 0}
   .edu li span{display:block;text-align:left}
@@ -376,10 +398,11 @@ footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--r
 }
 
 @media (prefers-reduced-motion:no-preference){
-  @media (max-width:880px){.hero .pic img{animation-name:settle}}
-  @keyframes settle{from{scale:1.05}to{scale:1}}
-  .hero .pic img{animation:open 1.3s var(--ease) both}
-  @keyframes open{from{clip-path:inset(0 0 0 100%);scale:1.06}to{clip-path:inset(0);scale:1}}
+  .portrait img{animation:rise .9s var(--ease) both}
+  .portrait::before,.portrait::after{animation:disc 1.1s var(--ease) both}
+  .portrait::after{animation-delay:.08s}
+  @keyframes rise{from{transform:translateY(28px)}}
+  @keyframes disc{from{transform:scale(.86);opacity:0}}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -388,12 +411,12 @@ footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--r
 </style>
 </head>
 <body>
-<p class="proto">Proposta de site não oficial, criada por <a href="https://luccazovedi.tech">Lucca Zovedi</a> para apresentação ao nutricionista Rogério Maschião.</p>
+<p class="proto">Proposta de site não oficial, criada por <a href="https://luccazovedi.tech">Lucca Zovedi</a><span> para apresentação ao nutricionista Rogério Maschião</span></p>
 
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#topo"><b>Rogério Maschião</b><span>Nutricionista esportivo · CRN 61054</span></a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><i></i><i></i></button>
     <nav id="nav" aria-label="Seções">
       <a href="#bodymetrix">BodyMetrix</a>
       <a href="#objetivos">Atendimento</a>
@@ -408,21 +431,23 @@ footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--r
 </header>
 
 <main id="topo">
-  <section class="hero split" aria-labelledby="h1">
-    <div class="txt">
-      <h1 id="h1">Nutrição esportiva com avaliação corporal por ultrassom.</h1>
-      <p class="lede">Na consulta, o BodyMetrix mede gordura e músculo em cada ponto do corpo. O plano alimentar é ajustado a partir desses números, para melhorar seu desempenho e sua qualidade de vida.</p>
-      <div class="actions">
-        <a class="btn" data-wa="Olá, Rogério! Vim pelo site e gostaria de agendar uma consulta." href="https://wa.me/5511994589701"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
-        <a class="link" href="#consulta">Como é a consulta</a>
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-in">
+      <div class="txt">
+        <h1 id="h1">Nutrição esportiva com avaliação por ultrassom.</h1>
+        <p class="lede">O BodyMetrix mede gordura e músculo em cada ponto do corpo. O seu plano alimentar é ajustado a partir desses números.</p>
+        <div class="actions">
+          <a class="btn" data-wa="Olá, Rogério! Vim pelo site e gostaria de agendar uma consulta." href="https://wa.me/5511994589701"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Agendar consulta</a>
+          <a class="btn line" href="#consulta">Como funciona</a>
+        </div>
       </div>
-      <dl class="facts">
-        <dt>Formação</dt><dd>USP, com especialização no HCFMUSP</dd>
-        <dt>Consulta</dt><dd>60 a 90 minutos, retorno em cerca de 30 dias</dd>
-        <dt>Onde</dt><dd>Pirituba, Freguesia do Ó ou online</dd>
-      </dl>
+      <div class="portrait"><img fetchpriority="high" src="assets/img/rogerio-retrato.webp" width="812" height="845" alt="Rogério Maschião, nutricionista, sorrindo, de jaleco branco"></div>
     </div>
-    <div class="pic"><img fetchpriority="high" src="assets/img/rogerio-bodymetrix.jpg" width="702" height="911" alt="Rogério Maschião no consultório, de jaleco branco, segurando o ultrassom BodyMetrix"></div>
+    <dl class="facts wrap">
+      <div><dt>Formação</dt><dd>USP, com especialização no HCFMUSP</dd></div>
+      <div><dt>Consulta</dt><dd>60 a 90 minutos, retorno em cerca de 30 dias</dd></div>
+      <div><dt>Onde</dt><dd>Pirituba, Freguesia do Ó ou online</dd></div>
+    </dl>
   </section>
 
   <section class="kilo split flip" aria-labelledby="h-kilo">
@@ -459,6 +484,7 @@ footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--r
         <p class="said" id="said" aria-live="polite"></p>
         <p class="note">Exemplo com valores ilustrativos, só para mostrar como a leitura funciona.</p>
       </div>
+      <figure class="device"><img src="assets/img/rogerio-bodymetrix.jpg" width="702" height="911" loading="lazy" alt="Rogério no consultório, segurando o ultrassom BodyMetrix"><figcaption>O BodyMetrix usado na consulta.</figcaption></figure>
     </div>
   </section>
 
@@ -642,7 +668,7 @@ footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--r
   const toggle = open => {
     nav.classList.toggle('open', open);
     menu.setAttribute('aria-expanded', open);
-    menu.textContent = open ? 'Fechar' : 'Menu';
+    menu.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   };
   menu.addEventListener('click', () => toggle(!nav.classList.contains('open')));
   nav.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
@@ -655,8 +681,11 @@ footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--r
   // Small screens: the header leaves on the way down and returns on the way up
   const top = document.querySelector('.top');
   let last = scrollY;
+  const moved = () => top.classList.toggle('moved', scrollY > 40);
+  moved();
   addEventListener('scroll', () => {
     const y = scrollY;
+    moved();
     if (Math.abs(y - last) < 8) return;
     top.classList.toggle('away', y > last && y > 400 && !nav.classList.contains('open'));
     last = y;

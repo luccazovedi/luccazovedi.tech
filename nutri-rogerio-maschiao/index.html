@@ -6,217 +6,252 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Rogério Maschião · Nutricionista esportivo em São Paulo</title>
 <meta name="description" content="Acompanhamento nutricional para desempenho, estética e saúde, com avaliação corporal por ultrassom BodyMetrix. Presencial em Pirituba e Freguesia do Ó (SP) e online.">
-<meta name="theme-color" content="#F5F6F3">
+<meta name="theme-color" content="#0D3F3A">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
-  --paper:#F5F6F3; --ink:#13201E; --ink-2:#4A5754; --ink-3:#66716E;
-  --pine:#0D3F3A; --pine-2:#0A322E; --on-pine:#E8EFEC; --on-pine-2:#A9D6C4;
-  --fat:#F2C12E; --muscle:#8C1F2B;
-  --rule:#D9DDD8; --rule-pine:rgba(232,239,236,.18);
+  --paper:#F6F7F4; --white:#fff; --ink:#13201E; --ink-2:#44524F; --ink-3:#5F6B68;
+  --pine:#0D3F3A; --pine-2:#0A322E; --on-pine:#E8EFEC; --on-pine-2:#B4D8CA;
+  --fat:#F2C12E; --fat-hover:#FFD24A; --muscle:#8C1F2B; --bone:#DCD6C8;
+  --rule:#D5DAD5; --rule-pine:rgba(232,239,236,.22);
   --font:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
   --pad:clamp(20px,5vw,56px);
-  --wrap:min(1200px, 100% - 2*var(--pad));
+  --edge:max(var(--pad), (100vw - 1200px)/2);
+  --y:clamp(72px,9vw,120px);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:#9AA6A2 var(--paper)}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%;scrollbar-color:#8FA09B var(--paper)}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-::selection{background:var(--pine);color:var(--on-pine)}
+::selection{background:var(--fat);color:var(--ink)}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
-:focus-visible{outline:2px solid var(--pine);outline-offset:3px}
-h1,h2,h3{font-weight:650;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,56px)}
 p{margin:0;text-wrap:pretty}
-.wrap{width:var(--wrap);margin-inline:auto}
+.wrap{padding-inline:var(--edge)}
 
-.proto{margin:0;background:var(--ink);color:#C9D3D0;font-size:13px;text-align:center;padding:7px 16px}
+.proto{background:var(--ink);color:#C9D3D0;font-size:13px;text-align:center;padding:7px 16px}
 .proto a{color:#fff}
 
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:6px;background:var(--pine);color:#fff;font:600 16px/1 var(--font);text-decoration:none;border:0;cursor:pointer;transition:background-color .2s}
-.btn:hover{background:#155A52}
-.btn:active{background:var(--pine-2)}
-.btn svg{width:19px;height:19px;flex:none}
-.btn.light{background:#fff;color:var(--pine)}
-.btn.light:hover{background:var(--on-pine)}
-.link{font-weight:600;color:var(--pine);text-decoration:underline;text-decoration-color:rgba(13,63,58,.35);transition:text-decoration-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:6px;background:var(--fat);color:var(--ink);font:600 17px/1 var(--font);text-decoration:none;white-space:nowrap;transition:background-color .2s,transform .15s}
+.btn:hover{background:var(--fat-hover)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:20px;height:20px;flex:none}
+.link{font-weight:600;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);transition:text-decoration-color .2s}
 .link:hover{text-decoration-color:currentColor}
 
-.top{background:var(--paper);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:30}
-.top .wrap{display:flex;align-items:center;gap:32px;height:72px}
-.brand{text-decoration:none;line-height:1.15}
-.brand b{display:block;font-weight:700;font-size:18px;letter-spacing:-.01em}
-.brand span{font-size:13px;color:var(--ink-3)}
-.top nav{margin-left:auto;display:flex;gap:26px;font-size:15px}
-.top nav a{text-decoration:none;color:var(--ink-2);padding:6px 0;border-bottom:1.5px solid transparent;transition:border-color .2s,color .2s}
-.top nav a:hover{color:var(--ink);border-color:var(--ink)}
-.top .btn{min-height:42px;padding:0 16px;font-size:15px}
-@media (max-width:980px){.top nav{display:none}.top .btn{margin-left:auto}}
+/* Header */
+.top{background:var(--pine);color:#fff;position:sticky;top:0;z-index:30}
+.top-in{display:flex;align-items:center;gap:32px;height:72px}
+.brand{text-decoration:none;white-space:nowrap;line-height:1.2}
+.brand b{display:block;font-weight:650;font-size:18px;letter-spacing:-.01em}
+.brand span{font-size:13px;color:var(--on-pine-2)}
+.top nav{margin-left:auto;display:flex;gap:28px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--on-pine);padding:8px 0;text-underline-offset:.45em}
+.top nav a:hover{text-decoration:underline;color:#fff}
+.top .btn{min-height:44px;padding:0 18px;font-size:15px}
+.menu{display:none;background:none;border:0;color:#fff;font:600 15px/1 var(--font);min-height:44px;padding:0 4px;cursor:pointer}
+@media (max-width:1080px){
+  .top-in{gap:16px}
+  .menu{display:block;margin-left:auto}
+  .top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--pine);padding:4px var(--pad) 20px;font-size:18px;box-shadow:0 18px 24px -16px rgba(10,30,27,.6)}
+  .top nav.open{display:flex}
+  .top nav a{padding:13px 0;border-top:1px solid var(--rule-pine)}
+}
+@media (max-width:420px){.top .btn{display:none}}
 
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(32px,6vw,88px);padding:clamp(40px,7vw,88px) 0 clamp(56px,8vw,104px);align-items:center}
-.hero h1{font-size:clamp(38px,4.8vw,64px);color:var(--pine);font-stretch:96%}
-.hero .lede{margin-top:24px;font-size:clamp(17px,1.4vw,19px);color:var(--ink-2);max-width:33em}
-.hero .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:34px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:48px 0 0;border-top:1px solid var(--rule)}
-.facts div{padding:16px 20px 0 0}
-.facts div+div{padding-left:20px;border-left:1px solid var(--rule)}
-.facts dt{font-size:13px;color:var(--ink-3)}
-.facts dd{margin:4px 0 0;font-size:15px;font-weight:500;line-height:1.35}
-.hero figure{margin:0}
-.hero .photo{overflow:hidden;border-radius:4px;background:#DDE2DE}
-.hero .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
-.hero figcaption{margin-top:10px;font-size:13px;color:var(--ink-3)}
+/* Half-bleed sections: text on the page grid, photo out to the window edge */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(50vw,780px))}
+.split.flip{grid-template-columns:minmax(0,min(50vw,780px)) minmax(0,1fr)}
+.split .txt{padding:var(--y) clamp(32px,5vw,80px) var(--y) var(--edge);align-self:center}
+.split.flip .txt{padding:var(--y) var(--edge) var(--y) clamp(32px,6vw,96px)}
+.split .pic{position:relative;overflow:hidden;min-height:100%}
+.split .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:880px){
-  .hero .wrap{grid-template-columns:1fr}
-  .hero figure{order:-1}
-  .hero .photo img{aspect-ratio:4/3;object-position:50% 25%}
-  .facts{grid-template-columns:1fr}
-  .facts div,.facts div+div{padding:12px 0;border-left:0;border-bottom:1px solid var(--rule)}
+  .split,.split.flip{grid-template-columns:1fr}
+  .split .txt,.split.flip .txt{padding:56px var(--pad)}
+  .split .pic{min-height:0;aspect-ratio:1/1}
 }
 
-.sec{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--rule)}
-.sec h2{font-size:clamp(30px,3.6vw,46px)}
-.intro{max-width:40em;margin-bottom:clamp(36px,5vw,56px)}
-.intro p{margin-top:16px;color:var(--ink-2);font-size:18px}
+.hero{background:var(--pine);color:var(--on-pine)}
+.hero.split{min-height:min(calc(100svh - 106px),860px)}
+.hero h1{font-size:clamp(39px,4.2vw,64px);line-height:1.02;letter-spacing:-.032em;color:#fff}
+.hero .txt{padding-block:clamp(40px,4vw,64px);padding-right:clamp(28px,3vw,56px)}
+.hero .lede{margin-top:26px;font-size:clamp(17px,1.4vw,20px);line-height:1.55;max-width:32em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:34px}
+.facts{margin:clamp(36px,4.5vw,60px) 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 24px;font-size:16px}
+.facts dt{color:var(--on-pine-2)}
+.facts dd{margin:0;color:#fff;font-weight:500}
+.hero .pic img{object-position:50% 22%}
+@media (max-width:880px){.hero.split{min-height:0}.hero .txt{padding-block:36px 40px}.hero .lede{margin-top:20px}.actions{margin-top:28px}.hero .txt{padding-right:var(--pad)}.hero .pic{aspect-ratio:4/4.4}}
 
-.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,88px)}
-.goal{padding:26px 0 30px;border-top:1px solid var(--ink)}
-.goal h3{font-size:22px}
-.goal p{margin-top:10px;color:var(--ink-2);max-width:34em}
-@media (max-width:760px){.goals{grid-template-columns:1fr}}
+/* Replicas */
+.kilo{background:var(--fat)}
+.kilo .txt p{margin-top:24px;font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:30em}
+.kilo .txt small{display:block;margin-top:28px;font-size:14px;max-width:34em}
+.kilo .pic{min-height:clamp(480px,50vw,680px)}
+.kilo .pic img{object-position:50% 48%}
+@media (max-width:880px){.kilo .pic{min-height:0;order:1}}
 
-.bm{background:var(--pine);color:var(--on-pine);border-top:0}
-.bm .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,88px);align-items:start}
-.bm h2{color:#fff}
-.bm .copy p{margin-top:16px;color:var(--on-pine-2);font-size:17px}
-.bm .copy p strong{color:#fff;font-weight:600}
-.bm .copy img{margin-top:36px;border-radius:4px;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%}
-.bm .copy small{display:block;margin-top:8px;font-size:13px;color:var(--on-pine-2)}
+.sec{padding-block:var(--y)}
+.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px clamp(32px,6vw,88px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.head p{color:var(--ink-2);font-size:18px;max-width:36em}
+@media (max-width:880px){.head{grid-template-columns:1fr}}
 
-.sim{background:var(--pine-2);border:1px solid var(--rule-pine);border-radius:8px;padding:clamp(18px,2.4vw,28px)}
-.sim-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-.sim-head h3{font-size:20px;color:#fff;font-weight:600}
-.sim-head span{font-size:14px;color:var(--on-pine-2)}
-.tabs{display:flex;margin-top:18px;border-bottom:1px solid var(--rule-pine);position:relative}
-.tabs button{flex:1;background:none;border:0;color:var(--on-pine-2);font:500 15px/1 var(--font);padding:14px 4px;cursor:pointer;transition:color .2s}
-.tabs button:hover,.tabs button[aria-selected="true"]{color:#fff}
-.tabs .bar{position:absolute;bottom:-1px;left:0;height:2px;width:25%;background:var(--fat);transition:transform .45s var(--ease)}
-.trace{margin-top:22px}
-.trace svg{width:100%;height:auto;display:block;overflow:visible}
-.trace .grid line{stroke:rgba(232,239,236,.08)}
-.trace .wave{fill:none;stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
-.trace .axis text{fill:var(--on-pine-2);font:400 11px var(--font)}
-.layers{display:flex;height:30px;margin-top:16px;border-radius:3px;overflow:hidden}
-.layers div{height:100%;transition:flex-grow .8s var(--ease);min-width:0}
-.l-skin{flex:0 0 8px;background:#E3B49C}
-.l-fat,.l-muscle,.l-deep{flex:1 1 0}
-.l-fat{background:var(--fat)}
-.l-muscle{background:var(--muscle)}
-.l-bone{flex:0 0 14px;background:#DCD6C8}
-.l-deep{background:#0B2A26}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--on-pine-2)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.vals{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
-.vals th{text-align:left;font-weight:400;color:var(--on-pine-2);padding:12px 0;border-top:1px solid var(--rule-pine)}
-.vals td{text-align:right;padding:12px 0;border-top:1px solid var(--rule-pine);color:#fff;font-weight:600;font-size:18px;white-space:nowrap}
-.sim .note{margin-top:16px;font-size:13px;color:var(--on-pine-2)}
-@media (max-width:900px){.bm .wrap{grid-template-columns:1fr}.bm .copy img,.bm .copy small{display:none}}
+/* Reading example */
+.read{background:var(--white)}
+.reader{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.tabs{display:flex;flex-direction:column;align-self:start}
+.tabs button{text-align:left;background:none;border:0;border-radius:6px;color:var(--ink-2);font:500 20px/1 var(--font);letter-spacing:-.01em;padding:17px 16px;cursor:pointer;transition:color .2s,background-color .2s}
+.tabs button:hover{color:var(--ink);background:var(--paper)}
+.tabs button[aria-selected="true"]{color:#fff;background:var(--pine)}
+.tabs button:focus-visible{outline-color:var(--pine)}
+.plot{position:relative}
+.plot svg{display:block;width:100%;height:clamp(120px,15vw,200px);overflow:visible}
+.plot svg path{fill:none;stroke:var(--pine);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.bar{display:flex;height:clamp(60px,6.4vw,88px);background:#E6EAE6;overflow:hidden}
+.bar span{display:flex;align-items:center;justify-content:center;min-width:0;font-weight:600;font-size:clamp(15px,1.7vw,24px);letter-spacing:-.01em;transition:width .8s var(--ease)}
+.bar .f{background:var(--fat)}.bar .m{background:var(--muscle);color:#fff}
+.bar .s{background:#D9A58B}.bar .b{background:#B9B19D}
+.bar.prev{height:clamp(38px,3.6vw,48px)}
+.bar.prev span{font-size:clamp(14px,1.2vw,17px)}
+.bar.prev .f{background:#F9E3A0}.bar.prev .m{background:#C98F96;color:var(--ink)}
+.cap{font-size:15px;font-weight:600;margin:20px 0 8px}
+.axis span{position:absolute;white-space:nowrap;left:var(--x);transform:translateX(-50%)}
+.axis span:first-child{transform:none}
+.axis span:last-child{transform:translateX(-100%)}
+.cap.now{margin:0 0 12px}
+.axis{position:relative;height:20px;margin-top:8px;font-size:13px;color:var(--ink-3)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-size:15px;color:var(--ink-2)}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.said{margin-top:clamp(28px,3vw,40px);font-size:clamp(22px,2.3vw,32px);line-height:1.25;letter-spacing:-.015em;font-weight:500;max-width:24em;min-height:2.5em}
+.note{margin-top:14px;font-size:14px;color:var(--ink-3)}
+@media (max-width:880px){
+  .reader{grid-template-columns:minmax(0,1fr)}
+  .tabs{flex-direction:row;align-self:stretch;margin-inline:-4px}
+  .tabs button{flex:1 1 auto;text-align:center;font-size:16px;padding:15px 6px}
+  .said{min-height:3.75em}
+}
 
-.compare{width:100%;border-collapse:collapse}
-.compare th,.compare td{text-align:left;vertical-align:top;padding:18px 24px 18px 0;border-top:1px solid var(--rule)}
-.compare thead th{font-size:20px;font-weight:650;border-top:0;padding-top:0;padding-bottom:14px;border-bottom:1px solid var(--ink)}
-.compare tbody th{font-weight:500;color:var(--ink-3);font-size:15px;width:22%}
-.compare td{width:39%}
-.compare td.hl{font-weight:600}
-.compare td.hl::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--fat);margin-left:8px;vertical-align:1px}
-.compare tfoot td{border-top:1px solid var(--ink);padding-top:22px}
-.compare thead td{border-top:0;border-bottom:1px solid var(--ink)}
-.how-note{margin-top:28px;color:var(--ink-2);max-width:44em}
-.how-note b{color:var(--ink);font-weight:600}
+/* Goals */
+.goals{border-top:1px solid var(--ink)}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 170px;gap:10px clamp(24px,4vw,56px);align-items:baseline;padding:clamp(24px,2.8vw,38px) 0;border-bottom:1px solid var(--rule)}
+.goal h3{font-size:clamp(30px,3.4vw,46px);color:var(--pine)}
+.goal p{color:var(--ink-2);font-size:18px;max-width:34em}
+.goal .link,.compare .link{color:var(--pine)}
+@media (max-width:880px){.goal{grid-template-columns:1fr}.goal .link{justify-self:start;margin-top:4px}}
+
+/* Consultation */
+.visit{background:var(--pine);color:var(--on-pine)}
+.visit h2{color:#fff}.visit .head p{color:var(--on-pine)}
+.compare{width:100%;border-collapse:collapse;table-layout:fixed}
+.compare th,.compare td{text-align:left;vertical-align:top;padding:20px 28px 20px 0;border-bottom:1px solid var(--rule-pine)}
+.compare thead th,.compare thead td{border-bottom-color:var(--on-pine-2);padding-top:0}
+.compare thead th{font-size:clamp(22px,2vw,28px);font-weight:600;letter-spacing:-.02em;color:#fff}
+.compare col:first-child{width:20%}
+.compare tbody th{font-weight:400;color:var(--on-pine-2)}
+.compare tbody td{font-size:18px;line-height:1.45}
+.compare .hl{font-weight:600;color:var(--fat)}
+.compare tfoot td{border:0;padding-top:26px}
+.compare .link{color:#fff}
 @media (max-width:640px){
-  .compare tr{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .compare,.compare tbody,.compare thead,.compare tfoot{display:block}
+  .compare tr{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;border-bottom:1px solid var(--rule-pine)}
+  .compare tfoot tr{border:0}
+  .compare th,.compare td{border:0;padding-right:0}
   .compare thead td,.compare tfoot td:first-child{display:none}
-  .compare tbody th{grid-column:1/-1;width:auto;padding:16px 0 4px}
-  .compare tbody td{border-top:0;padding:0 0 16px;width:auto;font-size:15px}
+  .compare thead th{padding-bottom:14px}
+  .compare tbody th{grid-column:1/-1;padding:16px 0 4px;font-size:15px}
+  .compare tbody td{padding:0 0 18px;font-size:16px}
+  .compare td[colspan]{grid-column:1/-1}
 }
 
-.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,88px);align-items:start}
-.about img{border-radius:4px;width:100%;aspect-ratio:4/5;object-fit:cover}
-.about blockquote{margin:24px 0 0;font-size:clamp(21px,2vw,26px);line-height:1.35;color:var(--pine);font-weight:500;max-width:28em}
-.about .bio{margin-top:24px;display:grid;gap:14px;color:var(--ink-2);max-width:38em}
-.edu{margin:32px 0 0;padding:0;list-style:none;max-width:38em}
-.edu li{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px solid var(--rule);font-size:15px}
-.edu li span{color:var(--ink-3);text-align:right}
-@media (max-width:880px){.about .wrap{grid-template-columns:1fr}.about img{aspect-ratio:4/3;object-position:50% 40%}}
+/* About */
+.about{background:var(--white)}
+.about .pic{min-height:clamp(560px,58vw,820px)}
+.about .pic img{object-position:60% 50%}
+.about blockquote{margin:28px 0 0;font-size:clamp(21px,1.9vw,27px);line-height:1.32;letter-spacing:-.012em;color:var(--pine);font-weight:500}
+.about .bio{margin-top:24px;display:grid;gap:14px;color:var(--ink-2);max-width:36em}
+.edu{margin:34px 0 0;padding:0;list-style:none}
+.edu li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-top:1px solid var(--rule);font-size:16px;font-weight:500}
+.edu li span{color:var(--ink-3);text-align:right;font-weight:400}
+@media (max-width:880px){.about .pic{min-height:0;aspect-ratio:4/4.4}}
 
-.quotes{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:start}
-.lead-q{margin:0}
-.lead-q p{font-size:clamp(24px,2.6vw,34px);line-height:1.3;font-weight:500;letter-spacing:-.01em}
-.lead-q footer,.q footer{margin-top:16px;font-size:14px;color:var(--ink-3)}
-.lead-q footer b,.q footer b{color:var(--ink);font-weight:600}
-.q{margin:0;padding:20px 0;border-top:1px solid var(--rule)}
-.q:first-child{padding-top:0;border-top:0}
+/* Reviews */
+.lead-q{margin:clamp(28px,3.5vw,44px) 0 0}
+.lead-q p{font-size:clamp(28px,4.2vw,56px);line-height:1.12;font-weight:500;letter-spacing:-.028em;color:var(--pine);max-width:21em;text-wrap:balance}
+.lead-q footer{margin-top:22px;color:var(--ink-3)}
+.lead-q b,.q b{color:var(--ink);font-weight:600}
+.qs{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:32px clamp(28px,4vw,56px);margin-top:clamp(44px,6vw,80px)}
+.q{margin:0}
 .q p{color:var(--ink-2)}
-.q footer{margin-top:8px}
-.src{margin-top:28px;font-size:14px;color:var(--ink-3)}
-@media (max-width:880px){.quotes{grid-template-columns:1fr}.q:first-child{padding-top:20px;border-top:1px solid var(--rule)}}
+.q footer{margin-top:12px;font-size:15px}
 
-.plans{border-top:1px solid var(--ink)}
-.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:12px 32px;align-items:center;padding:24px 0;border-bottom:1px solid var(--rule)}
-.plan h3{font-size:24px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.plan h3 em{font-style:normal;font-size:14px;font-weight:600;color:#6E5200;background:#FBEBB8;padding:3px 8px;border-radius:3px;letter-spacing:0}
+@media (max-width:880px){.qs{grid-template-columns:1fr}}
+
+/* Plans */
+.plans{background:var(--white)}
+.plan{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.2fr) 156px;gap:14px clamp(24px,3.5vw,48px);align-items:center;padding:clamp(24px,2.6vw,34px) 0;border-top:1px solid var(--rule)}
+.plan:first-child{border-top-color:var(--ink)}
+.plan h3{font-size:clamp(26px,2.4vw,34px)}
+.plan h3 small{display:block;margin-top:8px;font-size:15px;font-weight:500;letter-spacing:0;color:#6E5200}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.months i{height:34px;background:#ECEFEB;border-radius:2px}
+.months i.on{background:var(--pine)}
 .plan p{color:var(--ink-2)}
 .plan p b{color:var(--ink);font-weight:600}
-.plan .link{white-space:nowrap}
-.plans-note{margin-top:22px;color:var(--ink-3);font-size:15px;max-width:48em}
-@media (max-width:760px){.plan{grid-template-columns:1fr}}
+.plan .link{color:var(--pine)}
+.plans-note{margin-top:22px;color:var(--ink-3);font-size:15px;max-width:52em}
+@media (max-width:880px){.plan{grid-template-columns:1fr}.plan .link{justify-self:start}}
 
-.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
-.place{padding-top:20px;border-top:1px solid var(--ink)}
-.place h3{font-size:20px}
-.place address,.place p{font-style:normal;color:var(--ink-2);margin-top:8px}
-.place .link{display:inline-block;margin-top:14px}
-@media (max-width:760px){.places{grid-template-columns:1fr;gap:28px}}
-
-.faq .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(32px,6vw,88px)}
+/* FAQ */
+.faq-in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,6vw,88px)}
 .faq-list{border-top:1px solid var(--ink)}
 details{border-bottom:1px solid var(--rule);interpolate-size:allow-keywords}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:20px 0;font-weight:600;font-size:18px;transition:color .2s}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:21px 0;font-weight:600;font-size:19px;line-height:1.35;letter-spacing:-.01em}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:14px;height:14px;margin-top:6px;background:linear-gradient(currentColor,currentColor) center/14px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 14px no-repeat;transition:transform .3s var(--ease)}
 details[open] summary::after{transform:rotate(45deg)}
 summary:hover{color:var(--pine)}
 details::details-content{block-size:0;overflow:hidden;transition:block-size .4s var(--ease),content-visibility .4s allow-discrete}
 details[open]::details-content{block-size:auto}
-details .ans{padding:0 40px 22px 0;color:var(--ink-2);max-width:42em}
-@media (max-width:880px){.faq .wrap{grid-template-columns:1fr}}
+details .ans{padding:0 40px 24px 0;color:var(--ink-2);max-width:42em}
+@media (max-width:880px){.faq-in{grid-template-columns:1fr}}
 
-.final{background:var(--pine);color:var(--on-pine);border-top:0}
-.final .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
-.final h2{color:#fff;max-width:18ch}
-.final p{margin-top:14px;color:var(--on-pine-2);max-width:34em}
+/* Close: booking and addresses */
+.final{background:var(--pine);color:var(--on-pine)}
+.final h2{color:#fff;font-size:clamp(40px,6.4vw,88px);letter-spacing:-.035em;line-height:1}
+.final-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px}
+.final-top p{margin-top:20px;font-size:19px;max-width:32em}
+.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px);margin-top:clamp(56px,7vw,96px)}
+.place h3{font-size:24px;color:#fff}
+.place address,.place p{font-style:normal;margin-top:10px}
+.place .link{display:inline-block;margin-top:14px;color:#fff}
+@media (max-width:760px){.places{grid-template-columns:1fr}}
 
-footer.site{background:var(--pine-2);color:var(--on-pine-2);font-size:14px;padding:36px 0}
-footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
+footer.site{background:var(--pine-2);color:var(--on-pine-2);font-size:14px;padding-block:36px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
 footer.site b{color:#fff;font-weight:600}
 footer.site nav{display:flex;flex-wrap:wrap;gap:18px}
 footer.site a{color:#fff}
 footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--rule-pine);font-size:13px}
 
-.wa-float{position:fixed;right:16px;bottom:16px;z-index:40;display:none;align-items:center;gap:8px;padding:0 16px;height:48px;border-radius:6px;background:var(--pine);color:#fff;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 8px 20px -8px rgba(19,32,30,.45);transition:transform .35s var(--ease),opacity .35s;transform:translateY(var(--fy,80px));opacity:var(--fo,0)}
-.wa-float svg{width:19px;height:19px}
-@media (max-width:880px){.wa-float{display:inline-flex}}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:20;display:none;box-shadow:0 10px 22px -8px rgba(19,32,30,.5);min-height:50px;padding:0 18px;font-size:16px;transition:transform .35s var(--ease),visibility .35s}
+.wa-float.off{transform:translateY(90px);visibility:hidden}
+@media (max-width:880px){.wa-float{display:inline-flex}footer.site{padding-bottom:88px}}
 
-.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.js .rv.in{opacity:1;transform:none}
-.js .hero .photo img{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease) .15s}
-.js .hero.ready .photo img{clip-path:inset(0)}
+@media (prefers-reduced-motion:no-preference){
+  .hero .pic img{animation:open 1.3s var(--ease) both}
+  @keyframes open{from{clip-path:inset(0 0 0 100%);scale:1.06}to{clip-path:inset(0);scale:1}}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  *,*::before,*::after{transition-duration:.01ms !important}
 }
 </style>
 </head>
@@ -224,188 +259,156 @@ footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--r
 <p class="proto">Proposta de site não oficial, criada por <a href="https://luccazovedi.tech">Lucca Zovedi</a> para apresentação ao nutricionista Rogério Maschião.</p>
 
 <header class="top">
-  <div class="wrap">
+  <div class="wrap top-in">
     <a class="brand" href="#topo"><b>Rogério Maschião</b><span>Nutricionista esportivo · CRN 61054</span></a>
-    <nav aria-label="Seções">
-      <a href="#objetivos">Atendimento</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Seções">
       <a href="#bodymetrix">BodyMetrix</a>
+      <a href="#objetivos">Atendimento</a>
       <a href="#consulta">Consulta</a>
       <a href="#protocolos">Protocolos</a>
-      <a href="#onde">Endereços</a>
       <a href="#duvidas">Dúvidas</a>
+      <a href="#onde">Endereços</a>
     </nav>
     <a class="btn" data-wa="Olá, Rogério! Vim pelo site e gostaria de agendar uma consulta." href="https://wa.me/5511994589701">Agendar</a>
   </div>
 </header>
 
 <main id="topo">
-  <section class="hero" aria-labelledby="h1">
-    <div class="wrap">
-      <div>
-        <h1 id="h1" class="rv">Nutrição esportiva com avaliação corporal por ultrassom.</h1>
-        <p class="lede rv">Acompanhamento nutricional para melhorar seu desempenho e sua qualidade de vida. Na consulta, o BodyMetrix mede gordura e músculo em cada ponto do corpo, e o plano alimentar é ajustado a partir desses números.</p>
-        <div class="actions rv">
-          <a class="btn" data-wa="Olá, Rogério! Vim pelo site e gostaria de agendar uma consulta." href="https://wa.me/5511994589701"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
-          <a class="link" href="#consulta">Como é a consulta</a>
+  <section class="hero split" aria-labelledby="h1">
+    <div class="txt">
+      <h1 id="h1">Nutrição esportiva com avaliação corporal por ultrassom.</h1>
+      <p class="lede">Na consulta, o BodyMetrix mede gordura e músculo em cada ponto do corpo. O plano alimentar é ajustado a partir desses números, para melhorar seu desempenho e sua qualidade de vida.</p>
+      <div class="actions">
+        <a class="btn" data-wa="Olá, Rogério! Vim pelo site e gostaria de agendar uma consulta." href="https://wa.me/5511994589701"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+        <a class="link" href="#consulta">Como é a consulta</a>
+      </div>
+      <dl class="facts">
+        <dt>Formação</dt><dd>USP, com especialização no HCFMUSP</dd>
+        <dt>Consulta</dt><dd>60 a 90 minutos, retorno em cerca de 30 dias</dd>
+        <dt>Onde</dt><dd>Pirituba, Freguesia do Ó ou online</dd>
+      </dl>
+    </div>
+    <div class="pic"><img src="assets/img/rogerio-bodymetrix.jpg" width="702" height="911" alt="Rogério Maschião no consultório, de jaleco branco, segurando o ultrassom BodyMetrix"></div>
+  </section>
+
+  <section class="kilo split flip" aria-labelledby="h-kilo">
+    <div class="pic"><img src="assets/img/replicas.jpg" width="682" height="911" loading="lazy" alt="Réplicas de 1 kg de gordura, amarela e volumosa, e de 1 kg de músculo, vermelha e menor, sobre a mesa do consultório"></div>
+    <div class="txt">
+      <h2 id="h-kilo">1 kg de gordura ocupa mais espaço que 1 kg de músculo.</h2>
+      <p>Na balança, os dois são iguais. Por isso a avaliação mede gordura e músculo separadamente, e a conversa sobre o seu resultado vai além do peso.</p>
+      <small>Na foto, as réplicas de 1 kg que ficam na mesa do consultório: gordura em amarelo, músculo em vermelho.</small>
+    </div>
+  </section>
+
+  <section class="sec read wrap" id="bodymetrix" aria-labelledby="h-bm">
+    <div class="head">
+      <h2 id="h-bm">O que o BodyMetrix mostra na consulta</h2>
+      <p>O ultrassom mede a espessura de gordura e de músculo em pontos específicos do corpo. Com bioimpedância e antropometria, a leitura da composição corporal fica completa: gordura, músculo e hidratação.</p>
+    </div>
+    <div class="reader">
+      <div class="tabs" role="tablist" aria-label="Ponto de medida">
+        <button role="tab" type="button" id="t0" aria-controls="panel" aria-selected="true">Abdômen</button>
+        <button role="tab" type="button" id="t1" aria-controls="panel" aria-selected="false" tabindex="-1">Tríceps</button>
+        <button role="tab" type="button" id="t2" aria-controls="panel" aria-selected="false" tabindex="-1">Coxa</button>
+        <button role="tab" type="button" id="t3" aria-controls="panel" aria-selected="false" tabindex="-1">Peitoral</button>
+      </div>
+      <div id="panel" role="tabpanel" aria-labelledby="t0">
+        <div class="plot">
+          <p class="cap now">Consulta atual</p>
+          <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Sinal do ultrassom, com um pico em cada passagem entre pele, gordura, músculo e osso"><path id="wave" d=""/></svg>
+          <div class="bar" id="now"><span class="s"></span><span class="f"></span><span class="m"></span><span class="b"></span></div>
+          <div class="axis" aria-hidden="true"><span style="--x:0%">0 mm</span><span style="--x:33.333%">20</span><span style="--x:66.667%">40</span><span style="--x:100%">60 mm</span></div>
+          <p class="cap">Consulta anterior</p>
+          <div class="bar prev" id="prev"><span class="s"></span><span class="f"></span><span class="m"></span><span class="b"></span></div>
         </div>
-        <dl class="facts rv">
-          <div><dt>Formação</dt><dd>USP, com especialização no HCFMUSP</dd></div>
-          <div><dt>Consulta</dt><dd>60 a 90 minutos, retorno em ~30 dias</dd></div>
-          <div><dt>Onde</dt><dd>Pirituba, Freguesia do Ó ou online</dd></div>
-        </dl>
-      </div>
-      <figure>
-        <div class="photo"><img src="assets/img/rogerio-bodymetrix.jpg" width="702" height="911" alt="Rogério Maschião no consultório, de dólmã branco, segurando o ultrassom BodyMetrix"></div>
-        <figcaption>Rogério no consultório, com o ultrassom BodyMetrix.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec" id="objetivos" aria-labelledby="h-obj">
-    <div class="wrap">
-      <div class="intro rv">
-        <h2 id="h-obj">Para quem é o acompanhamento</h2>
-        <p>O plano parte da sua rotina e do seu objetivo. A avaliação corporal mostra, consulta após consulta, se ele está funcionando.</p>
-      </div>
-      <div class="goals">
-        <div class="goal rv"><h3>Esporte</h3><p>Para quem treina e quer render mais: nutrientes certos para aumentar a resistência, acelerar a recuperação e reduzir o risco de lesões.</p></div>
-        <div class="goal rv"><h3>Estética</h3><p>Perda de peso ou ganho de massa muscular, com planos alimentares equilibrados e resultado buscado de forma saudável.</p></div>
-        <div class="goal rv"><h3>Saúde</h3><p>Gestão de condições crônicas, como diabetes, hipertensão e colesterol elevado, e orientação para uma alimentação que promova bem-estar.</p></div>
-        <div class="goal rv"><h3>Avaliação corporal</h3><p>BodyMetrix, bioimpedância e antropometria para uma leitura completa da composição corporal: gordura, músculo e hidratação.</p></div>
+        <div class="legend" aria-hidden="true"><span><i style="background:var(--fat)"></i>Gordura (mm)</span><span><i style="background:var(--muscle)"></i>Músculo (mm)</span><span><i style="background:#B9B19D"></i>Osso</span></div>
+        <p class="said" id="said" aria-live="polite"></p>
+        <p class="note">Exemplo com valores ilustrativos, só para mostrar como a leitura funciona.</p>
       </div>
     </div>
   </section>
 
-  <section class="sec bm" id="bodymetrix" aria-labelledby="h-bm">
-    <div class="wrap">
-      <div class="copy">
-        <h2 id="h-bm" class="rv">O que o BodyMetrix mostra na consulta</h2>
-        <p class="rv">O atendimento usa o <strong>ultrassom BodyMetrix</strong> como apoio na avaliação corporal. Ele mede a espessura de gordura e de músculo em pontos específicos do corpo, com mais precisão e individualização.</p>
-        <p class="rv">Assim dá para acompanhar a evolução onde ela acontece, seja no emagrecimento, na performance, na saúde ou no ganho de massa muscular.</p>
-        <img class="rv" src="assets/img/replicas.jpg" width="682" height="911" loading="lazy" alt="Réplicas de gordura, em amarelo, e de músculo, em vermelho, sobre a mesa do consultório">
-        <small>As réplicas de gordura e músculo que ficam na mesa do consultório.</small>
-      </div>
-
-      <div class="sim rv" id="sim">
-        <div class="sim-head">
-          <h3>Exemplo de leitura</h3>
-          <span id="site-label" aria-live="polite">Abdômen</span>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Ponto de medida">
-          <button role="tab" type="button" aria-selected="true">Abdômen</button>
-          <button role="tab" type="button" aria-selected="false">Tríceps</button>
-          <button role="tab" type="button" aria-selected="false">Coxa</button>
-          <button role="tab" type="button" aria-selected="false">Peitoral</button>
-          <span class="bar" aria-hidden="true"></span>
-        </div>
-        <div class="trace">
-          <svg viewBox="0 0 600 160" id="trace" role="img" aria-label="Sinal de ultrassom com picos nas passagens entre pele, gordura, músculo e osso">
-            <g class="grid"></g><path class="wave" id="wave" d=""/><g class="axis"></g>
-          </svg>
-          <div class="layers" aria-hidden="true"><div class="l-skin"></div><div class="l-fat" id="l-fat"></div><div class="l-muscle" id="l-muscle"></div><div class="l-bone"></div><div class="l-deep" id="l-deep"></div></div>
-          <div class="legend" aria-hidden="true"><span><i style="background:var(--fat)"></i>Gordura</span><span><i style="background:var(--muscle)"></i>Músculo</span><span><i style="background:#DCD6C8"></i>Osso</span></div>
-        </div>
-        <table class="vals">
-          <tr><th scope="row">Espessura de gordura</th><td id="m-fat">–</td></tr>
-          <tr><th scope="row">Espessura muscular</th><td id="m-mus">–</td></tr>
-          <tr><th scope="row">Variação desde a última consulta</th><td id="m-delta">–</td></tr>
-        </table>
-        <p class="note">Valores ilustrativos, só para mostrar como a leitura funciona.</p>
-      </div>
+  <section class="sec wrap" id="objetivos" aria-labelledby="h-obj">
+    <div class="head">
+      <h2 id="h-obj">Para quem é o acompanhamento</h2>
+      <p>O plano parte da sua rotina e do seu objetivo. A avaliação corporal mostra, consulta após consulta, se ele está funcionando.</p>
+    </div>
+    <div class="goals">
+      <div class="goal"><h3>Esporte</h3><p>Para quem treina e quer render mais: nutrientes certos para aumentar a resistência, acelerar a recuperação e reduzir o risco de lesões.</p><a class="link" data-wa="Olá, Rogério! Treino e quero melhorar meu desempenho. Gostaria de agendar uma consulta." href="https://wa.me/5511994589701">Falar sobre esporte</a></div>
+      <div class="goal"><h3>Estética</h3><p>Perda de peso ou ganho de massa muscular, com planos alimentares equilibrados e resultado buscado de forma saudável.</p><a class="link" data-wa="Olá, Rogério! Meu objetivo é estético (perda de peso ou ganho de massa). Gostaria de agendar uma consulta." href="https://wa.me/5511994589701">Falar sobre estética</a></div>
+      <div class="goal"><h3>Saúde</h3><p>Gestão de condições crônicas, como diabetes, hipertensão e colesterol elevado, e orientação para uma alimentação que promova bem-estar.</p><a class="link" data-wa="Olá, Rogério! Quero cuidar da minha saúde com a alimentação. Gostaria de agendar uma consulta." href="https://wa.me/5511994589701">Falar sobre saúde</a></div>
     </div>
   </section>
 
-  <section class="sec" id="consulta" aria-labelledby="h-how">
-    <div class="wrap">
-      <div class="intro rv">
-        <h2 id="h-how">Como é a consulta</h2>
-        <p>Presencial ou online, o acompanhamento segue a mesma lógica. A diferença está em como a avaliação é feita.</p>
+  <section class="sec visit wrap" id="consulta" aria-labelledby="h-how">
+    <div class="head">
+      <h2 id="h-how">Como é a consulta</h2>
+      <p>Dura de 60 a 90 minutos, com retorno em cerca de 30 dias. Depois da primeira, você tem um acompanhamento online adicional e gratuito para tirar dúvidas e fazer ajustes.</p>
+    </div>
+    <table class="compare">
+      <colgroup><col><col><col></colgroup>
+      <thead><tr><td></td><th scope="col">Presencial</th><th scope="col">Online</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Onde</th><td>No consultório, em Pirituba ou na Freguesia do Ó</td><td>Por vídeo, de onde você estiver</td></tr>
+        <tr><th scope="row">Anamnese</th><td>Conversa sobre rotina, histórico e treino</td><td>Questionário respondido antes da consulta</td></tr>
+        <tr><th scope="row">Avaliação</th><td class="hl">BodyMetrix, bioimpedância e medidas</td><td>Fotos e medidas, com orientação para tirar em casa</td></tr>
+        <tr><th scope="row">Nos dois casos</th><td colspan="2">Estratégia alimentar para a sua rotina e acompanhamento pelo WhatsApp</td></tr>
+      </tbody>
+      <tfoot><tr><td></td>
+        <td><a class="link" data-wa="Olá, Rogério! Quero agendar uma consulta presencial." href="https://wa.me/5511994589701">Agendar presencial</a></td>
+        <td><a class="link" data-wa="Olá, Rogério! Quero agendar uma consulta online." href="https://wa.me/5511994589701">Agendar online</a></td>
+      </tr></tfoot>
+    </table>
+  </section>
+
+  <section class="about split" id="sobre" aria-labelledby="h-about">
+    <div class="txt">
+      <h2 id="h-about">Sobre o Rogério</h2>
+      <blockquote>“Mais do que fornecer uma nutrição de precisão, meu objetivo é alimentar sonhos e fortalecer corpos.”</blockquote>
+      <div class="bio">
+        <p>Sou nutricionista formado pela USP e conecto saúde, nutrição e esporte de forma harmônica. Me especializei nessas áreas porque amo e vivo o esporte, e aplico a alimentação estratégica no meu dia a dia.</p>
+        <p>Posso te ajudar com emagrecimento, ganho de massa muscular, tratamento e prevenção de doenças ou qualidade de vida.</p>
       </div>
-      <table class="compare rv">
-        <thead><tr><td></td><th scope="col">Presencial</th><th scope="col">Online</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Anamnese</th><td>Conversa no consultório sobre rotina, histórico e treino</td><td>Questionário respondido antes da consulta</td></tr>
-          <tr><th scope="row">Avaliação</th><td class="hl">BodyMetrix, bioimpedância e medidas</td><td>Fotos e medidas, com orientação para tirar em casa</td></tr>
-          <tr><th scope="row">Consulta</th><td>No consultório</td><td>Por vídeo</td></tr>
-          <tr><th scope="row">Plano</th><td>Estratégia alimentar para a sua rotina</td><td>Estratégia alimentar para a sua rotina</td></tr>
-          <tr><th scope="row">Depois</th><td>Acompanhamento pelo WhatsApp</td><td>Acompanhamento pelo WhatsApp</td></tr>
-        </tbody>
-        <tfoot><tr><td></td>
-          <td><a class="link" data-wa="Olá, Rogério! Quero agendar uma consulta presencial." href="https://wa.me/5511994589701">Agendar presencial</a></td>
-          <td><a class="link" data-wa="Olá, Rogério! Quero agendar uma consulta online." href="https://wa.me/5511994589701">Agendar online</a></td>
-        </tr></tfoot>
-      </table>
-      <p class="how-note rv"><b>A consulta dura de 60 a 90 minutos</b> e o retorno costuma ser em cerca de 30 dias. Depois da primeira consulta, você tem um acompanhamento online adicional e gratuito para tirar dúvidas e fazer ajustes.</p>
+      <ul class="edu">
+        <li>Graduação em Nutrição<span>Universidade de São Paulo (USP)</span></li>
+        <li>Nutrição Hospitalar<span>Hospital das Clínicas (HCFMUSP)</span></li>
+        <li>Nutrição Esportiva<span>Uniguaçu</span></li>
+        <li>Nutrição Renal<span>Inades</span></li>
+      </ul>
+    </div>
+    <div class="pic"><img src="assets/img/consultorio.jpg" width="682" height="911" loading="lazy" alt="Rogério Maschião sentado no consultório, com notebook e a marca na tela ao fundo"></div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="h-rev">
+    <h2 id="h-rev" style="font-size:clamp(20px,1.8vw,24px);letter-spacing:-.01em">O que dizem os pacientes no Google</h2>
+    <blockquote class="lead-q">
+      <p>“2 meses de acompanhamento com o Rogério e obtive resultados que não tive em um ano de musculação.”</p>
+      <footer><b>Raidson C.</b></footer>
+    </blockquote>
+    <div class="qs">
+      <blockquote class="q"><p>“A consulta foi sensacional! Ele explicou tudo com a maior paciência e deixou tudo fácil de entender. Saí animado, confiante e me sentindo cuidado.”</p><footer><b>Ivan L.</b></footer></blockquote>
+      <blockquote class="q"><p>“Profissional excelente! Extremamente competente, atencioso e dedicado em cada consulta.”</p><footer><b>Heloisa M.</b></footer></blockquote>
+      <blockquote class="q"><p>“Foi minha primeira consulta. Achei ótimo o atendimento, explicou tudo perfeitamente.”</p><footer><b>Daniel V.</b></footer></blockquote>
     </div>
   </section>
 
-  <section class="sec about" id="sobre" aria-labelledby="h-about">
-    <div class="wrap">
-      <img class="rv" src="assets/img/consultorio.jpg" width="682" height="911" loading="lazy" alt="Rogério Maschião sentado no consultório, com notebook e a marca na tela ao fundo">
-      <div>
-        <h2 id="h-about" class="rv">Sobre o Rogério</h2>
-        <blockquote class="rv">“Mais do que fornecer uma nutrição de precisão, meu objetivo é alimentar sonhos e fortalecer corpos.”</blockquote>
-        <div class="bio rv">
-          <p>Sou nutricionista formado pela USP e conecto saúde, nutrição e esporte de forma harmônica. Me especializei nessas áreas porque amo e vivo o esporte, e aplico a alimentação estratégica no meu dia a dia.</p>
-          <p>Posso te ajudar com emagrecimento, ganho de massa muscular, tratamento e prevenção de doenças ou qualidade de vida.</p>
-        </div>
-        <ul class="edu rv">
-          <li>Graduação em Nutrição<span>Universidade de São Paulo (USP)</span></li>
-          <li>Nutrição Hospitalar<span>Hospital das Clínicas (HCFMUSP)</span></li>
-          <li>Nutrição Esportiva<span>Uniguaçu</span></li>
-          <li>Nutrição Renal<span>Inades</span></li>
-        </ul>
-      </div>
+  <section class="sec plans wrap" id="protocolos" aria-labelledby="h-plans">
+    <div class="head">
+      <h2 id="h-plans">Protocolos</h2>
+      <p>Resultado vem com constância. Com mais consultas, dá para comparar as leituras e ajustar o plano com base no que mudou.</p>
     </div>
+    <div>
+      <div class="plan"><h3>Avulso</h3><div class="months" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><p><b>1 consulta</b> com avaliação, estratégia alimentar e o acompanhamento online gratuito depois.</p><a class="link" data-wa="Olá, Rogério! Tenho interesse no protocolo avulso (1 consulta)." href="https://wa.me/5511994589701">Agendar avulso</a></div>
+      <div class="plan"><h3>Trimestral</h3><div class="months" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><p><b>3 consultas</b>, com uma nova leitura e ajuste do plano a cada retorno.</p><a class="link" data-wa="Olá, Rogério! Tenho interesse no protocolo trimestral (3 consultas)." href="https://wa.me/5511994589701">Agendar trimestral</a></div>
+      <div class="plan"><h3>Semestral<small>Valor promocional</small></h3><div class="months" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><p><b>6 consultas</b> para acompanhar seis meses de evolução.</p><a class="link" data-wa="Olá, Rogério! Tenho interesse no protocolo semestral (6 consultas), com valor promocional." href="https://wa.me/5511994589701">Agendar semestral</a></div>
+    </div>
+    <p class="plans-note">Cada bloco é uma consulta. Não atendo por plano de saúde, mas emito nota fiscal para você pedir reembolso ao seu convênio, de acordo com as regras do seu plano.</p>
   </section>
 
-  <section class="sec" aria-labelledby="h-rev">
-    <div class="wrap">
-      <h2 id="h-rev" class="rv" style="margin-bottom:clamp(32px,5vw,52px)">O que dizem os pacientes</h2>
-      <div class="quotes">
-        <blockquote class="lead-q rv">
-          <p>“2 meses de acompanhamento com o Rogério e obtive resultados que não tive em um ano de musculação.”</p>
-          <footer><b>Raidson C.</b>, avaliação no Google</footer>
-        </blockquote>
-        <div>
-          <blockquote class="q rv"><p>“A consulta foi sensacional! Ele explicou tudo com a maior paciência e deixou tudo fácil de entender. Saí animado, confiante e me sentindo cuidado.”</p><footer><b>Ivan L.</b></footer></blockquote>
-          <blockquote class="q rv"><p>“Profissional excelente! Extremamente competente, atencioso e dedicado em cada consulta.”</p><footer><b>Heloisa M.</b></footer></blockquote>
-          <blockquote class="q rv"><p>“Foi minha primeira consulta. Achei ótimo o atendimento, explicou tudo perfeitamente.”</p><footer><b>Daniel V.</b></footer></blockquote>
-        </div>
-      </div>
-      <p class="src rv">Trechos de avaliações publicadas no Google.</p>
-    </div>
-  </section>
-
-  <section class="sec" id="protocolos" aria-labelledby="h-plans">
-    <div class="wrap">
-      <div class="intro rv">
-        <h2 id="h-plans">Protocolos</h2>
-        <p>Resultado vem com constância. Com mais consultas, dá para comparar as leituras e ajustar o plano com base no que mudou.</p>
-      </div>
-      <div class="plans">
-        <div class="plan rv"><h3>Avulso</h3><p><b>1 consulta</b> com avaliação, estratégia alimentar e o acompanhamento online gratuito depois.</p><a class="link" data-wa="Olá, Rogério! Tenho interesse no protocolo avulso (1 consulta)." href="https://wa.me/5511994589701">Agendar</a></div>
-        <div class="plan rv"><h3>Trimestral</h3><p><b>3 consultas</b>, com uma nova leitura e ajuste do plano a cada retorno.</p><a class="link" data-wa="Olá, Rogério! Tenho interesse no protocolo trimestral (3 consultas)." href="https://wa.me/5511994589701">Agendar</a></div>
-        <div class="plan rv"><h3>Semestral <em>valor promocional</em></h3><p><b>6 consultas</b> para acompanhar seis meses de evolução.</p><a class="link" data-wa="Olá, Rogério! Tenho interesse no protocolo semestral (6 consultas), com valor promocional." href="https://wa.me/5511994589701">Agendar</a></div>
-      </div>
-      <p class="plans-note rv">Não atendo por plano de saúde, mas emito nota fiscal para você pedir reembolso ao seu convênio, de acordo com as regras do seu plano.</p>
-    </div>
-  </section>
-
-  <section class="sec" id="onde" aria-labelledby="h-where">
-    <div class="wrap">
-      <h2 id="h-where" class="rv" style="margin-bottom:clamp(32px,5vw,52px)">Endereços</h2>
-      <div class="places">
-        <div class="place rv"><h3>Pirituba</h3><address>Av. Mutinga, 2419<br>Vila Pirituba, São Paulo, SP</address><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Mutinga%2C%202419%2C%20S%C3%A3o%20Paulo%20SP" target="_blank" rel="noopener">Ver no Google Maps</a></div>
-        <div class="place rv"><h3>Freguesia do Ó</h3><address>Rua Ladeira Velha, 35<br>Freguesia do Ó, São Paulo, SP</address><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Ladeira%20Velha%2C%2035%2C%20Freguesia%20do%20%C3%93%2C%20S%C3%A3o%20Paulo%20SP" target="_blank" rel="noopener">Ver no Google Maps</a></div>
-        <div class="place rv"><h3>Online</h3><p>Consulta por vídeo, com a mesma dinâmica da presencial, de onde você estiver.</p><a class="link" data-wa="Olá, Rogério! Quero agendar uma consulta online." href="https://wa.me/5511994589701">Agendar online</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec faq" id="duvidas" aria-labelledby="h-faq">
-    <div class="wrap">
-      <h2 id="h-faq" class="rv">Dúvidas frequentes</h2>
+  <section class="sec faq wrap" id="duvidas" aria-labelledby="h-faq">
+    <div class="faq-in">
+      <h2 id="h-faq">Dúvidas frequentes</h2>
       <div class="faq-list">
         <details><summary>Você atende por plano de saúde?</summary><div class="ans">Não. O foco dos atendimentos é resultado prático e atenção total às necessidades de cada paciente, por isso não trabalho diretamente com planos de saúde. Emito nota fiscal para você solicitar reembolso ao convênio, de acordo com as regras do seu plano.</div></details>
         <details><summary>Quanto tempo dura a consulta?</summary><div class="ans">De 60 a 90 minutos, dependendo da complexidade da sua rotina e do plano alimentar. Nesse tempo fazemos a avaliação física, definimos suas metas e desenhamos o plano para a sua nova rotina.</div></details>
@@ -417,19 +420,24 @@ footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--r
     </div>
   </section>
 
-  <section class="sec final" aria-labelledby="h-final">
-    <div class="wrap">
+  <section class="sec final wrap" id="onde" aria-labelledby="h-final">
+    <div class="final-top">
       <div>
-        <h2 id="h-final" class="rv">Vamos montar o seu plano?</h2>
-        <p class="rv">Mande uma mensagem, escolha presencial ou online e reserve o seu horário.</p>
+        <h2 id="h-final">Vamos montar<br>o seu plano?</h2>
+        <p>Mande uma mensagem, escolha presencial ou online e reserve o seu horário.</p>
       </div>
-      <a class="btn light rv" data-wa="Olá, Rogério! Vim pelo site e gostaria de agendar uma consulta." href="https://wa.me/5511994589701"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+      <a class="btn" data-wa="Olá, Rogério! Vim pelo site e gostaria de agendar uma consulta." href="https://wa.me/5511994589701"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+    </div>
+    <div class="places">
+      <div class="place"><h3>Pirituba</h3><address>Av. Mutinga, 2419<br>Vila Pirituba, São Paulo, SP</address><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Mutinga%2C%202419%2C%20S%C3%A3o%20Paulo%20SP" target="_blank" rel="noopener">Ver no Google Maps</a></div>
+      <div class="place"><h3>Freguesia do Ó</h3><address>Rua Ladeira Velha, 35<br>Freguesia do Ó, São Paulo, SP</address><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Ladeira%20Velha%2C%2035%2C%20Freguesia%20do%20%C3%93%2C%20S%C3%A3o%20Paulo%20SP" target="_blank" rel="noopener">Ver no Google Maps</a></div>
+      <div class="place"><h3>Online</h3><p>Consulta por vídeo, com a mesma dinâmica da presencial, de onde você estiver.</p><a class="link" data-wa="Olá, Rogério! Quero agendar uma consulta online." href="https://wa.me/5511994589701">Agendar online</a></div>
     </div>
   </section>
 </main>
 
 <footer class="site">
-  <div class="wrap">
+  <div class="wrap foot">
     <div><b>Rogério Maschião</b><br>Nutricionista esportivo · CRN 61054</div>
     <nav aria-label="Contato">
       <a href="https://www.instagram.com/nutrirogeriomaschiao/" target="_blank" rel="noopener">Instagram</a>
@@ -440,7 +448,7 @@ footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--r
   </div>
 </footer>
 
-<a class="wa-float" data-wa="Olá, Rogério! Vim pelo site e gostaria de agendar uma consulta." href="https://wa.me/5511994589701"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Agendar</a>
+<a class="btn wa-float off" data-wa="Olá, Rogério! Vim pelo site e gostaria de agendar uma consulta." href="https://wa.me/5511994589701"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Agendar</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.2 8.2 0 1 1 6.83 3.73zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04c0 1.2.88 2.37 1 2.53.12.16 1.73 2.64 4.2 3.7 1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.17-.47-.29z"/></symbol>
@@ -448,7 +456,6 @@ footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--r
 
 <script>
 (() => {
-  document.documentElement.classList.add('js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const WA = '5511994589701';
 
@@ -457,81 +464,77 @@ footer.site .legal{flex-basis:100%;padding-top:18px;border-top:1px solid var(--r
     a.target = '_blank'; a.rel = 'noopener';
   });
 
-  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.hero').classList.add('ready')));
+  const menu = document.querySelector('.menu'), nav = document.getElementById('nav');
+  const toggle = open => {
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', open);
+    menu.textContent = open ? 'Fechar' : 'Menu';
+  };
+  menu.addEventListener('click', () => toggle(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); menu.focus(); }
+  });
 
-  // BodyMetrix reading example (illustrative values)
+  // BodyMetrix reading example (illustrative values, in mm): [previous, current]
   const SITES = [
-    { name: 'Abdômen', fat: 18.4, mus: 14.2, delta: -2.1 },
-    { name: 'Tríceps', fat: 9.6, mus: 27.8, delta: -0.8 },
-    { name: 'Coxa', fat: 12.3, mus: 41.5, delta: 1.6 },
-    { name: 'Peitoral', fat: 7.1, mus: 24.0, delta: 0.9 },
+    { where: 'No abdômen', fat: [20.5, 18.4], mus: [13.9, 14.2] },
+    { where: 'No tríceps', fat: [10.4, 9.6], mus: [27.1, 27.8] },
+    { where: 'Na coxa', fat: [12.9, 12.3], mus: [39.9, 41.5] },
+    { where: 'No peitoral', fat: [7.6, 7.1], mus: [23.1, 24.0] },
   ];
-  const DEPTH = 70, W = 600, base = 132;
-  const x = v => (v / DEPTH) * W;
-  const trace = document.getElementById('trace'), wave = document.getElementById('wave');
-  let g = '', ax = '';
-  for (let v = 0; v <= DEPTH; v += 10) {
-    g += `<line x1="${x(v)}" x2="${x(v)}" y1="0" y2="${base}"/>`;
-    ax += `<text x="${x(v)}" y="${base + 20}" text-anchor="${v === 0 ? 'start' : v === DEPTH ? 'end' : 'middle'}">${v} mm</text>`;
-  }
-  trace.querySelector('.grid').innerHTML = g;
-  trace.querySelector('.axis').innerHTML = ax;
+  const DEPTH = 60, SKIN = 1.4, BONE = 2, W = 600, BASE = 118;
+  const wave = document.getElementById('wave');
   const rnd = (i => () => (i = (i * 16807) % 2147483647) / 2147483647)(7);
   const noise = Array.from({ length: 301 }, () => rnd());
-  const pathFor = s => {
-    const peaks = [[1.4, 100, .7], [1.4 + s.fat, 86, .9], [1.4 + s.fat + s.mus, 112, 1.1]];
+  const pathFor = (fat, mus) => {
+    // One echo per tissue boundary, so the peaks sit exactly over the edges of the bar below.
+    const peaks = [[SKIN, 90, .5], [SKIN + fat, 80, .6], [SKIN + fat + mus, 106, .7]];
     let d = '';
     for (let i = 0; i <= 300; i++) {
       const v = (i / 300) * DEPTH, att = Math.exp(-v / 45);
-      let a = (noise[i] - .5) * 10 * att + (v < peaks[2][0] ? noise[(i * 7) % 300] * 6 * att : 0);
+      let a = noise[i] * 5 * att + (v < peaks[2][0] ? noise[(i * 7) % 300] * 7 * att : 0);
       for (const [p, amp, w] of peaks) a += amp * Math.exp(-((v - p) ** 2) / (2 * w * w));
-      d += (i ? 'L' : 'M') + x(v).toFixed(1) + ' ' + (base - Math.max(0, a)).toFixed(1);
+      d += (i ? 'L' : 'M') + (v / DEPTH * W).toFixed(1) + ' ' + (BASE - a).toFixed(1);
     }
     return d;
   };
-  const fmt = (v, signed) => (signed && v > 0 ? '+' : '') + v.toFixed(1).replace('.', ',').replace('-', '−') + ' mm';
-  const tabs = [...document.querySelectorAll('.tabs button')], bar = document.querySelector('.tabs .bar');
-  const lf = document.getElementById('l-fat'), lm = document.getElementById('l-muscle'), ld = document.getElementById('l-deep');
-  let first = true;
-  const setSite = i => {
+  const num = v => v.toFixed(1).replace('.', ',');
+  const change = ([a, b]) => `${b < a ? 'diminuiu' : 'aumentou'} ${num(Math.abs(b - a))}\u00a0mm`;
+  const fill = (id, fat, mus) => {
+    const [s, f, m, b] = document.getElementById(id).children;
+    [[s, SKIN], [f, fat], [m, mus], [b, BONE]].forEach(([el, v]) => { el.style.width = v / DEPTH * 100 + '%'; });
+    f.textContent = num(fat); m.textContent = num(mus);
+  };
+  const tabs = [...document.querySelectorAll('.tabs button')];
+  const setSite = (i, animate) => {
     const s = SITES[i];
     tabs.forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
-    bar.style.transform = `translateX(${i * 100}%)`;
-    document.getElementById('site-label').textContent = s.name;
-    wave.setAttribute('d', pathFor(s));
-    if (!reduce && !first) {
-      const len = wave.getTotalLength();
-      wave.animate([{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 800, easing: 'cubic-bezier(.16,1,.3,1)' });
-    }
-    first = false;
-    lf.style.flexGrow = s.fat; lm.style.flexGrow = s.mus; ld.style.flexGrow = Math.max(0, DEPTH - s.fat - s.mus - 4);
-    document.getElementById('m-fat').textContent = fmt(s.fat);
-    document.getElementById('m-mus').textContent = fmt(s.mus);
-    document.getElementById('m-delta').textContent = fmt(s.delta, true);
+    document.getElementById('panel').setAttribute('aria-labelledby', 't' + i);
+    wave.setAttribute('d', pathFor(s.fat[1], s.mus[1]));
+    fill('now', s.fat[1], s.mus[1]);
+    fill('prev', s.fat[0], s.mus[0]);
+    document.getElementById('said').textContent = `${s.where}, a gordura ${change(s.fat)} e o músculo ${change(s.mus)} entre uma consulta e outra.`;
+    if (animate && !reduce) wave.animate([{ clipPath: 'inset(-10% 100% 0 0)' }, { clipPath: 'inset(-10% 0 0 0)' }], { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)' });
   };
-  tabs.forEach((b, i) => b.addEventListener('click', () => setSite(i)));
+  tabs.forEach((b, i) => b.addEventListener('click', () => setSite(i, true)));
   document.querySelector('.tabs').addEventListener('keydown', e => {
-    const cur = tabs.findIndex(b => b.getAttribute('aria-selected') === 'true');
-    const n = e.key === 'ArrowRight' ? (cur + 1) % 4 : e.key === 'ArrowLeft' ? (cur + 3) % 4 : -1;
-    if (n >= 0) { setSite(n); tabs[n].focus(); }
+    const cur = tabs.indexOf(document.activeElement);
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: 3, ArrowUp: 3 }[e.key];
+    if (!step || cur < 0) return;
+    e.preventDefault();
+    const n = (cur + step) % 4;
+    setSite(n, true); tabs[n].focus();
   });
   setSite(0);
 
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('.rv').forEach(el => {
-    const sibs = [...el.parentElement.children].filter(c => c.classList.contains('rv'));
-    const k = sibs.indexOf(el);
-    if (k > 0) el.style.transitionDelay = Math.min(k, 3) * 60 + 'ms';
-    io.observe(el);
+  // Mobile booking button: hidden while the hero or the closing section already shows one
+  const fl = document.querySelector('.wa-float'), seen = new Set();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target));
+    fl.classList.toggle('off', seen.size > 0);
   });
-
-  const fl = document.querySelector('.wa-float');
-  new IntersectionObserver(([e]) => {
-    fl.style.setProperty('--fy', e.isIntersecting ? '80px' : '0px');
-    fl.style.setProperty('--fo', e.isIntersecting ? 0 : 1);
-  }).observe(document.querySelector('.hero'));
+  document.querySelectorAll('.hero .txt, .final-top').forEach(el => io.observe(el));
 })();
 </script>
 </body>

@@ -20,6 +20,10 @@ Para divulgar um projeto específico, use o link com âncora: `luccazovedi.tech/
 - **Animações:** entrada do hero só em CSS; seções aparecem ao rolar (`.reveal`, via IntersectionObserver em `main.js`). O estado escondido só existe com a classe `js` no `<html>`, então sem JavaScript tudo aparece. Quem prefere menos movimento não vê animação.
 - **Contato:** o formulário só monta um link `mailto:` com assunto e mensagem; nada é enviado pela página.
 
+## Design system
+
+`DESIGN.md` é o padrão de design e de qualidade do portfólio e das páginas de cliente: tokens, componentes, movimento, acessibilidade, texto, critérios de aceite e dívidas conhecidas. O `CLAUDE.md` manda o Claude Code ler esse arquivo antes de mexer em interface. Ao mudar um token em `styles.css`, atualize o `DESIGN.md` no mesmo commit.
+
 ## Skills de design
 
 `.claude/skills/` traz três skills para o Claude Code usar em mudanças futuras de UI: `emil-design-eng` (Emil Kowalski, animação), `make-interfaces-feel-better` (Jakub Krehel, detalhes de interface) e `impeccable` (Paul Bakaus, checklist anti "AI slop").

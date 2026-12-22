@@ -537,12 +537,22 @@ Uma skill conduz a página. As outras entram em momentos definidos. Duas skills 
 | Etapa | Skill | Situação |
 | --- | --- | --- |
 | Criar página de cliente | Hallmark | Uso opcional, instalada à parte |
-| Evoluir o portfólio | `impeccable` | Neste repositório |
+| Evoluir o portfólio | `impeccable` 4.13.20 | Neste repositório |
 | Movimento e resposta ao toque | `emil-design-eng` | Neste repositório |
 | Acabamento | `make-interfaces-feel-better` | Neste repositório |
 | Auditoria final | `impeccable` (`critique`, `audit`, `detect`) | Neste repositório |
 
 Exceções a estas skills: o carimbo obrigatório do Hallmark no CSS não se aplica aqui, `#ffffff` é permitido como fundo e Inter permanece no portfólio.
+
+Onde as versões atuais das skills divergem deste arquivo, vale o que está aqui: botão pressionado usa `scale(0.97)`, não o 0.96 do `make-interfaces-feel-better`, e as durações seguem a tabela de Motion. Nenhuma skill reescreve o `DESIGN.md` por conta própria. Os comandos `init` e `document` do `impeccable`, que geram `PRODUCT.md` e `DESIGN.md`, só rodam a pedido do Lucca.
+
+**Para atualizar uma skill**, substitua a pasta inteira pela versão do repositório de origem, em um PR, e revise esta seção. Não edite os arquivos dentro da pasta, porque a próxima atualização apaga a mudança. Regra própria do projeto entra neste arquivo.
+
+| Pasta em `.claude/skills/` | Origem | Versão copiada em 22/12/2026 |
+| --- | --- | --- |
+| `impeccable` | `pbakaus/impeccable`, em `.claude/skills/impeccable` | commit `e5dff61` |
+| `emil-design-eng` | `emilkowalski/skills`, em `skills/emil-design-eng` | commit `82d613b` |
+| `make-interfaces-feel-better` | `jakubkrehel/make-interfaces-feel-better`, em `skills/make-interfaces-feel-better` | commit `e692f3a` |
 
 ## Known debt
 

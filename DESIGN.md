@@ -316,6 +316,55 @@ O sistema é plano. Profundidade vem de tom e de linha fina.
 - **Assinatura do portfólio:** trilhos tracejados de 1px e marcas `+`. Não leve para clientes.
 - **Ícones:** SVG no próprio HTML, `currentColor`, traço de 1.6 em caixa de 16, uma família por página. Nunca emoji ou caractere Unicode como ícone.
 
+## Motion
+
+Pergunte nesta ordem: precisa mover? Qual a função? Qual curva? Quanto tempo?
+
+| Situação | Duração | Curva |
+| --- | --- | --- |
+| Ação por teclado ou repetida o dia todo | 0 | |
+| Cor e fundo no hover | 150 a 200ms | `--ease` |
+| Pressionar | 160ms | `--ease-out` |
+| Tooltip e popover pequeno | 125 a 200ms | `--ease-out` |
+| Menu e seleção | 150 a 250ms | `--ease-out` |
+| Diálogo e gaveta | 200 a 450ms | `--ease-out` |
+| Entrada única da página | Até 900ms | `--ease-out` |
+
+```css
+--ease-out: cubic-bezier(0.23, 1, 0.32, 1);     /* entra, sai, responde */
+--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* move de um lugar a outro */
+--ease: cubic-bezier(0.25, 0.1, 0.25, 1);       /* cor */
+```
+
+- **DEVE** animar `transform` e `opacity`. `filter` com até 4px em elemento pequeno. Nunca `width`, `height`, `top`, `left`, `margin` ou `padding`.
+- **DEVE** listar as propriedades. `transition: all` está recusado.
+- **DEVE** deixar o conteúdo visível sem JavaScript. O estado escondido só existe sob `.js` ou `@starting-style`.
+- **DEVE** respeitar `prefers-reduced-motion`: sem deslocamento, sem parallax, sem vídeo automático. O conteúdo aparece pronto.
+- **DEVE** oferecer pausa em tudo que se move sozinho por mais de 5 segundos.
+- Interação usa `transition`, que pode ser interrompida. `@keyframes` só para sequência que roda uma vez.
+- Nada nasce de `scale(0)`: comece em 0.95 ou mais. Popover cresce a partir do botão que o abriu, e diálogo a partir do centro.
+- Saída é mais curta que a entrada. Sem `ease-in` e sem efeito elástico em interface.
+- **PADRÃO em página nova:** um momento de movimento bem dirigido. Fade com subida em toda seção é o reflexo genérico. O `.reveal` do portfólio já existe e não deve ser copiado para clientes.
+- GSAP só quando a rolagem conta uma história que CSS não resolve. Efeito em `transform`, `pin` no mínimo de elementos, e versão estática completa.
+
+## Content
+
+- Português do Brasil, frase direta, voz ativa, "você". Só a primeira palavra em maiúscula em título e botão.
+- Diga o que é e o que faz. Uma seção responde a uma pergunta nova. Cada fato aparece uma vez, onde ajuda a decidir.
+- **PADRÃO:** título do hero com até 10 palavras e uma frase de apoio.
+- Termos técnicos em inglês quando são o padrão do mercado: deploy, webhook, pipeline, full stack.
+- O mesmo nome para a mesma ação do começo ao fim.
+- Erro diz o que houve e como resolver. Estado vazio diz o que é o lugar e o próximo passo.
+- Pontuação tipográfica: aspas curvas, `…`, e espaço fixo em `R$ 50` e `10 km`. Sem travessão no texto de interface.
+- Datas, números e moeda com `Intl` e localidade definida.
+- O portfólio é bilíngue: todo texto novo entra em `pt` e `en`.
+
+**Honestidade, sem exceção**
+
+- **DEVE** ter fonte para número, depoimento, avaliação, logo de cliente e prêmio. Sem fonte, não entra.
+- **DEVE** identificar foto ilustrativa e valor de exemplo.
+- Nada de contador de urgência falso, "mais de X clientes" estimado ou equipe que não existe.
+
 ## Components
 
 Todo controle DEVE ter: repouso, hover, foco visível, pressionado e, quando existirem, selecionado, desabilitado, carregando e erro.
@@ -360,36 +409,34 @@ Texto simples, um botão de ação e troca de idioma discreta. No celular, some 
 
 Use `<dialog>` com `showModal()`. `overscroll-behavior: contain`. O título nomeia a ação, e os botões têm verbo.
 
-## Motion
+## Do's and Don'ts
 
-Pergunte nesta ordem: precisa mover? Qual a função? Qual curva? Quanto tempo?
+### Do:
 
-| Situação | Duração | Curva |
-| --- | --- | --- |
-| Ação por teclado ou repetida o dia todo | 0 | |
-| Cor e fundo no hover | 150 a 200ms | `--ease` |
-| Pressionar | 160ms | `--ease-out` |
-| Tooltip e popover pequeno | 125 a 200ms | `--ease-out` |
-| Menu e seleção | 150 a 250ms | `--ease-out` |
-| Diálogo e gaveta | 200 a 450ms | `--ease-out` |
-| Entrada única da página | Até 900ms | `--ease-out` |
+- **Do** abrir com o elemento mais característico do assunto: a peça de couro, o armário, a leitura do exame.
+- **Do** usar foto real, tipografia simples, linha fina, tabela e lista.
+- **Do** colocar a ação principal ao alcance do polegar no celular.
+- **Do** testar com texto longo, lista vazia, imagem que falha e conexão lenta.
+- **Do** tirar um enfeite antes de entregar.
 
-```css
---ease-out: cubic-bezier(0.23, 1, 0.32, 1);     /* entra, sai, responde */
---ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* move de um lugar a outro */
---ease: cubic-bezier(0.25, 0.1, 0.25, 1);       /* cor */
-```
+### Don't:
 
-- **DEVE** animar `transform` e `opacity`. `filter` com até 4px em elemento pequeno. Nunca `width`, `height`, `top`, `left`, `margin` ou `padding`.
-- **DEVE** listar as propriedades. `transition: all` está recusado.
-- **DEVE** deixar o conteúdo visível sem JavaScript. O estado escondido só existe sob `.js` ou `@starting-style`.
-- **DEVE** respeitar `prefers-reduced-motion`: sem deslocamento, sem parallax, sem vídeo automático. O conteúdo aparece pronto.
-- **DEVE** oferecer pausa em tudo que se move sozinho por mais de 5 segundos.
-- Interação usa `transition`, que pode ser interrompida. `@keyframes` só para sequência que roda uma vez.
-- Nada nasce de `scale(0)`: comece em 0.95 ou mais. Popover cresce a partir do botão que o abriu, e diálogo a partir do centro.
-- Saída é mais curta que a entrada. Sem `ease-in` e sem efeito elástico em interface.
-- **PADRÃO em página nova:** um momento de movimento bem dirigido. Fade com subida em toda seção é o reflexo genérico. O `.reveal` do portfólio já existe e não deve ser copiado para clientes.
-- GSAP só quando a rolagem conta uma história que CSS não resolve. Efeito em `transform`, `pin` no mínimo de elementos, e versão estática completa.
+Estas marcas denunciam página gerada por IA.
+
+- **Don't** usar etiqueta acima do título, com ou sem pílula ("Nossos serviços", "Disponível agora").
+- **Don't** usar texto pequeno em maiúsculas espaçadas nem monoespaçada em rótulo.
+- **Don't** usar pílula de vidro, tag em pílula ou fileira de selos.
+- **Don't** montar grade de cartões iguais com ícone, título e frase.
+- **Don't** abrir com número gigante, rótulo pequeno e três estatísticas.
+- **Don't** usar gradiente roxo e azul, texto em gradiente, neon em fundo escuro ou brilho colorido.
+- **Don't** usar de novo a combinação creme, serifa de alto contraste e terracota.
+- **Don't** colocar barra colorida em um lado de caixa arredondada.
+- **Don't** numerar seção com 01, 02, 03. Número só em sequência real.
+- **Don't** separar informações com ponto médio (`A · B · C`). Use vírgula, linha ou coluna.
+- **Don't** colar `→` em botão nem usar emoji como ícone.
+- **Don't** destacar uma palavra do título com itálico ou cor.
+- **Don't** escrever "soluções inovadoras", "sob medida para você", "transforme seu negócio", "de ponta a ponta" ou "não é só X, é Y".
+- **Don't** repetir a sequência hero, três recursos, depoimentos e chamada final sem motivo.
 
 ## Accessibility
 
@@ -404,24 +451,6 @@ Meta: WCAG 2.2 nível AA.
 - **DEVE** dar nome a botão só de ícone pela ação ("Fechar menu"), contendo o texto visível quando houver.
 - **DEVE** anunciar mudança assíncrona em região `role="status"` que já existe no HTML.
 - Nunca use `user-scalable=no` ou `maximum-scale=1`.
-
-## Content
-
-- Português do Brasil, frase direta, voz ativa, "você". Só a primeira palavra em maiúscula em título e botão.
-- Diga o que é e o que faz. Uma seção responde a uma pergunta nova. Cada fato aparece uma vez, onde ajuda a decidir.
-- **PADRÃO:** título do hero com até 10 palavras e uma frase de apoio.
-- Termos técnicos em inglês quando são o padrão do mercado: deploy, webhook, pipeline, full stack.
-- O mesmo nome para a mesma ação do começo ao fim.
-- Erro diz o que houve e como resolver. Estado vazio diz o que é o lugar e o próximo passo.
-- Pontuação tipográfica: aspas curvas, `…`, e espaço fixo em `R$ 50` e `10 km`. Sem travessão no texto de interface.
-- Datas, números e moeda com `Intl` e localidade definida.
-- O portfólio é bilíngue: todo texto novo entra em `pt` e `en`.
-
-**Honestidade, sem exceção**
-
-- **DEVE** ter fonte para número, depoimento, avaliação, logo de cliente e prêmio. Sem fonte, não entra.
-- **DEVE** identificar foto ilustrativa e valor de exemplo.
-- Nada de contador de urgência falso, "mais de X clientes" estimado ou equipe que não existe.
 
 ## Images
 
@@ -478,35 +507,6 @@ Os nomes acima são o padrão para páginas novas. As três páginas atuais usam
 - **DEVE** avisar no topo e no rodapé que é proposta não oficial de Lucca Zovedi, com link.
 - **DEVE** entrar em `projects.js` com `badge: { pt: "Proposta", en: "Proposal" }`.
 - Ao ser aprovada: remova aviso e `noindex`, troque as fotos ilustrativas e acrescente `canonical`, Open Graph e JSON-LD.
-
-## Do's and Don'ts
-
-### Do:
-
-- **Do** abrir com o elemento mais característico do assunto: a peça de couro, o armário, a leitura do exame.
-- **Do** usar foto real, tipografia simples, linha fina, tabela e lista.
-- **Do** colocar a ação principal ao alcance do polegar no celular.
-- **Do** testar com texto longo, lista vazia, imagem que falha e conexão lenta.
-- **Do** tirar um enfeite antes de entregar.
-
-### Don't:
-
-Estas marcas denunciam página gerada por IA.
-
-- **Don't** usar etiqueta acima do título, com ou sem pílula ("Nossos serviços", "Disponível agora").
-- **Don't** usar texto pequeno em maiúsculas espaçadas nem monoespaçada em rótulo.
-- **Don't** usar pílula de vidro, tag em pílula ou fileira de selos.
-- **Don't** montar grade de cartões iguais com ícone, título e frase.
-- **Don't** abrir com número gigante, rótulo pequeno e três estatísticas.
-- **Don't** usar gradiente roxo e azul, texto em gradiente, neon em fundo escuro ou brilho colorido.
-- **Don't** usar de novo a combinação creme, serifa de alto contraste e terracota.
-- **Don't** colocar barra colorida em um lado de caixa arredondada.
-- **Don't** numerar seção com 01, 02, 03. Número só em sequência real.
-- **Don't** separar informações com ponto médio (`A · B · C`). Use vírgula, linha ou coluna.
-- **Don't** colar `→` em botão nem usar emoji como ícone.
-- **Don't** destacar uma palavra do título com itálico ou cor.
-- **Don't** escrever "soluções inovadoras", "sob medida para você", "transforme seu negócio", "de ponta a ponta" ou "não é só X, é Y".
-- **Don't** repetir a sequência hero, três recursos, depoimentos e chamada final sem motivo.
 
 ## Definition of done
 

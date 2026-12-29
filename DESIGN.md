@@ -9,6 +9,7 @@ colors:
   surface-2: "#f4f4f5"
   line: "#e4e4e7"
   line-strong: "#d4d4d8"
+  control: "#85858f"
   ink: "#09090b"
   ink-2: "#3f3f46"
   muted: "#71717a"
@@ -17,11 +18,6 @@ colors:
   accent-ink: "#c2410c"
   accent-bg: "#fff4ed"
   ok: "#16a34a"
-  band: "#09090b"
-  band-2: "#18181b"
-  band-line: "#27272a"
-  band-ink: "#fafafa"
-  band-muted: "#a1a1aa"
   btn: "#09090b"
   btn-hover: "#27272a"
   on-btn: "#ffffff"
@@ -30,6 +26,7 @@ colors:
   dark-surface-2: "#18181b"
   dark-line: "#27272a"
   dark-line-strong: "#3f3f46"
+  dark-control: "#71717a"
   dark-ink: "#fafafa"
   dark-ink-2: "#d4d4d8"
   dark-muted: "#a1a1aa"
@@ -38,9 +35,6 @@ colors:
   dark-accent-ink: "#fdba74"
   dark-accent-bg: "#1c120b"
   dark-ok: "#4ade80"
-  dark-band: "#18181b"
-  dark-band-2: "#202024"
-  dark-band-line: "#2e2e33"
   dark-btn: "#fafafa"
   dark-btn-hover: "#e4e4e7"
   dark-on-btn: "#09090b"
@@ -50,12 +44,12 @@ typography:
     fontSize: 76px
     fontWeight: 700
     lineHeight: 1
-    letterSpacing: -0.05em
+    letterSpacing: -0.04em
   headline:
     fontFamily: Inter
-    fontSize: 44px
+    fontSize: 36px
     fontWeight: 700
-    lineHeight: 1.08
+    lineHeight: 1.1
     letterSpacing: -0.04em
   title:
     fontFamily: Inter
@@ -136,15 +130,6 @@ components:
   shot:
     backgroundColor: "{colors.surface-2}"
     rounded: "{rounded.md}"
-  textarea:
-    backgroundColor: "{colors.bg}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    padding: 12px 14px
-  strip:
-    backgroundColor: "{colors.band}"
-    textColor: "{colors.band-muted}"
-    padding: 28px 48px
 ---
 
 # Design System: Lucca Zovedi
@@ -171,7 +156,7 @@ Os valores do topo espelham o `:root` de `styles.css`. Quem mudar um token muda 
 
 ## Overview
 
-**Ideia central: "a prancheta do construtor".** O portfólio parece uma folha de projeto limpa: fundo branco, trilhos tracejados nas laterais, marcas de `+` nos cruzamentos e o trabalho real em destaque. A interface fica quieta para que as telas dos projetos falem.
+**Ideia central: "o currículo que se confere".** A raiz do site é um currículo: nome, cargo, contato, experiência, projetos, competências e formação, nessa ordem, com versão em PDF. O visual é de uma folha de projeto limpa: fundo branco, trilhos tracejados nas laterais, marcas de `+` nos cruzamentos e o trabalho real em destaque. A oferta comercial e as propostas de clientes ficam no site da Órbita Studio. A interface fica quieta para que as telas dos projetos falem.
 
 O público do portfólio é quem recruta e quem lidera times técnicos. Eles precisam ver em poucos segundos o que foi construído, se está no ar e como foi feito. Nas páginas de cliente, o público é o cliente final do negócio, e a página existe para gerar uma ação: chamar no WhatsApp, agendar ou pedir orçamento.
 
@@ -194,14 +179,14 @@ Escala neutra zinc com um laranja. Claro é o padrão, e o escuro segue `prefers
 | `--bg` | Fundo da página | |
 | `--surface`, `--surface-2` | Painel e preenchimento discreto | Alternar fundo de seção por hábito |
 | `--line`, `--line-strong` | Divisórias e contornos decorativos | Texto, ou borda que é a única pista de um campo |
+| `--control` | Contorno de chip e campo, 3:1 ou mais | Texto |
 | `--ink` | Títulos e ações | |
 | `--ink-2` | Texto corrido | |
 | `--muted` | Texto secundário sobre `--bg` ou `--surface` | Texto pequeno sobre `--surface-2` no tema claro |
 | `--faint` | Ornamento: as marcas `+`, ícone redundante | **Qualquer texto que precise ser lido** |
-| `--accent` | Foco, cursor, detalhe gráfico | Texto pequeno |
-| `--accent-ink` sobre `--accent-bg` | Hover de link e número de etapa | Preencher áreas grandes |
+| `--accent` | Foco, cursor, item atual do menu, linha do diagrama | Texto pequeno |
+| `--accent-ink` | Hover de link | Preencher áreas grandes |
 | `--ok` | Estado positivo, sempre com texto ao lado | Decoração |
-| `--band*` | Faixa de números, escura nos dois temas | Outras seções |
 
 ### Contraste medido
 
@@ -219,6 +204,7 @@ Razão WCAG calculada a partir dos tokens. Texto normal exige 4.5, texto grande 
 | `accent-ink` / `bg` | 5.18 | 11.80 | Passa |
 | `accent-ink` / `accent-bg` | 4.79 | 10.92 | Passa |
 | `ok` / `bg` | 3.30 | 11.42 | Só interface e texto grande no claro |
+| `control` / `bg` | 3.66 | 4.12 | Só contorno de controle |
 | `line-strong` / `bg` | 1.48 | 1.91 | Não serve como contorno de controle |
 
 ### Regras
@@ -239,9 +225,11 @@ Razão WCAG calculada a partir dos tokens. Texto normal exige 4.5, texto grande 
 
 | Papel | Tamanho | Peso | Entrelinha | Espaçamento |
 | --- | --- | --- | --- | --- |
-| Display (`.hero h1`) | `clamp(40px, 7vw, 76px)` | 700 | 1 | -0.05em |
-| Headline (`.title`) | `clamp(30px, 4vw, 44px)` | 700 | 1.08 | -0.04em |
-| Destaque (`.feature .name`) | `clamp(22px, 2.4vw, 28px)` | 600 | 1.15 | -0.03em |
+| Display (`.hero h1`) | `clamp(40px, 7vw, 76px)` | 700 | 1 | -0.04em |
+| Cargo (`.headline`) | `clamp(20px, 2.4vw, 28px)` | 500 | 1.25 | -0.02em |
+| Headline (`.title`) | `clamp(28px, 3.2vw, 36px)` | 700 | 1.1 | -0.04em |
+| Subtítulo (`.sub`) | 20px | 600 | 1.2 | -0.02em |
+| Destaque (`.case-name`) | `clamp(22px, 2.4vw, 28px)` | 600 | 1.15 | -0.03em |
 | Title (`.name`) | 17px | 600 | 1.15 | -0.015em |
 | Lead | `clamp(16px, 1.6vw, 18px)` | 400 | 1.6 | 0 |
 | Body | 16px | 400 | 1.6 | 0 |
@@ -259,7 +247,7 @@ Razão WCAG calculada a partir dos tokens. Texto normal exige 4.5, texto grande 
 - **DEVE** carregar todos os pesos usados. Peso sintetizado pelo navegador deforma a letra.
 - **PADRÃO:** em página nova, o espaçamento de título não passa de -0.04em.
 - **PADRÃO:** no máximo duas famílias. Uma terceira só com função clara.
-- **PADRÃO:** o título inteiro num estilo só. A segunda frase em `.mute` é a assinatura do portfólio e não deve ser levada para clientes.
+- **PADRÃO:** o título inteiro num estilo só.
 - Monoespaçada só para código. Nunca para dar "ar técnico".
 
 ### Fontes em página de cliente
@@ -269,9 +257,9 @@ Escolha a partir do ofício e do material do negócio, não de uma lista de favo
 ## Layout
 
 - **Container:** `--shell` 1152px, margem lateral `--pad` `clamp(20px, 4vw, 48px)`.
-- **Seção:** `--section` `clamp(80px, 10vw, 128px)` em cima e embaixo.
+- **Seção:** `--section` `clamp(56px, 7vw, 96px)` em cima e embaixo.
 - **Cabeçalho:** 64px, fixo no topo. Âncoras usam `scroll-margin-top` de 80px.
-- **Grade:** colunas assimétricas `7fr / 5fr`, `4fr / 8fr` e `5fr / 6fr`. Sempre `minmax(0, …)`.
+- **Grade:** colunas assimétricas `7fr / 5fr`, `4fr / 8fr` e `5fr / 7fr`. Sempre `minmax(0, …)`.
 - **Quebras do portfólio:** 960px, 760px e 480px. Em página nova, a quebra sai do conteúdo, não de um aparelho.
 
 ### Escala de espaço
@@ -298,8 +286,6 @@ O sistema é plano. Profundidade vem de tom e de linha fina.
 | Recurso | Valor | Uso |
 | --- | --- | --- |
 | Contorno | `inset 0 0 0 1px var(--line)` | Painel, chip, campo |
-| `--shadow` | Definida no `:root` | Reservada para camada flutuante |
-| `--shadow-lg` | Definida no `:root` | Capturas em leque do hero |
 | Contorno de imagem | `inset 0 0 0 1px var(--img-outline)` | Toda captura ou foto em moldura |
 
 - **DEVE** dar deslocamento e desfoque a toda sombra. Halo colorido sem deslocamento é brilho decorativo e está recusado.
@@ -309,7 +295,7 @@ O sistema é plano. Profundidade vem de tom e de linha fina.
 
 ## Shapes
 
-- **Raios:** 6 (contador, número de etapa), 8 (link de navegação), 12 (imagem, campo), 20 (painel), 999 (controle do portfólio).
+- **Raios:** 8 (link de navegação), 12 (imagem, campo), 20 (painel), 999 (controle do portfólio).
 - **Raio concêntrico:** raio externo = raio interno + espaço interno. O painel de destaque é 20 = 12 + 8.
 - **Pílula é forma de controle** e existe só no portfólio. Categoria, tecnologia e status são texto simples.
 - **Em página de cliente, botão é retangular** (PADRÃO de 0 a 8px, conforme a marca).
@@ -344,7 +330,7 @@ Pergunte nesta ordem: precisa mover? Qual a função? Qual curva? Quanto tempo?
 - Interação usa `transition`, que pode ser interrompida. `@keyframes` só para sequência que roda uma vez.
 - Nada nasce de `scale(0)`: comece em 0.95 ou mais. Popover cresce a partir do botão que o abriu, e diálogo a partir do centro.
 - Saída é mais curta que a entrada. Sem `ease-in` e sem efeito elástico em interface.
-- **PADRÃO em página nova:** um momento de movimento bem dirigido. Fade com subida em toda seção é o reflexo genérico. O `.reveal` do portfólio já existe e não deve ser copiado para clientes.
+- **PADRÃO em página nova:** um momento de movimento bem dirigido. Fade com subida em toda seção é o reflexo genérico. No portfólio, esse momento é "O caminho de uma mensagem", no case do MeuChatFinanceiro. Além dele, há só a entrada do topo e a linha da experiência, que acompanha a rolagem.
 - GSAP só quando a rolagem conta uma história que CSS não resolve. Efeito em `transform`, `pin` no mínimo de elementos, e versão estática completa.
 
 ## Content
@@ -381,13 +367,15 @@ Todo controle DEVE ter: repouso, hover, foco visível, pressionado e, quando exi
 
 Sublinhado visível, 1px, afastado 4px. No meio de um texto, cor sozinha não identifica link.
 
-### Projeto em destaque, site e linha
+### Experiência, case, site e linha
 
-- `.feature`: um por grupo, imagem à esquerda, painel com raio 20.
-- `.site`: captura 16:10, nome, ano e uma frase. Sem caixa em volta.
-- `.row`: lista com linha divisória para sistemas sem captura.
-- O conteúdo sai de `projects.js`. Não escreva projeto direto no `index.html`.
-- A frase do projeto diz o problema e o que foi feito. Métrica só com fonte. Se faltar, `[X usuários ativos]` fica no rascunho e nunca é publicado.
+- `.job`: cargo, empresa, período e o que foi feito. A linha à esquerda se preenche com a rolagem (`animation-timeline`), e sem suporte fica estática.
+- `.case`: o projeto âncora, em painel com raio 20. Fica escrito no `index.html`, porque só existe um.
+- `.path`: o diagrama do case. Mostra etapas reais do produto com valores de exemplo identificados.
+- `.row`: sistema com código, em lista com linha divisória. `.site`: captura 16:10, nome, ano e uma frase.
+- Experiência, competências e formação saem de `curriculo.js`. Sistemas e sites saem de `projects.js`. Não escreva esses dados direto no `index.html`.
+- A frase do projeto diz o problema e o que foi feito. Métrica só com fonte. O que falta confirmar fica entre colchetes, e o `prerender.mjs` se recusa a gravar até ser preenchido.
+- **PDF e impressão:** saem da mesma página, pelo bloco `@media print` e `scripts/pdf.mjs`. Bloco novo precisa ser conferido no papel, com até duas páginas.
 
 ### Campo e formulário
 
@@ -473,7 +461,7 @@ Meta: WCAG 2.2 nível AA.
 - **DEVE** ter `title` e `description` únicos e `theme-color` igual ao fundo.
 - **DEVE** ter `canonical`, Open Graph com URL absoluta e `og:url` igual ao `canonical` em página indexável.
 - JSON-LD só com o que está visível na página. Sem nota ou avaliação inventada.
-- Depois de mexer em `projects.js`: `node scripts/prerender.mjs`.
+- Depois de mexer em `curriculo.js` ou `projects.js`: `node scripts/prerender.mjs` e `node scripts/pdf.mjs`.
 
 ## Client pages
 
@@ -505,7 +493,7 @@ Os nomes acima são o padrão para páginas novas. As três páginas atuais usam
 
 - **DEVE** ter `<meta name="robots" content="noindex, nofollow">`.
 - **DEVE** avisar no topo e no rodapé que é proposta não oficial de Lucca Zovedi, com link.
-- **DEVE** entrar em `projects.js` com `badge: { pt: "Proposta", en: "Proposal" }`.
+- Fica em `projects.js` com `show: false`: a página continua em `luccazovedi.tech/<slug>/`, e a vitrine das propostas é o site da Órbita Studio.
 - Ao ser aprovada: remova aviso e `noindex`, troque as fotos ilustrativas e acrescente `canonical`, Open Graph e JSON-LD.
 
 ## Definition of done
@@ -550,19 +538,8 @@ O portfólio publicado ainda descumpre os pontos abaixo. Não copie esses trecho
 
 | Onde | Problema | Correção |
 | --- | --- | --- |
-| `.brand-sub`, `.year`, `.row .tags`, placeholder | Texto em `--faint`: 2.56 no claro, 4.12 no escuro | Usar `--muted` |
-| `.lang`, `.count` | `--muted` sobre `--surface-2`: 4.40 no claro | Usar `--ink-2` |
-| `.field textarea`, `.chips span` | Contorno `--line` com 1.27 | Criar token de contorno de controle com 3:1 |
-| `.field textarea` | 15px, causa zoom no iPhone | 16px no celular |
-| `.status` no hero | Etiqueta em pílula acima do título | Levar a disponibilidade para o texto ou para o contato |
-| `.badge` | Status em pílula | Texto simples |
-| `.tags` | Tecnologias separadas por ponto médio | Vírgulas |
-| `.nav` a 320px | Passa 3px da tela e cria rolagem horizontal | Reduzir espaço ou esconder um item nessa largura |
-| `.section::after` a 768px | A marca `+` passa 4px da tela | Esconder a marca quando o container encosta na borda |
 | `gracianos/` a 320px | Rolagem horizontal de 10px | Localizar o elemento que vaza e corrigir na origem |
-| `.hero h1` | Espaçamento de -0.05em, além do limite de -0.04em | Reavaliar na próxima revisão |
 | Vários espaços | 10, 14, 18, 22, 28 e 30px fora da escala | Aproximar para a escala |
-| Inter pelo Google Fonts | Requisição a terceiros | Hospedar em `assets/fonts/` |
 
 ## Sources
 

@@ -9,14 +9,14 @@
  *          node scripts/shot.mjs <url> <slug>)
  *   slug:  identificador curto; vira âncora (luccazovedi.tech/#slug),
  *          bom para divulgar um projeto específico
+ *          As propostas de clientes ficam com show: false: as páginas continuam no ar em
+ *          luccazovedi.tech/<slug>/, mas a vitrine delas é o site da Órbita Studio.
  *   badge: selo opcional ao lado do ano, ex. { pt: "Proposta", en: "Proposal" }
  * A ordem da lista é a ordem na página. Passo a passo no README.
  */
 window.SITE = {
   email: "luccazovedi@gmail.com",
-  // Perfil de dev no Instagram, divulgado na seção de trabalhos.
-  instagram: { handle: "zovedi.dev", url: "https://www.instagram.com/zovedi.dev" },
-  // Redes exibidas no contato e no rodapé. Deixe "" para esconder uma delas.
+  // Redes exibidas no contato. Deixe "" para esconder uma delas.
   social: {
     GitHub: "https://github.com/luccazovedi",
     LinkedIn: "https://www.linkedin.com/in/luccazovedi",
@@ -51,7 +51,7 @@ window.PROJECTS = [
     image: "assets/dcproducoes.jpg"
   },
   {
-    show: true,
+    show: false,
     type: "site",
     name: "Graciano's",
     slug: "gracianos",
@@ -64,7 +64,7 @@ window.PROJECTS = [
     image: "assets/gracianos.jpg"
   },
   {
-    show: true,
+    show: false,
     type: "site",
     name: "Rogério Maschião",
     slug: "nutri-rogerio-maschiao",
@@ -77,7 +77,7 @@ window.PROJECTS = [
     image: "assets/nutri-rogerio-maschiao.jpg"
   },
   {
-    show: true,
+    show: false,
     type: "site",
     name: "Moderna Planejados",
     slug: "moderna-planejados",
@@ -102,7 +102,7 @@ window.PROJECTS = [
     image: "assets/julia-personal.jpg"
   },
   {
-    show: true,
+    show: false,
     type: "site",
     name: "Dra. Taís Bonilha",
     slug: "dra-tais-bonilha",

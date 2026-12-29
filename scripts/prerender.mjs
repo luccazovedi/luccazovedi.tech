@@ -1,10 +1,12 @@
-// Writes everything that comes from projects.js into the static files, so crawlers and
-// AI assistants that do not run JavaScript still see it:
-//   - index.html: the project list (in Portuguese, markup from render.js, the same file
-//     main.js uses) and the numbers in the strip under the hero
-//   - llms.txt: the "Projetos" list
+// Writes everything that comes from curriculo.js and projects.js into the static files, so
+// crawlers and AI assistants that do not run JavaScript still see it:
+//   - index.html: experience, projects, skills and education (in Portuguese, markup from
+//     render.js, the same file main.js uses)
+//   - llms.txt: the "Experiência" and "Projetos" lists
 //   - sitemap.xml: today's date
-// Run after editing projects.js:  node scripts/prerender.mjs
+// Run after editing the data:  node scripts/prerender.mjs
+// Data still in [brackets] is not confirmed and stops the script. To build a preview
+// with it anyway:  node scripts/prerender.mjs --rascunho
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
@@ -13,8 +15,18 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (f) => readFileSync(root + f, "utf8");
 
 const window = {};
-vm.runInNewContext(read("projects.js") + "\n" + read("render.js"), { window });
+vm.runInNewContext([read("curriculo.js"), read("projects.js"), read("render.js")].join("\n"), { window });
+const { CV, Render } = window;
 const projects = window.PROJECTS.filter((p) => p.show !== false);
+
+const pending = [...new Set(JSON.stringify([CV, projects]).match(/\[[^\[\]{}",]+\]/g) || [])];
+if (pending.length) {
+  console.warn("Dados a confirmar: " + pending.join(", "));
+  if (!process.argv.includes("--rascunho")) {
+    console.error("Nada foi gravado. Preencha em curriculo.js ou rode com --rascunho para uma prévia.");
+    process.exit(1);
+  }
+}
 
 // Slugs become page anchors, so they must be unique and URL-safe.
 const seen = new Set();
@@ -25,33 +37,30 @@ for (const p of projects) {
   seen.add(p.slug);
 }
 
-const GROUPS = { "g.product": "Produtos", "g.site": "Sites", "g.system": "Sistemas" };
-const html = window.Render.projects(projects, "pt", (k) => GROUPS[k] || k);
-
-const marker = /<!--prerender:start-->[\s\S]*?<!--prerender:end-->/;
 let index = read("index.html");
-if (!marker.test(index)) throw new Error("prerender markers not found in index.html");
-index = index.replace(marker, () => `<!--prerender:start-->${html}<!--prerender:end-->`);
-
-const counts = window.Render.counts(projects);
-index = index.replace(
-  /(<a href="#g-([a-z]+)"><strong class="num" data-count=")\d+(">)\d+(<\/strong>)/g,
-  (_, a, type, b, c) => `${a}${counts[type] || 0}${b}${counts[type] || 0}${c}`
-);
+for (const kind of ["experience", "systems", "sites", "skills", "education"]) {
+  const marker = new RegExp(`<!--prerender:${kind}-->[\\s\\S]*?<!--/prerender:${kind}-->`);
+  if (!marker.test(index)) throw new Error(`marcador ${kind} não encontrado em index.html`);
+  const html = Render[kind](kind === "systems" || kind === "sites" ? projects : CV, "pt");
+  index = index.replace(marker, () => `<!--prerender:${kind}-->${html}<!--/prerender:${kind}-->`);
+}
 writeFileSync(root + "index.html", index);
 
-// llms.txt: one line per project, between the "## Projetos" heading and the next heading.
-const line = (p) => {
+// llms.txt: one line per item, between a "## Heading" and the next one.
+const project = (p) => {
   const url = p.live || p.code;
   const name = url ? `[${p.name}](${url})` : p.name;
-  const badge = p.badge ? ` (${p.badge.pt})` : "";
   const tags = p.tags && p.tags.length ? ` Stack: ${p.tags.join(", ")}.` : "";
-  return `- ${name}${badge}: ${p.pt}${tags}`;
+  return `- ${name}: ${p.pt}${tags}`;
 };
-const llms = read("llms.txt");
-const section = /(## Projetos\n\n)[\s\S]*?(\n## )/;
-if (!section.test(llms)) throw new Error('"## Projetos" section not found in llms.txt');
-writeFileSync(root + "llms.txt", llms.replace(section, (_, head, next) => `${head}${projects.map(line).join("\n")}\n${next}`));
+const job = (x) => `- ${x.role.pt}, ${x.org} (${x.period.pt}): ${[x.summary.pt, ...(x.points ? x.points.pt : [])].join(" ")}`;
+let llms = read("llms.txt");
+for (const [heading, lines] of [["Experiência", CV.experience.map(job)], ["Projetos", projects.map(project)]]) {
+  const section = new RegExp(`(## ${heading}\\n\\n)[\\s\\S]*?(\\n## )`);
+  if (!section.test(llms)) throw new Error(`seção "## ${heading}" não encontrada em llms.txt`);
+  llms = llms.replace(section, (_, head, next) => `${head}${lines.join("\n")}\n${next}`);
+}
+writeFileSync(root + "llms.txt", llms);
 
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(root + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
@@ -63,4 +72,4 @@ writeFileSync(root + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 </urlset>
 `);
 
-console.log(`index.html e llms.txt: ${projects.length} projetos (${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(", ")}); sitemap.xml: ${today}`);
+console.log(`index.html e llms.txt: ${CV.experience.length} experiências, ${projects.length} projetos; sitemap.xml: ${today}`);

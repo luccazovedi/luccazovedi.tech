@@ -1,18 +1,21 @@
 # Lucca Zovedi
 
-> Desenvolvedor full stack em São Paulo, Brasil. Cria sistemas web, produtos SaaS e sites para negócios, do requisito à manutenção. Disponível para projetos.
+> Currículo de Lucca Zovedi, desenvolvedor full stack com foco em back-end em São Paulo, Brasil. Busca vaga de desenvolvedor presencial, híbrida ou remota.
 
 Formado em Análise e Desenvolvimento de Sistemas pelo IFSP. Stack principal: Laravel, PHP, Node.js, TypeScript, Python, React, Next.js, Astro, Tailwind CSS, PostgreSQL, MySQL, Supabase, Docker, GitHub Actions, n8n e AWS.
+
+## Experiência
+
+- Fundador e desenvolvedor full stack, MeuChatFinanceiro (2024 até hoje): SaaS de finanças pessoais pelo WhatsApp, criado do zero, em produção desde 2024 e com mais de 100 usuários ativos. Back-end em Node.js e TypeScript, com webhooks do WhatsApp e do Stripe. Banco modelado em PostgreSQL (Supabase) e dashboard web em Next.js e Tailwind CSS. Assinaturas mensal e anual com cobrança recorrente no Stripe. Deploy em VPS com Docker e pipeline de CI/CD no GitHub Actions. Automações em n8n.
+- Desenvolvedor web independente, Órbita Studio (2026 até hoje): Meu estúdio independente de sites. Cuido de cada projeto sozinho: conversa com o cliente, design, código, SEO e publicação.
+- Técnico de informática, desenvolvimento PHP, Com2 Systems ([mês/ano a mês/ano]): Desenvolvimento em PHP e levantamento de requisitos para [tipo de sistema].
+- Gestão de projeto e e-commerce, Lívia Veículos, Moto Bikers ([mês/ano a mês/ano]): Experiência de negócio anterior ao desenvolvimento em tempo integral, com e-commerce e gestão de projetos.
 
 ## Projetos
 
 - [MeuChatFinanceiro](https://meuchatfinanceiro.com.br): Assistente financeiro com IA pelo WhatsApp. O usuário registra gastos por texto, áudio ou foto e acompanha tudo em um dashboard com metas, orçamentos, fluxo de caixa e relatórios. Stack: Next.js, TypeScript, Supabase, Stripe, n8n.
 - [DC Produções & Eventos](https://luccazovedi.github.io/dcproducoes/): Site institucional de uma produtora de eventos corporativos, shows e audiovisual. HTML, CSS modular e JavaScript puro, com imagens em WebP e animações de scroll. Stack: HTML, CSS, JavaScript, Cloudflare.
-- [Graciano's](https://luccazovedi.tech/gracianos/) (Proposta): Landing page para uma casa de alfaiataria em couro com 50 anos de história. Visual de couro conhaque com pesponto, tipografia clássica e uma etiqueta gravada interativa com o nome do cliente. Stack: HTML, CSS, JavaScript.
-- [Rogério Maschião](https://luccazovedi.tech/nutri-rogerio-maschiao/) (Proposta): Redesenho do site de um nutricionista esportivo em São Paulo, construído em torno da avaliação por ultrassom BodyMetrix: exemplo de leitura interativo por ponto do corpo, comparação entre consulta presencial e online e agendamento pelo WhatsApp com mensagem pronta. Stack: HTML, CSS, JavaScript.
-- [Moderna Planejados](https://luccazovedi.tech/moderna-planejados/) (Proposta): Landing page para uma marcenaria de móveis planejados com 14 anos em Catanduva (SP). Madeira freijó e luz de LED no visual, revelação em ripado no hero e um montador de orçamento que abre o WhatsApp com o pedido preenchido. Stack: HTML, CSS, JavaScript.
 - [Julia Personal](https://juliapersonal.com.br): Landing page de consultoria de treino e nutrição, focada em performance, SEO e conversão. Componentes Astro, dados estruturados e animações sem bibliotecas externas. Stack: Astro, Tailwind CSS, SEO.
-- [Dra. Taís Bonilha](https://luccazovedi.github.io/dra-tais-bonilha-redesign/): Redesign conceitual, mobile-first, de um site de dermatologia clínica, com calendário de agendamento interativo inspirado no Cal.com. Stack: HTML, CSS, JavaScript.
 - [Vitor Eletricista](https://luccazovedi.github.io/Vitor-Eletricista/): Site de serviços elétricos em São Paulo com páginas regionais, SEO local completo (schema LocalBusiness, sitemap) e instalação como PWA. Stack: Tailwind CSS, SEO local, PWA.
 - [Hayashi Sushi](https://luccazovedi.github.io/Hayashi-Sushi/): Site de página única para um restaurante de culinária japonesa, com visual escuro e tipografia serifada. Apresenta a filosofia da casa, os destaques do menu, horários e reservas pelo Instagram. Stack: HTML, CSS, JavaScript.
 - [Sistema de Controle de Academia](https://github.com/luccazovedi/distributed-app-ci-cd): Gestão de academia com 4 microsserviços Spring Boot, comunicação REST e Kafka, um PostgreSQL por serviço, app Flutter, CI/CD no GitHub Actions e monitoramento com Prometheus e Grafana. Stack: Spring Boot, Kafka, Flutter, Docker, CI/CD.

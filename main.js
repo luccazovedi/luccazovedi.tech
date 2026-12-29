@@ -4,7 +4,6 @@
   const SITE = window.SITE || {};
   const PROJECTS = (window.PROJECTS || []).filter((p) => p.show !== false);
   const { esc, ARROW } = window.Render;
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ---------- i18n ----------
    * Portuguese lives in index.html (that is what crawlers read). English lives here. */
@@ -17,7 +16,9 @@
     "f.city": "City", "f.city.d": "São Paulo, Brazil",
     "f.open": "Looking for", "f.open.d": "A developer role, on-site, hybrid or remote",
     "f.mail": "Email",
-    "exp.title": "Experience", "work.title": "Projects", "skills.title": "Skills", "edu.title": "Education", "cta.title": "Contact",
+    "exp.title": "Experience", "work.title": "Projects", "skills.title": "Skills", "edu.title": "Education", "cta.title": "Let’s talk.",
+    "say.label": "How I work",
+    say: "I own the whole cycle: I understand the problem, model the data, ship the interface, put it live and keep it running.",
     "case.p": "Logging expenses should not take yet another app. With MeuChatFinanceiro, people send text, audio or a photo on WhatsApp, and the entry shows up organized on the dashboard, with goals, bills and reports.",
     "path.title": "The path of a message", "path.kind": "Message type",
     "path.text": "Text", "path.audio": "Audio", "path.photo": "Photo",
@@ -30,6 +31,7 @@
   };
   const PT = { "cta.copied": "Copiado", "cta.copyfail": "Não deu para copiar. Selecione o endereço." };
   $$("[data-i18n]").forEach((el) => (PT[el.dataset.i18n] = el.textContent));
+  $$("[data-i18n-label]").forEach((el) => (PT[el.dataset.i18nLabel] = el.getAttribute("aria-label")));
 
   // One example per message type, for the diagram in the MeuChatFinanceiro case.
   const PATHS = {
@@ -57,6 +59,7 @@
   function applyLang() {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
     $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+    $$("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
     $$("#lang [data-lang]").forEach((el) => el.classList.toggle("on", el.dataset.lang === lang));
     $("#pdf").setAttribute("href", lang === "pt" ? "assets/curriculo-lucca-zovedi.pdf" : "assets/resume-lucca-zovedi.pdf");
     $$("[data-render]").forEach((el) => {
@@ -64,39 +67,21 @@
       el.innerHTML = window.Render[kind](kind === "systems" || kind === "sites" ? PROJECTS : window.CV, lang);
     });
     fillPath();
+    window.Motion.refresh();
   }
 
   /* ---------- the path of a message ---------- */
-  const path = $("#path"), steps = $("#path-steps");
-  const kind = () => $("input[name=kind]:checked", path).value;
+  const path = $("#path"), steps = $("#path-steps"), sheets = $$(".sheet-big", path);
   function fillPath() {
-    PATHS[kind()][lang].forEach((text, i) => ($("p", steps.children[i]).textContent = text));
+    const kind = $("input[name=kind]:checked", path).value;
+    PATHS[kind][lang].forEach((text, i) => {
+      $("p", steps.children[i]).textContent = text;
+      if (sheets[i]) sheets[i].textContent = text;
+    });
   }
-  // The line runs once from the message to the dashboard; each step lights up as it passes.
-  // The end state is the plain CSS, so an interrupted or unsupported animation loses nothing.
-  let running = [];
-  function playPath() {
-    if (calm.matches || !steps.animate) return;
-    running.forEach((a) => a.cancel());
-    const down = getComputedStyle(steps).getPropertyValue("--axis").trim() === "y";
-    running = [
-      steps.animate([{ transform: down ? "scaleY(0)" : "scaleX(0)" }, { transform: "none" }],
-        { pseudoElement: "::after", duration: 1400, easing: "cubic-bezier(0.77, 0, 0.175, 1)" }),
-      ...[...steps.children].map((li, i) => li.animate(
-        [{ opacity: 0.25 }, { opacity: 1 }],
-        { duration: 400, delay: i * 320, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" }))
-    ];
-  }
-  path.addEventListener("change", () => { fillPath(); playPath(); });
+  path.addEventListener("change", () => { fillPath(); window.Motion.swap([...sheets, ...$$("p", steps)]); });
 
   if ("IntersectionObserver" in window) {
-    const once = new IntersectionObserver((entries) => {
-      if (!entries.some((en) => en.isIntersecting)) return;
-      once.disconnect();
-      playPath();
-    }, { threshold: 0.5 });
-    once.observe(steps);
-
     // The menu marks the section being read.
     const links = $$('.nav a[href^="#"]');
     const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
@@ -116,7 +101,8 @@
   $("#lang").addEventListener("click", () => {
     lang = lang === "pt" ? "en" : "pt";
     try { localStorage.setItem("lang", lang); } catch (e) { /* ignore */ }
-    applyLang();
+    // A short crossfade where the browser supports it.
+    if (document.startViewTransition && window.Motion.on()) document.startViewTransition(applyLang); else applyLang();
   });
 
   /* ---------- contact ---------- */

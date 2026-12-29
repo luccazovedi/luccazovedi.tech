@@ -225,11 +225,12 @@ Razão WCAG calculada a partir dos tokens. Texto normal exige 4.5, texto grande 
 
 | Papel | Tamanho | Peso | Entrelinha | Espaçamento |
 | --- | --- | --- | --- | --- |
-| Display (`.hero h1`) | `clamp(40px, 7vw, 76px)` | 700 | 1 | -0.04em |
+| Display (`.big-name`, só no nome do topo) | `clamp(48px, 15.6vw, 186px)` | 700 | 1 | -0.04em |
+| Fechamento (`.closing-title`) | `clamp(44px, 12vw, 144px)` | 700 | 1 | -0.04em |
+| Case (`.case-name`) | `clamp(32px, 5.2vw, 64px)` | 600 | 1 | -0.04em |
 | Cargo (`.headline`) | `clamp(20px, 2.4vw, 28px)` | 500 | 1.25 | -0.02em |
 | Headline (`.title`) | `clamp(28px, 3.2vw, 36px)` | 700 | 1.1 | -0.04em |
 | Subtítulo (`.sub`) | 20px | 600 | 1.2 | -0.02em |
-| Destaque (`.case-name`) | `clamp(22px, 2.4vw, 28px)` | 600 | 1.15 | -0.03em |
 | Title (`.name`) | 17px | 600 | 1.15 | -0.015em |
 | Lead | `clamp(16px, 1.6vw, 18px)` | 400 | 1.6 | 0 |
 | Body | 16px | 400 | 1.6 | 0 |
@@ -330,7 +331,16 @@ Pergunte nesta ordem: precisa mover? Qual a função? Qual curva? Quanto tempo?
 - Interação usa `transition`, que pode ser interrompida. `@keyframes` só para sequência que roda uma vez.
 - Nada nasce de `scale(0)`: comece em 0.95 ou mais. Popover cresce a partir do botão que o abriu, e diálogo a partir do centro.
 - Saída é mais curta que a entrada. Sem `ease-in` e sem efeito elástico em interface.
-- **PADRÃO em página nova:** um momento de movimento bem dirigido. Fade com subida em toda seção é o reflexo genérico. No portfólio, esse momento é "O caminho de uma mensagem", no case do MeuChatFinanceiro. Além dele, há só a entrada do topo e a linha da experiência, que acompanha a rolagem.
+- **PADRÃO em página nova:** um momento de movimento bem dirigido. Fade com subida em toda seção é o reflexo genérico. O portfólio é a exceção, a pedido do Lucca em 29/12/2026: ele quer mais animação, na linha das landing pages da Profitize. As cenas ficam em `motion.js`:
+  - **Nome:** cada letra sobe em ritmo próprio na rolagem e muda de peso perto do cursor. A largura de cada letra fica travada, então nada ao redor se move. É o único lugar em que o peso da fonte anima.
+  - **Frase:** as palavras acendem conforme a leitura.
+  - **O caminho de uma mensagem:** cena fixa e escura. Cada etapa cai como uma folha na pilha, que vira de frente e mostra o produto. É a cena principal.
+  - **Sites no ar:** acima de 760px, a rolagem vertical anda na horizontal. O foco do teclado e os links com âncora levam até o site certo.
+  - **Competências:** duas faixas em sentidos opostos, repetição decorativa da lista logo abaixo (`aria-hidden`).
+  - **Fechamento:** cada linha sobe de trás de uma máscara.
+- **DEVE** manter toda cena do portfólio ligada à rolagem ou ao cursor, sem laço automático, e escrita sob `html.motion`. Essa classe só entra com movimento permitido e janela de 560px de altura ou mais; fora disso a página é estática e completa.
+- **NÃO** usar no portfólio as cenas da Órbita (obras em órbita, mergulho na letra, folhas de tela cheia por projeto) nem o contrário.
+- **Trecho escuro (`.dark`):** troca os tokens de cor dentro do bloco e sangra até a borda da janela. Existe no case e no fechamento. O cabeçalho escurece ao passar por cima.
 - GSAP só quando a rolagem conta uma história que CSS não resolve. Efeito em `transform`, `pin` no mínimo de elementos, e versão estática completa.
 
 ## Content
@@ -371,7 +381,7 @@ Sublinhado visível, 1px, afastado 4px. No meio de um texto, cor sozinha não id
 
 - `.job`: cargo, empresa, período e o que foi feito. A linha à esquerda se preenche com a rolagem (`animation-timeline`), e sem suporte fica estática.
 - `.case`: o projeto âncora, em painel com raio 20. Fica escrito no `index.html`, porque só existe um.
-- `.path`: o diagrama do case. Mostra etapas reais do produto com valores de exemplo identificados.
+- `.path`: a cena do case, com lista de etapas à esquerda e pilha de folhas (`.pile`, decorativa) à direita. Mostra etapas reais do produto com valores de exemplo identificados.
 - `.row`: sistema com código, em lista com linha divisória. `.site`: captura 16:10, nome, ano e uma frase.
 - Experiência, competências e formação saem de `curriculo.js`. Sistemas e sites saem de `projects.js`. Não escreva esses dados direto no `index.html`.
 - A frase do projeto diz o problema e o que foi feito. Métrica só com fonte. O que falta confirmar fica entre colchetes, e o `prerender.mjs` se recusa a gravar até ser preenchido.

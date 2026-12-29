@@ -18,7 +18,7 @@ Currículo online de Lucca Zovedi. HTML, CSS e JavaScript puros, sem build, publ
 Para divulgar um projeto específico, use o link com âncora: `luccazovedi.tech/#<slug>`.
 - **Textos PT/EN:** o português fica no `index.html` e o inglês no dicionário `EN`, em `main.js`.
 - **Cores e tipografia:** variáveis em `:root` no `styles.css`. Fonte Inter, em `assets/fonts/`. Paleta: neutros da escala zinc (`--ink`, `--ink-2`, `--muted`, `--faint`, `--line`, `--surface`) e um único acento laranja (`--accent`). Tema claro padrão, escuro pelo sistema.
-- **Animações:** entrada do topo e linha da experiência só em CSS; "O caminho de uma mensagem" em `main.js`. Sem JavaScript tudo aparece, e quem prefere menos movimento não vê animação.
+- **Animações:** ficam em `motion.js`, sem biblioteca: nome do topo, frase, pilha do MeuChatFinanceiro, galeria de sites, faixas de competências e fechamento. A linha da experiência é só CSS. O `DESIGN.md`, em Motion, descreve cada cena. Sem JavaScript tudo aparece, e quem prefere menos movimento vê a página estática.
 - **PDF:** `node scripts/pdf.mjs` imprime a própria página em `assets/curriculo-lucca-zovedi.pdf` e `assets/resume-lucca-zovedi.pdf`. Rode sempre depois do prerender.
 
 ## Design system

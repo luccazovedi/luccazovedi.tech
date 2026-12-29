@@ -26,7 +26,7 @@ Para divulgar um projeto específico, use o link com âncora: `luccazovedi.tech/
 
 ## Skills de design
 
-`.claude/skills/` traz três skills para o Claude Code usar em mudanças futuras de UI: `emil-design-eng` (Emil Kowalski, animação), `make-interfaces-feel-better` (Jakub Krehel, detalhes de interface) e `impeccable` (Paul Bakaus, checklist anti "AI slop").
+`.claude/skills/` traz três skills para o Claude Code usar em mudanças futuras de UI: `emil-design-eng` (Emil Kowalski, animação), `make-interfaces-feel-better` (Jakub Krehel, detalhes de interface) e `impeccable` (Paul Bakaus, checklist anti "AI slop"). A origem, a versão e o modo de atualizar cada uma estão na seção Skills do `DESIGN.md`.
 
 ## Rodar localmente
 

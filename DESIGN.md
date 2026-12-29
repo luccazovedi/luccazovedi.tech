@@ -532,27 +532,34 @@ Só abra o PR com todos os itens verdadeiros. O que não foi testado aparece no 
 
 ## Skills
 
-Uma skill conduz a página. As outras entram em momentos definidos. Duas skills principais ao mesmo tempo produzem regras contraditórias.
+Uma skill conduz a página. As outras entram em momentos definidos. Duas skills principais ao mesmo tempo produzem regras contraditórias. A divisão abaixo foi definida pelo Lucca em 29/12/2026 e é a mesma da skill `padrao-design-zovedi`, que vale em todos os projetos dele.
 
-| Etapa | Skill | Situação |
+| Criação ou etapa | Skill | Situação |
 | --- | --- | --- |
-| Criar página de cliente | Hallmark | Uso opcional, instalada à parte |
-| Evoluir o portfólio | `impeccable` 4.13.20 | Neste repositório |
+| Landing page de produto, oferta ou campanha | Taste | Consulta na origem |
+| Página de marca, institucional ou de cliente | Hallmark | Consulta na origem |
+| Dashboard, tabela, formulário e sistema interno | No Slop UI | Consulta na origem |
+| Interface fora dos casos acima | `frontend-design`, da Anthropic | Consulta na origem |
+| Evoluir o portfólio | O sistema deste arquivo, com revisão do `impeccable` | Neste repositório |
+| Referências antes de desenhar | Emil Kowalski, `ui-research` | Consulta na origem |
+| Estrutura e briefing | Design Anti-Slop | Consulta na origem, sem licença para copiar |
+| Componentes | affectUI | Só em projeto React 19, não se aplica a este site |
+| Regras de UX | UI UX Pro Max | Consulta na origem |
 | Movimento e resposta ao toque | `emil-design-eng` | Neste repositório |
 | Acabamento | `make-interfaces-feel-better` | Neste repositório |
-| Auditoria final | `impeccable` (`critique`, `audit`, `detect`) | Neste repositório |
+| Revisão final | `impeccable` (`critique`, `audit`, `detect`) | Neste repositório |
 
-Exceções a estas skills: o carimbo obrigatório do Hallmark no CSS não se aplica aqui, `#ffffff` é permitido como fundo e Inter permanece no portfólio.
+Exceções a estas skills: o carimbo obrigatório do Hallmark no CSS não se aplica aqui, `#ffffff` é permitido como fundo e Inter permanece no portfólio. O mínimo de oito seções do Taste também não se aplica: a página tem as seções que o conteúdo real sustenta.
 
 Onde as versões atuais das skills divergem deste arquivo, vale o que está aqui: botão pressionado usa `scale(0.97)`, não o 0.96 do `make-interfaces-feel-better`, e as durações seguem a tabela de Motion. Nenhuma skill reescreve o `DESIGN.md` por conta própria. Os comandos `init` e `document` do `impeccable`, que geram `PRODUCT.md` e `DESIGN.md`, só rodam a pedido do Lucca.
 
 **Para atualizar uma skill**, substitua a pasta inteira pela versão do repositório de origem, em um PR, e revise esta seção. Não edite os arquivos dentro da pasta, porque a próxima atualização apaga a mudança. Regra própria do projeto entra neste arquivo.
 
-| Pasta em `.claude/skills/` | Origem | Versão copiada em 22/12/2026 |
+| Pasta em `.claude/skills/` | Origem | Versão copiada em 29/12/2026 |
 | --- | --- | --- |
-| `impeccable` | `pbakaus/impeccable`, em `.claude/skills/impeccable` | commit `e5dff61` |
-| `emil-design-eng` | `emilkowalski/skills`, em `skills/emil-design-eng` | commit `82d613b` |
-| `make-interfaces-feel-better` | `jakubkrehel/make-interfaces-feel-better`, em `skills/make-interfaces-feel-better` | commit `e692f3a` |
+| `impeccable` | `pbakaus/impeccable`, em `.claude/skills/impeccable` | 4.13.22, commit `98b3a9d` |
+| `emil-design-eng` | `emilkowalski/skills`, em `skills/emil-design-eng` | commit `3ee2f06` |
+| `make-interfaces-feel-better` | `jakubkrehel/make-interfaces-feel-better`, em `skills/make-interfaces-feel-better` | commit `120bddc` |
 
 ## Known debt
 
@@ -576,4 +583,4 @@ O portfólio publicado ainda descumpre os pontos abaixo. Não copie esses trecho
 
 ## Sources
 
-Regras lidas no código das skills em 22/12/2026 e adaptadas a este projeto: [Impeccable](https://github.com/pbakaus/impeccable), [Hallmark](https://github.com/Nutlope/hallmark), [Emil Kowalski](https://github.com/emilkowalski/skills), [Jakub Krehel](https://github.com/jakubkrehel/skills), [frontend-design](https://github.com/anthropics/skills), [Web Interface Guidelines](https://github.com/vercel-labs/agent-skills), [Taste](https://github.com/Leonxlnx/taste-skill), [ibelick](https://github.com/ibelick/skills) e [GSAP](https://github.com/greensock/gsap-skills). Os orçamentos de peso, os limites de palavras do hero e as faixas de raio para clientes são decisões deste projeto.
+Regras lidas no código das skills em 22 e 29/12/2026 e adaptadas a este projeto: [Impeccable](https://github.com/pbakaus/impeccable), [Hallmark](https://github.com/Nutlope/hallmark), [Emil Kowalski](https://github.com/emilkowalski/skills), [Jakub Krehel](https://github.com/jakubkrehel/skills), [frontend-design](https://github.com/anthropics/skills), [Web Interface Guidelines](https://github.com/vercel-labs/agent-skills), [Taste](https://github.com/Leonxlnx/taste-skill), [ibelick](https://github.com/ibelick/skills), [Design Anti-Slop](https://github.com/prathameshagrawal/design-anti-slop), [No Slop UI](https://github.com/LeoStehlik/no-slop-ui), [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [affectUI](https://github.com/flohoeller/affectui) e [GSAP](https://github.com/greensock/gsap-skills). Os orçamentos de peso, os limites de palavras do hero e as faixas de raio para clientes são decisões deste projeto.
